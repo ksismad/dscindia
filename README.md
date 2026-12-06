@@ -46,12 +46,14 @@ Google Business Profile only if the business meets Google's current eligibility
 rules for staffed locations or in-person service areas. Directory listings and
 indexing are not guaranteed and may require independent verification.
 
-The operator has described this service as online WhatsApp enquiries only.
-Google's Business Profile rules require an eligible in-person customer location
-or a service-area business that directly visits or delivers to customers.
-Online-only WhatsApp service does not establish that eligibility. Do not promote
-the supplied Maps review link or claim a city profile until the operator verifies
-the real-world listing and the business meets Google's current rules.
+The operator confirms online WhatsApp enquiries across India and in-person
+appointments at a home-based Gorakhpur location with permanent business signage
+and staff available to receive customers. Do not publish the private street
+address on this website without explicit instruction. Keep Google Business
+Profile details accurate: the listed address must be the genuine customer-facing
+location. Google says businesses that operate only by appointment shouldn't
+set regular hours. Review Google's current eligibility and address rules before
+making profile changes. Search visibility and ranking are not guaranteed.
 
 The weekly AI SEO workflow may automatically update only the English page
 titles and meta descriptions in the eight public content pages. It uses
