@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#10233f">
-    <meta name="description" content="Build a DSC order: choose Class 3 signing, combo or DGFT, provider, validity, Precision or mToken, and quantity. See the GST-inclusive total instantly.">
+    <meta name="description" content="DSC price calculator with GST-inclusive certificate rates, separate certificate and token quantity, and 10–20% bulk certificate discounts.">
     <meta name="robots" content="index,follow,max-image-preview:large">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Build your DSC order and see the total | DSC India">
-    <meta property="og:description" content="Choose certificate, provider, validity and token. The GST-inclusive total updates instantly, then send the exact requirement on WhatsApp.">
+    <meta property="og:title" content="DSC price calculator: build your order and total | DSC India">
+    <meta property="og:description" content="Choose certificate, provider, validity, certificate quantity and token quantity. GST-inclusive total with 10–20% certificate-only bulk discounts.">
     <!-- SEO:PAGE -->
-    <title>Build your DSC order and see the total | DSC India</title>
+    <title>DSC price calculator: build your order and total | DSC India</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./styles.css">
     <script src="./prices.js" defer></script>
@@ -52,9 +52,9 @@
 
       <header class="order-hero">
         <p class="eyebrow"><span class="eyebrow-dot"></span><span>Quick order · Prices include GST</span></p>
-        <h1>Build your DSC order and see the total</h1>
+        <h1>DSC price calculator: build your order and see the total</h1>
         <p class="article-lede">Choose the certificate, provider, validity, token and quantity. The total updates immediately. We confirm availability and the final amount on WhatsApp before any payment.</p>
-        <p class="article-note">Published certificate prices were checked on 6 December 2026. Token ₹350. All-India courier ₹100 per order. DSC India is an enquiry and facilitation site, not a Certifying Authority.</p>
+        <p class="article-note">Published certificate prices were checked on 6 December 2026. Token ₹350. All-India courier ₹100 per order. Certificate discounts: 2–5 = 10%, 6–10 = 15%, 11+ = 20%; tokens and courier are not discounted. DSC India is an authorised DSC dealer and reseller, not a Certifying Authority.</p>
       </header>
 
       <form class="order-builder" data-price-calculator data-order-builder>
@@ -173,13 +173,25 @@
 
             <div class="order-quantity">
               <div>
-                <span class="order-quantity-label">5 · Quantity</span>
-                <p class="order-help">10 or more certificates need a bulk rate. The dialog opens automatically.</p>
+                <span class="order-quantity-label">5 · Certificate quantity</span>
+                <p class="order-help">2–5 certificates get 10% off the certificate price, 6–10 get 15%, and 11 or more get 20%. The discount does not apply to tokens or courier. <a class="inline-link" href="./bulk-dsc-order.html">Open the bulk rate page</a>.</p>
               </div>
               <div class="order-stepper">
-                <button type="button" data-order-quantity-step="-1" aria-label="Decrease quantity">−</button>
+                <button type="button" data-order-quantity-step="-1" aria-label="Decrease certificate quantity">−</button>
                 <input type="number" inputmode="numeric" min="1" max="50" value="1" data-price-quantity aria-label="Certificate quantity">
-                <button type="button" data-order-quantity-step="1" aria-label="Increase quantity">+</button>
+                <button type="button" data-order-quantity-step="1" aria-label="Increase certificate quantity">+</button>
+              </div>
+            </div>
+
+            <div class="order-quantity order-quantity-token">
+              <div>
+                <span class="order-quantity-label">6 · Token quantity</span>
+                <p class="order-help">One Precision or mToken can store up to 5 certificates where the issuer and portal allow it. Reduce this only when the certificates can share a token; different signers may still need separate tokens.</p>
+              </div>
+              <div class="order-stepper">
+                <button type="button" data-order-token-quantity-step="-1" aria-label="Decrease token quantity">−</button>
+                <input type="number" inputmode="numeric" min="0" max="50" value="1" data-price-token-quantity aria-label="Token quantity">
+                <button type="button" data-order-token-quantity-step="1" aria-label="Increase token quantity">+</button>
               </div>
             </div>
 
@@ -211,7 +223,7 @@
           <aside class="order-summary" aria-label="Order summary">
             <p class="eyebrow"><span class="eyebrow-dot"></span><span>Your selection</span></p>
             <h2 data-order-summary-title>1 × SpeedSign Class 3 signing, 2 years</h2>
-            <p class="order-summary-meta">Certificate price includes GST. Token is charged per certificate; courier is charged once per order.</p>
+            <p class="order-summary-meta">Certificate price includes GST. Bulk discount applies to the certificate subtotal only. Tokens and courier are not discounted; courier is charged once per order.</p>
             <p class="price-total"><span>Estimated total</span><strong data-price-total>₹0</strong></p>
             <ul class="price-breakdown" data-price-breakdown></ul>
             <p class="price-calculator-note" data-price-note></p>
@@ -244,7 +256,7 @@
           <li>Any fee charged by a portal, consultant or third party.</li>
           <li>Replacement tokens, out-of-India delivery or urgent dispatch.</li>
         </ul>
-        <p>For 10 or more certificates, the final rate depends on quantity, token choice and delivery location. The displayed bulk figure is indicative until we confirm it.</p>
+        <p>Certificate discounts: 2–5 certificates get 10% off the certificate price, 6–10 get 15%, and 11 or more get 20%. The discount is applied to the certificate subtotal only; tokens and courier are not discounted. We confirm availability and the final amount before payment.</p>
         <p><a class="inline-link" href="./dsc-price-in-india.html">See the full provider-wise price list and the notes on how each price was checked</a>.</p>
       </section>
 
@@ -260,6 +272,8 @@
           <li><a href="./dsc-price-in-india.html">Full DSC price list</a></li>
           <li><a href="./class-3-signing-vs-combo-dsc.html">Signing vs combo</a></li>
           <li><a href="./usb-token-for-dsc.html">USB token compatibility</a></li>
+          <li><a href="./bulk-dsc-order.html">Bulk rate request</a></li>
+          <li><a href="./dsc-token-software-download.html">Precision and mToken software</a></li>
           <li><a href="./documents-required-for-dsc.html">Documents required</a></li>
           <li><a href="./dsc-renewal.html">Renewal checklist</a></li>
         </ul>
@@ -269,7 +283,7 @@
         <form method="dialog" class="bulk-dialog-close"><button type="submit" aria-label="Close bulk enquiry">×</button></form>
         <p class="eyebrow"><span class="eyebrow-dot"></span><span>Bulk DSC</span></p>
         <h2 id="bulk-title">Get bulk certificate rates</h2>
-        <p data-bulk-copy>Tell us how many certificates you need, the provider, product and validity. We will confirm a bulk rate and delivery plan. Precision tokens include the bulk PDF signing utility at no extra charge.</p>
+        <p data-bulk-copy>Tell us the certificate quantity, token quantity, provider, product and validity. The estimate applies 10% off the certificate price for 2–5 certificates, 15% for 6–10, and 20% for 11 or more. Tokens and courier are not discounted. One token can store up to 5 certificates where the issuer and portal allow it.</p>
         <a class="button button-primary" href="#" data-bulk-whatsapp target="_blank" rel="noopener noreferrer">Ask for bulk rates on WhatsApp <span aria-hidden="true">↗</span></a>
         <p class="bulk-dialog-note">Do not send PAN, Aadhaar numbers, OTPs, KYC PINs, passwords or document images in chat.</p>
       </dialog>

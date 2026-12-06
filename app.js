@@ -499,6 +499,9 @@ if (priceCalculator) {
   const validitySelect = priceCalculator.querySelector("[data-price-validity]");
   const tokenSelect = priceCalculator.querySelector("[data-price-token]");
   const quantityInput = priceCalculator.querySelector("[data-price-quantity]");
+  const tokenQuantityInput = priceCalculator.querySelector(
+    "[data-price-token-quantity]",
+  );
   const totalNode = priceCalculator.querySelector("[data-price-total]");
   const breakdown = priceCalculator.querySelector("[data-price-breakdown]");
   const noteNode = priceCalculator.querySelector("[data-price-note]");
@@ -514,15 +517,37 @@ if (priceCalculator) {
   });
   let wasBulk = false;
   let lastQuote = "";
+  let tokenQtyDirty = false;
   const orderBuilder = priceCalculator.hasAttribute("data-order-builder")
     ? priceCalculator
     : null;
-  const courierRate = Number(globalThis.DSC_PRICES?.courier ?? 100);
+  const catalog = globalThis.DSC_PRICES;
+  const courierRate = Number(catalog?.courier ?? 100);
+  const tokenCapacity = Number(catalog?.tokenCapacity ?? 5);
 
   const selectedText = (select) =>
     select.selectedOptions[0]?.textContent.trim().replace(/\s+—.*$/, "") ?? "";
   const quantity = () =>
     Math.max(1, Math.min(50, Math.trunc(Number(quantityInput.value) || 1)));
+  const tokenQuantity = () => {
+    if (!tokenQuantityInput) return quantity();
+    return Math.max(
+      0,
+      Math.min(50, Math.trunc(Number(tokenQuantityInput.value) || 0)),
+    );
+  };
+  const suggestedTokenQuantity = (qty = quantity()) =>
+    catalog?.suggestedTokenQuantity?.(qty) ??
+    Math.max(1, Math.ceil(qty / tokenCapacity));
+  const discountPercent = (qty = quantity()) =>
+    catalog?.discountPercent?.(qty) ?? 0;
+  const syncTokenQuantity = () => {
+    if (!tokenQuantityInput || tokenQtyDirty) return;
+    const suggested = suggestedTokenQuantity();
+    if (tokenQuantityInput.value !== String(suggested)) {
+      tokenQuantityInput.value = String(suggested);
+    }
+  };
   const priceFor = (
     provider = providerSelect.value,
     product = productSelect.value,
@@ -545,6 +570,7 @@ if (priceCalculator) {
   const certificatePrice = () => priceFor();
   const summary = () => {
     const qty = quantity();
+    const tokenQty = tokenQuantity();
     const tokenPrice =
       Number(tokenSelect.selectedOptions[0]?.dataset.price ?? tokenSelect.value) ||
       0;
@@ -553,30 +579,40 @@ if (priceCalculator) {
     const productLabel = selectedText(productSelect);
     const validityLabel = selectedText(validitySelect);
     const certificate = certificatePrice() * qty;
-    const tokens = tokenPrice * qty;
-    const bulk = qty >= 10;
-    const courier = bulk ? 0 : courierRate;
+    const discountPercentValue = discountPercent(qty);
+    const discount = Math.round((certificate * discountPercentValue) / 100);
+    const certificateAfterDiscount = certificate - discount;
+    const tokens = tokenPrice * tokenQty;
+    const bulk = discountPercentValue > 0;
+    const courier = courierRate;
     return {
       qty,
+      tokenQty,
       tokenPrice,
       tokenLabel,
       precisionToken,
       productLabel,
       validityLabel,
       certificate,
+      discountPercent: discountPercentValue,
+      discount,
+      certificateAfterDiscount,
       tokens,
       bulk,
       courier,
-      total: certificate + tokens + courier,
+      total: certificateAfterDiscount + tokens + courier,
     };
   };
 
   const update = () => {
+    syncTokenQuantity();
+    const selectedTokenPrice =
+      Number(tokenSelect.selectedOptions[0]?.dataset.price ?? tokenSelect.value) || 0;
+    if (tokenQuantityInput && selectedTokenPrice > 0 && tokenQuantity() < 1) {
+      tokenQuantityInput.value = "1";
+    }
     const data = summary();
-    const totalText = data.bulk
-      ? `${currency.format(data.total)} +`
-      : currency.format(data.total);
-    totalNode.textContent = totalText;
+    totalNode.textContent = currency.format(data.total);
     breakdown.replaceChildren();
     const rows = [
       [
@@ -584,9 +620,15 @@ if (priceCalculator) {
         currency.format(data.certificate),
       ],
     ];
+    if (data.discount > 0) {
+      rows.push([
+        `Bulk discount (${data.discountPercent}%)`,
+        `−${currency.format(data.discount)}`,
+      ]);
+    }
     if (data.tokenPrice > 0) {
       rows.push([
-        `${data.qty} × ${data.tokenLabel} token`,
+        `${data.tokenQty} × ${data.tokenLabel} token${data.tokenQty === 1 ? "" : "s"}`,
         currency.format(data.tokens),
       ]);
     } else {
@@ -595,10 +637,7 @@ if (priceCalculator) {
     if (data.precisionToken) {
       rows.push(["Bulk PDF signing utility (Precision)", "Included"]);
     }
-    rows.push([
-      "Courier, all India",
-      data.bulk ? "In bulk quote" : currency.format(data.courier),
-    ]);
+    rows.push(["Courier, all India", currency.format(data.courier)]);
     for (const [label, value] of rows) {
       const item = document.createElement("li");
       const name = document.createElement("span");
@@ -609,29 +648,30 @@ if (priceCalculator) {
       breakdown.append(item);
     }
     noteNode.textContent = data.bulk
-      ? "Indicative amount before bulk discount and courier. Send the requirement to get a bulk rate."
+      ? `Certificate prices include GST. A ${data.discountPercent}% bulk discount is applied to the certificate subtotal only; tokens and courier are not discounted. One token can store up to ${tokenCapacity} certificates where the issuer and portal allow it; confirm before sharing a token between different signers.`
       : data.precisionToken
-        ? "Prices include GST. The Precision token also includes the bulk PDF signing utility at no extra charge. Courier is charged once per order."
-        : "Prices include GST for the certificate. Courier is charged once per order and the token is charged per certificate.";
+        ? `Prices include GST. The Precision token includes the bulk PDF signing utility at no extra charge. Courier is charged once per order. One token can store up to ${tokenCapacity} certificates where the issuer allows it.`
+        : `Prices include GST for the certificate. Courier is charged once per order. One token can store up to ${tokenCapacity} certificates where the issuer allows it.`;
     const tokenText = data.tokenPrice > 0
-      ? `${data.tokenLabel} token${data.precisionToken ? " with included bulk PDF signer" : ""}`
+      ? `${data.tokenQty} × ${data.tokenLabel} token${data.tokenQty === 1 ? "" : "s"}${data.precisionToken ? " with included bulk PDF signer" : ""}`
       : "own token";
+    const discountText = data.discount > 0
+      ? `, ${data.discountPercent}% certificate discount`
+      : "";
     const message = data.bulk
-      ? `Hello, I need bulk DSC rates for ${data.qty} certificates: ${providerSelect.value}, ${data.productLabel}, ${data.validityLabel}, ${tokenText}. Please share bulk pricing and delivery.`
+      ? `Hello, I would like a quote for ${data.qty} certificates${discountText}: ${providerSelect.value}, ${data.productLabel}, ${data.validityLabel}, ${tokenText}, all-India courier. Estimated total ${currency.format(data.total)}. Please confirm availability and delivery.`
       : `Hello, I would like a quote for ${data.qty} × ${providerSelect.value} ${data.productLabel}, ${data.validityLabel}, ${tokenText}, with all-India courier. Estimated total ${currency.format(data.total)}. Please confirm availability.`;
     lastQuote = message;
     whatsappLink.href = `https://wa.me/917388288022?text=${encodeURIComponent(message)}`;
     if (bulkCopy) {
-      bulkCopy.textContent = `You selected ${data.qty} × ${providerSelect.value} ${data.productLabel}, ${data.validityLabel}. Bulk rates depend on quantity, token choice and delivery location.${data.precisionToken ? " Precision tokens include the bulk PDF signing utility at no extra charge." : ""} Share the requirement and we will confirm the rate.`;
+      bulkCopy.textContent = `You selected ${data.qty} certificates and ${data.tokenQty} token${data.tokenQty === 1 ? "" : "s"}: ${providerSelect.value} ${data.productLabel}, ${data.validityLabel}. ${data.discountPercent ? `${data.discountPercent}% is applied to the certificate subtotal only; tokens and courier are not discounted. ` : ""}One token can store up to ${tokenCapacity} certificates where the issuer allows it. Share the requirement and we will confirm availability.`;
     }
     if (bulkWhatsapp) {
-      bulkWhatsapp.href = `https://wa.me/917388288022?text=${encodeURIComponent(
-        `Hello, I need bulk DSC rates for ${data.qty} certificates: ${providerSelect.value}, ${data.productLabel}, ${data.validityLabel}, ${tokenText}. Please share bulk pricing and delivery.`,
-      )}`;
+      bulkWhatsapp.href = `https://wa.me/917388288022?text=${encodeURIComponent(message)}`;
     }
     if (orderBuilder) updateOrderCards();
-    if (data.bulk && !wasBulk) openBulk();
-    wasBulk = data.bulk;
+    if (data.qty >= 10 && !wasBulk) openBulk();
+    wasBulk = data.qty >= 10;
   };
 
   function updateOrderCards() {
@@ -660,20 +700,39 @@ if (priceCalculator) {
     });
     const summaryTitle = orderBuilder.querySelector("[data-order-summary-title]");
     if (summaryTitle) {
-      summaryTitle.textContent = `${quantity()} × ${providerSelect.value} ${selectedText(productSelect)}, ${selectedText(validitySelect)}`;
+      const tokenQty = tokenQuantity();
+      const ownToken =
+        Number(tokenSelect.selectedOptions[0]?.dataset.price ?? tokenSelect.value) === 0;
+      const tokenText = ownToken
+        ? "own token"
+        : `${tokenQty} token${tokenQty === 1 ? "" : "s"}`;
+      summaryTitle.textContent = `${quantity()} certificate${quantity() === 1 ? "" : "s"} · ${tokenText} · ${providerSelect.value} ${selectedText(productSelect)}, ${selectedText(validitySelect)}`;
     }
   }
 
   if (orderBuilder) {
+    const params = new URLSearchParams(window.location.search);
     const groups = [
-      ["[data-order-product]", productSelect],
-      ["[data-order-provider]", providerSelect],
-      ["[data-order-validity]", validitySelect],
-      ["[data-order-token]", tokenSelect],
+      ["[data-order-product]", productSelect, "product"],
+      ["[data-order-provider]", providerSelect, "provider"],
+      ["[data-order-validity]", validitySelect, "validity"],
+      ["[data-order-token]", tokenSelect, "token"],
     ];
-    for (const [selector, select] of groups) {
-      const checked = orderBuilder.querySelector(`${selector}:checked`);
-      if (checked) select.value = checked.value;
+    for (const [selector, select, param] of groups) {
+      const requested = params.get(param);
+      const option = requested
+        ? [...select.options].find((item) => item.value === requested)
+        : null;
+      if (option) {
+        select.value = option.value;
+        const radio = orderBuilder.querySelector(
+          `${selector}[value="${option.value}"]`,
+        );
+        if (radio) radio.checked = true;
+      } else {
+        const checked = orderBuilder.querySelector(`${selector}:checked`);
+        if (checked) select.value = checked.value;
+      }
       orderBuilder.querySelectorAll(selector).forEach((radio) => {
         radio.addEventListener("change", () => {
           if (!radio.checked) return;
@@ -682,6 +741,20 @@ if (priceCalculator) {
         });
       });
     }
+    const requestedQuantity = Number(params.get("qty"));
+    if (Number.isFinite(requestedQuantity) && requestedQuantity >= 1) {
+      quantityInput.value = String(Math.min(50, Math.trunc(requestedQuantity)));
+    }
+    const requestedTokens = Number(params.get("tokens"));
+    if (
+      tokenQuantityInput &&
+      params.has("tokens") &&
+      Number.isFinite(requestedTokens) &&
+      requestedTokens >= 0
+    ) {
+      tokenQuantityInput.value = String(Math.min(50, Math.trunc(requestedTokens)));
+      tokenQtyDirty = true;
+    }
     orderBuilder.querySelectorAll("[data-order-quantity-step]").forEach((button) => {
       button.addEventListener("click", () => {
         const next = quantity() + Number(button.dataset.orderQuantityStep || 0);
@@ -689,6 +762,18 @@ if (priceCalculator) {
         quantityInput.dispatchEvent(new Event("change", { bubbles: true }));
       });
     });
+    orderBuilder
+      .querySelectorAll("[data-order-token-quantity-step]")
+      .forEach((button) => {
+        button.addEventListener("click", () => {
+          if (!tokenQuantityInput) return;
+          tokenQtyDirty = true;
+          const next =
+            tokenQuantity() + Number(button.dataset.orderTokenQuantityStep || 0);
+          tokenQuantityInput.value = String(Math.max(0, Math.min(50, next)));
+          tokenQuantityInput.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+      });
     const copyButton = orderBuilder.querySelector("[data-order-copy]");
     copyButton?.addEventListener("click", async () => {
       if (!navigator.clipboard?.writeText || !lastQuote) return;
@@ -713,6 +798,14 @@ if (priceCalculator) {
   priceCalculator.addEventListener("input", update);
   priceCalculator.addEventListener("change", update);
   priceCalculator.addEventListener("submit", (event) => event.preventDefault());
+  tokenQuantityInput?.addEventListener("input", () => {
+    tokenQtyDirty = true;
+  });
+  tokenQuantityInput?.addEventListener("change", () => {
+    tokenQtyDirty = true;
+    tokenQuantityInput.value = String(tokenQuantity());
+    update();
+  });
   quantityInput.addEventListener("change", () => {
     quantityInput.value = String(quantity());
     update();
@@ -728,6 +821,199 @@ if (priceCalculator) {
     if (event.target === bulkDialog) bulkDialog.close();
   });
   update();
+}
+
+const dscFinder = document.querySelector("[data-dsc-finder]");
+if (dscFinder) {
+  const portalSelect = dscFinder.querySelector("[data-dsc-finder-portal]");
+  const signerSelect = dscFinder.querySelector("[data-dsc-finder-signer]");
+  const typeNode = dscFinder.querySelector("[data-dsc-finder-type]");
+  const whyNode = dscFinder.querySelector("[data-dsc-finder-why]");
+  const confirmNode = dscFinder.querySelector("[data-dsc-finder-confirm]");
+  const orderLink = dscFinder.querySelector("[data-dsc-finder-order]");
+  const sourceLink = dscFinder.querySelector("[data-dsc-finder-source]");
+  const options = {
+    gst: {
+      type: "Class 3 signing",
+      product: "signing",
+      why: "GST accepts a PAN-based Class 2 or Class 3 DSC. Companies and LLPs must sign with a DSC; the authorised signatory’s certificate is registered on the portal.",
+      confirm: "Confirm the authorised signatory, PAN-based certificate and current GST registration step.",
+      source: "https://tutorial.gst.gov.in/userguide/loginanddsc/Register__Update_DSC.htm",
+    },
+    mca: {
+      type: "Class 3 signing",
+      product: "signing",
+      why: "MCA21 asks for a Class 2 or above signing certificate. The business user must associate the DSC with the correct role before filing.",
+      confirm: "Confirm the company or LLP role, business user and the signer’s association on MCA V3.",
+      source: "https://mca.gov.in/content/mca/global/en/mca/dsc-services-v3/acquire-dsc.html",
+    },
+    "income-tax": {
+      type: "Class 3 signing",
+      product: "signing",
+      why: "Income-tax e-filing accepts a Class 2 or Class 3 DSC. The certificate must be registered and active before it can be used to verify a return.",
+      confirm: "Confirm the form, the taxpayer or representative signer, and whether e-verification needs DSC registration.",
+      source: "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/register-digital-signature-certificate",
+    },
+    epfo: {
+      type: "Class 3 signing",
+      product: "signing",
+      why: "EPFO guidance uses a Class 2 or Class 3 DSC, typically for the employer or the person authorised to attest a transfer claim.",
+      confirm: "Confirm the employer portal step, the authorised signer and whether e-sign is accepted for that form.",
+      source: "https://epfindia.gov.in/site_docs/PDFs/OTCP_PDFs/FAQ_DSC.pdf",
+    },
+    gem: {
+      type: "Signing, or combo if the bid names encryption",
+      product: "signing",
+      why: "GeM tells sellers to obtain a DSC and token from a CCA-certified agency. The bid document and the exact GeM action decide whether signing alone is enough.",
+      confirm: "Open the bid document and check for signing, encryption or both; confirm the seller entity and signer.",
+      source: "https://gem.gov.in/userFaqs/seller",
+    },
+    etender: {
+      type: "Class 3 combo (signing + encryption)",
+      product: "combo",
+      why: "CPPP guidance uses a Class 3 DSC, and CPPP guidelines call for both signing and encryption. Some state portals or tenders may ask for signing only.",
+      confirm: "Read the active tender and portal DSC page; confirm whether encryption is named before choosing.",
+      source: "https://eprocure.gov.in/eprocure/app?page=DSCInfo&service=page",
+    },
+    icegate: {
+      type: "Class 3 combo (individual, signing + encryption)",
+      product: "combo",
+      why: "ICEGATE guidance asks for a Class 3 individual DSC with encryption. The certificate should be in the individual user’s name.",
+      confirm: "Confirm the ICEGATE user registration and browser setup before a shipping-bill or bill-of-entry deadline.",
+      source: "https://www.icegate.gov.in/help/faq",
+    },
+    dgft: {
+      type: "DGFT / IEC-based certificate",
+      product: "dgft",
+      why: "DGFT uses a Class 2 or Class 3 DSC. For an IEC holder, the certificate should be IEC-based and linked to the firm’s IEC.",
+      confirm: "Confirm the IEC holder, authorised signer and whether the certificate needs the IEC embedded.",
+      source: "https://content.dgft.gov.in/Website/DGFT_Website-Digital_Signature_Registration.pdf",
+    },
+    ipr: {
+      type: "Class 3 signing",
+      product: "signing",
+      why: "Patent, trademark and other IPR portals usually work with a Class 3 signing certificate for the applicant or authorised agent.",
+      confirm: "Confirm the form, applicant or agent name and any encryption requirement on the current IP India portal.",
+      source: "https://ipindia.gov.in/",
+    },
+    auction: {
+      type: "Class 3 combo (signing + encryption)",
+      product: "combo",
+      why: "E-auction portals often encrypt bid documents, so they commonly ask for both signing and encryption.",
+      confirm: "Check the specific auction portal’s registration and bid instructions, and test the token before the auction closes.",
+      source: "https://eprocure.gov.in/eprocure/app?page=DSCInfo&service=page",
+    },
+    other: {
+      type: "Check the portal instruction first",
+      product: "signing",
+      why: "A class label alone is not a portal-specific guarantee. The portal or tender should name the signer, the class and whether encryption is needed.",
+      confirm: "Send us the portal and the exact task; we will help narrow it down without guessing.",
+      source: "./dsc-application-checklist.html",
+    },
+  };
+  const updateFinder = () => {
+    const entry = options[portalSelect.value] || options.other;
+    const organisation = signerSelect.value === "organisation";
+    const type = organisation && entry.product === "signing"
+      ? "Class 3 organisation signing"
+      : entry.type;
+    typeNode.textContent = type;
+    whyNode.textContent = entry.why;
+    confirmNode.textContent = entry.confirm;
+    orderLink.href = `./order.html?product=${entry.product}&qty=1`;
+    orderLink.textContent = `Start a ${type.toLowerCase()} order`;
+    sourceLink.href = entry.source;
+    sourceLink.textContent = entry.source.startsWith("./")
+      ? "Read the application checklist"
+      : "Open the official portal guidance";
+  };
+  portalSelect.addEventListener("change", updateFinder);
+  signerSelect.addEventListener("change", updateFinder);
+  updateFinder();
+}
+
+const bulkBuilder = document.querySelector("[data-bulk-builder]");
+if (bulkBuilder) {
+  const quantity = bulkBuilder.querySelector("[data-bulk-quantity]");
+  const tokenQuantityInput = bulkBuilder.querySelector("[data-bulk-token-quantity]");
+  const product = bulkBuilder.querySelector("[data-bulk-product]");
+  const provider = bulkBuilder.querySelector("[data-bulk-provider]");
+  const validity = bulkBuilder.querySelector("[data-bulk-validity]");
+  const token = bulkBuilder.querySelector("[data-bulk-token]");
+  const state = bulkBuilder.querySelector("[data-bulk-state]");
+  const link = bulkBuilder.querySelector("[data-bulk-whatsapp]");
+  const summary = bulkBuilder.querySelector("[data-bulk-summary]");
+  const note = bulkBuilder.querySelector("[data-bulk-note]");
+  const catalog = globalThis.DSC_PRICES;
+  const tokenCapacity = Number(catalog?.tokenCapacity ?? 5);
+  const currency = new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  });
+  let tokenQtyDirty = false;
+  const certificateCount = () =>
+    Math.max(1, Math.min(500, Math.trunc(Number(quantity.value) || 1)));
+  const tokenCount = (count) => {
+    if (tokenQuantityInput.value === "") return 0;
+    return Math.max(0, Math.min(100, Math.trunc(Number(tokenQuantityInput.value) || 0)));
+  };
+  const updateBulk = () => {
+    const count = certificateCount();
+    quantity.value = String(count);
+    const selectedTokenUnit = Number(
+      token.selectedOptions[0]?.value === "own"
+        ? 0
+        : catalog?.tokens?.find((item) => item.id === token.value)?.price ?? 0,
+    );
+    if (tokenQuantityInput && selectedTokenUnit > 0 && tokenCount(count) < 1) {
+      tokenQuantityInput.value = "1";
+    }
+    if (!tokenQtyDirty && tokenQuantityInput && token.value !== "own") {
+      const suggested = catalog?.suggestedTokenQuantity?.(count) ?? Math.max(1, Math.ceil(count / tokenCapacity));
+      tokenQuantityInput.value = String(suggested);
+    }
+    const ownToken = token.value === "own";
+    const tokenQty = ownToken ? 0 : tokenCount(count);
+    const productData = catalog?.products?.find((item) => item.id === product.value);
+    const unitPrice = Number(productData?.prices?.[provider.value]?.[Number(validity.value) - 1] || 0);
+    const certificateTotal = unitPrice * count;
+    const discountPercent = catalog?.discountPercent?.(count) ?? 0;
+    const discount = Math.round((certificateTotal * discountPercent) / 100);
+    const tokenData = catalog?.tokens?.find((item) => item.id === token.value);
+    const tokenUnit = Number(tokenData?.price ?? 0);
+    const tokenTotal = tokenUnit * tokenQty;
+    const courier = Number(catalog?.courier ?? 100);
+    const total = certificateTotal - discount + tokenTotal + courier;
+    const productLabel = product.selectedOptions[0]?.textContent.trim() ?? product.value;
+    const tokenLabel = token.selectedOptions[0]?.textContent.trim().replace(/\s+—.*$/, "") ?? token.value;
+    const validityLabel = validity.selectedOptions[0]?.textContent.trim() ?? validity.value;
+    const tokenPart = ownToken
+      ? "own compatible token"
+      : `${tokenQty} token${tokenQty === 1 ? "" : "s"} (${tokenLabel})`;
+    const parts = [
+      `${count} certificate${count === 1 ? "" : "s"}`,
+      tokenPart,
+      `${provider.value} ${productLabel}`,
+      validityLabel,
+    ];
+    if (state.value.trim()) parts.push(`delivery to ${state.value.trim()}`);
+    if (discountPercent) parts.push(`${discountPercent}% certificate discount`);
+    parts.push(`estimated total ${currency.format(total)}`);
+    const text = `Hello, I would like a bulk DSC quote: ${parts.join(", ")}. Please confirm availability and delivery.`;
+    link.href = whatsappUrl(text);
+    summary.textContent = `${count} certificate${count === 1 ? "" : "s"} · ${ownToken ? "own token" : `${tokenQty} token${tokenQty === 1 ? "" : "s"}`} · ${provider.value} ${productLabel} · ${validityLabel} · ${tokenLabel}`;
+    if (note) {
+      note.textContent = `${discountPercent ? `${discountPercent}% discount on the certificate subtotal: −${currency.format(discount)}. ` : "No certificate discount at this quantity. "}Tokens: ${currency.format(tokenTotal)}. Courier: ${currency.format(courier)}. Estimated total: ${currency.format(total)}. Token and courier charges are not discounted.`;
+    }
+  };
+  tokenQuantityInput?.addEventListener("input", () => {
+    tokenQtyDirty = true;
+  });
+  bulkBuilder.addEventListener("input", updateBulk);
+  bulkBuilder.addEventListener("change", updateBulk);
+  bulkBuilder.addEventListener("submit", (event) => event.preventDefault());
+  updateBulk();
 }
 
 document.getElementById("year").textContent = new Date().getFullYear();

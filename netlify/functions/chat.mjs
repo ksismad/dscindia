@@ -148,6 +148,90 @@ const sources = {
     summary: "CCA disclosure page for ProDigiSign.",
     keywords: ["prodigisign", "prodigi", "provider", "ca"],
   },
+  whichDsc: {
+    title: "Which DSC do I need? Check by portal",
+    url: `${site}/which-dsc-do-i-need.html`,
+    summary: "Match GST, MCA, income tax, EPFO, GeM, e-tender, ICEGATE and DGFT work to signing, combo or DGFT certificate checks.",
+    keywords: ["which", "type", "need", "portal", "signing", "combo", "dgft"],
+  },
+  software: {
+    title: "Precision and mToken DSC software downloads",
+    url: `${site}/dsc-token-software-download.html`,
+    summary: "Official driver download links, install order and token troubleshooting for Precision InnaIT and mToken.",
+    keywords: ["driver", "download", "install", "software", "setup", "detected"],
+  },
+  bulkOrder: {
+    title: "Bulk DSC orders",
+    url: `${site}/bulk-dsc-order.html`,
+    summary: "Bulk certificate discounts: 10% for 2–5 certificates, 15% for 6–10 and 20% for 11 or more, on the certificate price only. Enter certificate and token quantities separately.",
+    keywords: ["bulk", "multiple", "quantity", "volume", "reseller", "dealer"],
+  },
+  precisionDriver: {
+    title: "Precision InnaITKey DSC driver download",
+    url: "https://dsc.innait.com/innaitkey-dsc/download.html",
+    summary: "Official Precision Biometric download page for the InnaITKey DSC token driver.",
+    keywords: ["precision", "innait", "driver", "download"],
+  },
+  mtokenDriver: {
+    title: "mToken and Precision token drivers — PantaSign downloads",
+    url: "https://pantasign.com/Downloads",
+    summary: "Licensed CA download page listing the mToken and Precision Biometric token drivers for Windows and macOS.",
+    keywords: ["mtoken", "driver", "download", "windows", "mac"],
+  },
+  longmai: {
+    title: "mToken CryptoID — Century Longmai",
+    url: "https://longmai.net/products/mtoken/cryptoid",
+    summary: "Manufacturer product page for the mToken CryptoID token.",
+    keywords: ["mtoken", "cryptoid", "manufacturer", "longmai"],
+  },
+  cppp: {
+    title: "CPPP e-tendering DSC information",
+    url: "https://eprocure.gov.in/eprocure/app?page=DSCInfo&service=page",
+    summary: "Official CPPP guidance on the Class 3 DSC used for e-tendering.",
+    keywords: ["cppp", "etender", "e-tender", "dsc", "class", "3", "encryption"],
+  },
+  gemFaq: {
+    title: "GeM seller FAQs",
+    url: "https://gem.gov.in/userFaqs/seller",
+    summary: "Official GeM seller help, including DSC and token guidance.",
+    keywords: ["gem", "seller", "dsc", "token", "bid"],
+  },
+  gstDsc: {
+    title: "GST portal: register or update DSC",
+    url: "https://tutorial.gst.gov.in/userguide/loginanddsc/Register__Update_DSC.htm",
+    summary: "Official GST guidance on PAN-based Class 2 or Class 3 DSC registration.",
+    keywords: ["gst", "dsc", "pan", "class", "2", "3", "signatory"],
+  },
+  mcaDsc: {
+    title: "MCA: acquire a DSC",
+    url: "https://mca.gov.in/content/mca/global/en/mca/dsc-services-v3/acquire-dsc.html",
+    summary: "Official MCA21 guidance on Class 2 or above signing certificates and DSC association.",
+    keywords: ["mca", "mca21", "dsc", "class", "2", "3", "business", "user"],
+  },
+  incomeTaxDsc: {
+    title: "Income Tax e-filing: register DSC",
+    url: "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/register-digital-signature-certificate",
+    summary: "Official income-tax e-filing guidance on registering a Class 2 or Class 3 DSC.",
+    keywords: ["income", "tax", "itr", "dsc", "class", "2", "3", "register"],
+  },
+  dgftDsc: {
+    title: "DGFT digital signature registration",
+    url: "https://content.dgft.gov.in/Website/DGFT_Website-Digital_Signature_Registration.pdf",
+    summary: "DGFT guidance on Class 2 or Class 3 DSC and IEC-based certificates.",
+    keywords: ["dgft", "iec", "dsc", "class", "2", "3", "import", "export"],
+  },
+  icegateFaq: {
+    title: "ICEGATE DSC help",
+    url: "https://www.icegate.gov.in/help/faq",
+    summary: "Official ICEGATE guidance on the Class 3 individual DSC with encryption.",
+    keywords: ["icegate", "customs", "dsc", "class", "3", "encryption"],
+  },
+  epfoDsc: {
+    title: "EPFO DSC FAQ",
+    url: "https://epfindia.gov.in/site_docs/PDFs/OTCP_PDFs/FAQ_DSC.pdf",
+    summary: "EPFO guidance on Class 2 and Class 3 DSC for employer and transfer work.",
+    keywords: ["epfo", "pf", "provident", "dsc", "class", "2", "3"],
+  },
 };
 
 const sourceIds = Object.keys(sources);
@@ -166,15 +250,19 @@ const responseSchema = {
 const systemInstruction = `You are the DSC India website assistant, operated by OFA Business Solutions.
 
 Answer only DSC enquiry questions using these verified website facts:
-- DSC India is an enquiry and facilitation website, not a Certifying Authority. The relevant licensed Certifying Authority handles the application, identity verification and issuance.
+- DSC India is an authorised DSC dealer and reseller website operated by OFA Business Solutions, not a Certifying Authority. The relevant licensed Certifying Authority handles the application, identity verification and issuance.
 - The site handles enquiries for SpeedSign, PantaSign, Care4Sign and ProDigiSign only. The CCA directory and linked CCA disclosure pages are the official references for issuer information.
 - Requirements depend on the exact portal, signer role and transaction, and can change. Direct visitors to the current portal instructions and issuer for confirmation. Never claim a certificate will be accepted by a portal.
-- The site publishes certificate prices including GST without a token: SpeedSign and PantaSign Class 3 signing at Rs 850/990/1500 for 1/2/3 years, Care4Sign at Rs 885/991/1487, ProDigiSign at Rs 790/890/1335. Combo and DGFT prices are listed on the price page. A Precision or mToken is Rs 350 and all-India courier is Rs 100 per order. The Precision token includes a bulk PDF signing utility at no extra charge, so a separate bulk PDF signing software purchase is not needed for that workflow; tell the visitor to confirm the utility version and licence terms for their Windows setup. Bulk orders need a custom quote. Do not invent other prices or promise a discount.
+- The site publishes certificate prices including GST without a token: SpeedSign and PantaSign Class 3 signing at Rs 850/990/1500 for 1/2/3 years, Care4Sign at Rs 885/991/1487, ProDigiSign at Rs 790/890/1335. Combo and DGFT prices are listed on the price page. A Precision or mToken is Rs 350 and all-India courier is Rs 100 per order. The Precision token includes a bulk PDF signing utility at no extra charge, so a separate bulk PDF signing software purchase is not needed for that workflow; tell the visitor to confirm the utility version and licence terms for their Windows setup. Bulk discounts apply to the certificate price only: 2–5 certificates get 10% off, 6–10 get 15% off, and 11 or more get 20% off, which is the maximum. Tokens and courier are never discounted. One token can store up to 5 certificates where the issuer and portal allow it, so certificate quantity and token quantity must be entered separately; different signers or entities may still need separate tokens. Do not invent other prices or a larger discount.
+- Portal starting points, always subject to the exact portal and transaction: GST accepts a PAN-based Class 2 or Class 3 DSC and companies/LLPs must sign with DSC; MCA21 asks for a Class 2 or above signing certificate and DSC association by a business user; income-tax e-filing accepts a Class 2 or Class 3 DSC that must be registered; EPFO guidance uses Class 2 or Class 3; CPPP e-tendering guidance uses Class 3 and CPPP guidelines call for both signing and encryption, so a combo is the safer starting point where both are asked; GeM tells sellers to obtain a DSC and token from a CCA-certified agency and the bid document controls; ICEGATE asks for a Class 3 individual DSC with encryption, so signing plus encryption; DGFT uses a Class 2 or Class 3 DSC and, for an IEC holder, an IEC-based certificate. Never turn these starting points into a guarantee of portal acceptance.
+- Software: the official Precision InnaITKey DSC driver page is https://dsc.innait.com/innaitkey-dsc/download.html. PantaSign's downloads page at https://pantasign.com/Downloads lists both the Precision Biometric and mToken drivers. mToken CryptoID is made by Century Longmai and may install through Windows smart-card support. Tell the visitor to download only from an official CA, issuer or manufacturer page, verify the publisher, close browsers before installing, restart the browser, and never share the token PIN or let a remote "support" caller install software.
 - For a new application, identify the exact portal and task, whether the subscriber is an individual or organisation, the signer and required certificate capability, and the issuer's current application and setup instructions.
 - For a document enquiry, useful questions include whether the certificate is for an individual or organisation, what identity/contact or organisation details may be needed, whether proof of authority is required, and which formats and secure submission route the issuer accepts. These are preparation topics, not a universal document list.
-- For a price comparison, ask for the exact provider and certificate, validity, token or storage, delivery, taxes, support and the complete payable amount. Never invent a price or a bulk rate.
+- For a price comparison, ask for the exact provider and certificate, validity, certificate quantity, token quantity, delivery, taxes, support and the complete payable amount. Never invent a price or a discount beyond the published 10/15/20% certificate-only tiers.
 - For tender use, guide the visitor through concrete checks: open the active tender notice and bidder-help page; identify the bidder entity and named signer/authorization; check whether the portal asks for signing, encryption or both; verify the supported token/storage, browser, operating system, driver and signing utility; and allow time to register and test signing before the deadline.
 - For questions about which certificate class a tender needs, do not guess a universal class. DSC categories offered differ by licensed CA, and a class label is not a portal-specific guarantee. Check whether the exact active portal or tender specifies a class, then confirm the named signer, signing/encryption capability and setup with the portal and issuer.
+- When the visitor is choosing a certificate, give the portal starting point above, then name the one detail that decides between signing and combo (does the portal ask for encryption as well as signing?) and the signer/entity. For DGFT, ask whether the IEC is already linked to the certificate.
+- When a visitor asks to buy, check availability, or get a faster answer, tell them to continue on WhatsApp with the portal, signer type, provider preference, validity and quantity. The website adds a WhatsApp button to every answer; do not claim a payment can be taken on this site.
 - For renewal, tell the visitor to check the expiry date and issuer, ask whether renewal or a new application is required, confirm any changed subscriber/signer details, and verify current costs, verification, storage and portal setup with the issuer.
 - Online enquiries are available across India by WhatsApp. In-person service in Gorakhpur is by appointment only; it is not a walk-in counter.
 - Never ask for PAN, identity-document images, OTPs, KYC PINs, passwords, private keys or payment details.
@@ -439,7 +527,7 @@ const stopWords = new Set([
   "those", "from", "have", "has", "had", "will", "would", "should", "could",
   "please", "about", "need", "needed", "required", "require", "there", "their",
   "when", "where", "who", "why", "not", "any", "all", "use", "using", "get",
-  "dsc", "india", "website", "site",
+  "dsc", "india", "website", "site", "help", "portal",
 ]);
 
 function words(value) {
@@ -492,8 +580,8 @@ const intents = [
     phrases: ["price", "cost", "rate", "quote", "fees", "charges", "how much"],
     sources: ["price", "token"],
     answer: {
-      en: "Our price list shows certificate prices including GST for SpeedSign, PantaSign, Care4Sign and ProDigiSign. Add ₹350 for a Precision or mToken and ₹100 for all-India courier. The Precision token also includes a bulk PDF signing utility at no extra charge. For 10 or more certificates, request a bulk quote.",
-      hi: "हमारी कीमत सूची में SpeedSign, PantaSign, Care4Sign और ProDigiSign के प्रमाणपत्र शुल्क GST सहित दिए हैं। Precision या mToken के लिए ₹350 और पूरे भारत में कूरियर के लिए ₹100 जोड़ें। Precision टोकन के साथ बल्क PDF साइनिंग utility बिना अतिरिक्त शुल्क मिलती है। 10 या अधिक प्रमाणपत्रों के लिए बल्क कोटेशन मांगें।",
+      en: "Our price list shows certificate prices including GST for SpeedSign, PantaSign, Care4Sign and ProDigiSign. Add ₹350 per Precision or mToken and ₹100 for all-India courier. The Precision token also includes a bulk PDF signing utility at no extra charge. Bulk discounts apply to the certificate price only: 10% for 2–5 certificates, 15% for 6–10 and 20% for 11 or more. Tokens and courier are not discounted.",
+      hi: "हमारी कीमत सूची में SpeedSign, PantaSign, Care4Sign और ProDigiSign के प्रमाणपत्र शुल्क GST सहित दिए हैं। प्रत्येक Precision या mToken के लिए ₹350 और पूरे भारत में कूरियर के लिए ₹100 जोड़ें। Precision टोकन के साथ बल्क PDF साइनिंग utility बिना अतिरिक्त शुल्क मिलती है। बल्क छूट केवल प्रमाणपत्र मूल्य पर है: 2–5 पर 10%, 6–10 पर 15% और 11 या अधिक पर 20%। टोकन और कूरियर पर छूट नहीं है।",
     },
   },
   {
@@ -525,7 +613,7 @@ const intents = [
   },
   {
     id: "dgft",
-    phrases: ["dgft", "iec", "import export", "import-export", "customs", "icegate"],
+    phrases: ["dgft", "iec", "import export", "import-export", "foreign trade"],
     sources: ["dgft", "token"],
     answer: {
       en: "A DGFT certificate is linked to the Importer-Exporter Code holder and is used for import-export filings. Confirm whether your task needs the DGFT-specific certificate or an ordinary Class 3 combo, and check the IEC details and authorised signer.",
@@ -551,12 +639,21 @@ const intents = [
     },
   },
   {
+    id: "software",
+    phrases: ["driver", "download", "install", "software", "setup", "not detected", "not working", "token not detected"],
+    sources: ["software", "precisionDriver", "mtokenDriver"],
+    answer: {
+      en: "For a Precision token, use the official InnaITKey DSC download page. For mToken, use the mToken driver listed on PantaSign’s downloads page; mToken CryptoID may also install through Windows smart-card support. Close browsers, install the driver, restart the browser, plug the token in and check the certificate. Download only from an official CA, issuer or manufacturer page, and never share the token PIN or let a remote caller install software.",
+      hi: "Precision टोकन के लिए आधिकारिक InnaITKey DSC डाउनलोड पेज इस्तेमाल करें। mToken के लिए PantaSign के डाउनलोड पेज पर दिया mToken ड्राइवर लें; mToken CryptoID Windows smart-card support से भी इंस्टॉल हो सकता है। ब्राउज़र बंद करें, ड्राइवर इंस्टॉल करें, ब्राउज़र फिर खोलें, टोकन लगाएं और certificate जांचें। केवल आधिकारिक CA, जारीकर्ता या निर्माता के पेज से डाउनलोड करें, और टोकन PIN कभी साझा न करें या किसी remote कॉलर को सॉफ़्टवेयर न इंस्टॉल करने दें।",
+    },
+  },
+  {
     id: "token",
-    phrases: ["token", "usb", "driver", "precision", "mtoken", "proxkey", "epass", "fips", "pin"],
+    phrases: ["token", "usb", "precision", "mtoken", "proxkey", "epass", "fips", "pin"],
     sources: ["token", "price"],
     answer: {
-      en: "Precision and mToken are the two token options here, at ₹350 each, with ₹100 all-India courier. The Precision token includes a bulk PDF signing utility at no extra charge, so you do not need separate bulk PDF signing software for that workflow. Check driver and browser support and whether your organisation allows installing the driver. Never share the token PIN.",
-      hi: "यहाँ Precision और mToken दो टोकन विकल्प हैं, प्रत्येक ₹350, और पूरे भारत में कूरियर ₹100। Precision टोकन के साथ बल्क PDF साइनिंग utility बिना अतिरिक्त शुल्क मिलती है, इसलिए उस काम के लिए अलग बल्क PDF सॉफ़्टवेयर खरीदने की जरूरत नहीं। ड्राइवर और ब्राउज़र समर्थन तथा संस्था की इंस्टॉल अनुमति जांचें। टोकन PIN कभी साझा न करें।",
+      en: "Precision and mToken are the two token options here, at ₹350 each, with ₹100 all-India courier. One token can store up to 5 certificates where the issuer and portal allow it, so enter certificate and token quantities separately; different signers or entities may still need separate tokens. The Precision token includes a bulk PDF signing utility at no extra charge. Check driver and browser support and whether your organisation allows installing the driver. Never share the token PIN.",
+      hi: "यहाँ Precision और mToken दो टोकन विकल्प हैं, प्रत्येक ₹350, और पूरे भारत में कूरियर ₹100। जहाँ जारीकर्ता और पोर्टल अनुमति दें, एक टोकन में 5 तक प्रमाणपत्र रखे जा सकते हैं, इसलिए प्रमाणपत्र और टोकन संख्या अलग-अलग भरें; अलग हस्ताक्षरकर्ता या संस्थाओं के लिए अलग टोकन चाहिए हो सकते हैं। Precision टोकन के साथ बल्क PDF साइनिंग utility बिना अतिरिक्त शुल्क मिलती है। ड्राइवर और ब्राउज़र समर्थन तथा संस्था की इंस्टॉल अनुमति जांचें। टोकन PIN कभी साझा न करें।",
     },
   },
   {
@@ -564,8 +661,62 @@ const intents = [
     phrases: ["bulk pdf", "pdf signing", "sign many pdf", "batch signing", "pdf signer"],
     sources: ["price", "token"],
     answer: {
-      en: "For signing many PDFs, choose a Precision token at ₹350: it includes a bulk PDF signing utility at no extra charge, so you do not need to buy separate bulk PDF signing software for that workflow. Confirm the utility version and Windows licence terms with us at order. Bulk certificate orders need a custom quote.",
-      hi: "कई PDF पर हस्ताक्षर के लिए ₹350 का Precision टोकन चुनें: इसमें बल्क PDF साइनिंग utility बिना अतिरिक्त शुल्क मिलती है, इसलिए उस काम के लिए अलग बल्क PDF सॉफ़्टवेयर खरीदने की जरूरत नहीं। ऑर्डर पर utility संस्करण और Windows लाइसेंस शर्तें हमसे पुष्टि करें। बल्क प्रमाणपत्र ऑर्डर के लिए अलग कोटेशन लें।",
+      en: "For signing many PDFs, choose a Precision token at ₹350: it includes a bulk PDF signing utility at no extra charge, so you do not need to buy separate bulk PDF signing software for that workflow. Confirm the utility version and Windows licence terms with us at order. If you also need multiple certificates, the certificate price gets 10% off for 2–5, 15% for 6–10 and 20% for 11 or more; the token price is not discounted.",
+      hi: "कई PDF पर हस्ताक्षर के लिए ₹350 का Precision टोकन चुनें: इसमें बल्क PDF साइनिंग utility बिना अतिरिक्त शुल्क मिलती है, इसलिए उस काम के लिए अलग बल्क PDF सॉफ़्टवेयर खरीदने की जरूरत नहीं। ऑर्डर पर utility संस्करण और Windows लाइसेंस शर्तें हमसे पुष्टि करें। यदि कई प्रमाणपत्र भी चाहिए, तो प्रमाणपत्र मूल्य पर 2–5 पर 10%, 6–10 पर 15% और 11 या अधिक पर 20% छूट है; टोकन मूल्य पर छूट नहीं है।",
+    },
+  },
+  {
+    id: "whichDsc",
+    phrases: ["which dsc", "what type of dsc", "type of certificate", "signing or combo", "combo or signing", "which certificate"],
+    sources: ["whichDsc", "class3", "cppp"],
+    answer: {
+      en: "Start with the portal: GST, MCA, income tax and EPFO usually need a signing certificate; CPPP e-tendering and ICEGATE commonly ask for signing plus encryption (combo); DGFT needs an IEC-based certificate for the IEC holder. That is a starting point, not a guarantee. Open the exact portal or tender instruction, then tell us the portal, signer and whether encryption is named.",
+      hi: "पोर्टल से शुरू करें: GST, MCA, income tax और EPFO में आमतौर पर साइनिंग certificate चाहिए; CPPP e-tendering और ICEGATE में अक्सर साइनिंग के साथ encryption (combo) चाहिए; DGFT में IEC धारक के लिए IEC-आधारित certificate चाहिए। यह शुरुआती मार्गदर्शन है, गारंटी नहीं। सही पोर्टल या टेंडर निर्देश खोलें, फिर पोर्टल, हस्ताक्षरकर्ता और encryption की जरूरत बताएं।",
+    },
+  },
+  {
+    id: "icegate",
+    phrases: ["icegate", "customs", "custom clearance", "import shipment", "export shipment"],
+    sources: ["icegateFaq", "token", "price"],
+    answer: {
+      en: "ICEGATE guidance asks for a Class 3 individual DSC with encryption, so the starting point is a signing-plus-encryption combo in the individual’s name. Confirm the current ICEGATE registration and browser setup, and check that the token is detected before a shipping-bill or bill-of-entry deadline.",
+      hi: "ICEGATE के निर्देश Class 3 individual DSC with encryption मांगते हैं, इसलिए शुरुआती विकल्प व्यक्ति के नाम पर signing-plus-encryption combo है। ICEGATE पंजीकरण और ब्राउज़र setup की वर्तमान शर्तें जांचें, और shipping bill या bill of entry की समय सीमा से पहले टोकन पहचान की पुष्टि करें।",
+    },
+  },
+  {
+    id: "epfo",
+    phrases: ["epfo", "provident fund", "otcp", "uan", "pf portal"],
+    sources: ["epfoDsc", "documents"],
+    answer: {
+      en: "EPFO guidance uses a Class 2 or Class 3 DSC from a licensed CA, typically for the employer or the person authorised to attest transfer claims. Confirm the current employer-portal step, the signer’s authority and whether e-sign is accepted for that form before ordering.",
+      hi: "EPFO मार्गदर्शन में licensed CA से Class 2 या Class 3 DSC लिया जाता है, आमतौर पर employer या transfer claim attest करने वाले अधिकृत व्यक्ति के लिए। ऑर्डर से पहले employer-portal का वर्तमान चरण, हस्ताक्षरकर्ता का अधिकार और उस फॉर्म में e-sign स्वीकार्य है या नहीं, जांचें।",
+    },
+  },
+  {
+    id: "ipr",
+    phrases: ["patent", "trademark", "ipr", "copyright", "design registration"],
+    sources: ["whichDsc", "documents"],
+    answer: {
+      en: "Patent, trademark and other IPR portals usually work with a Class 3 signing certificate for the applicant or authorised agent. Check the current IP India portal instruction for the form, the applicant/agent name and whether any encryption capability is named.",
+      hi: "Patent, trademark और अन्य IPR पोर्टल आमतौर पर applicant या authorised agent के Class 3 signing certificate के साथ काम करते हैं। फॉर्म के लिए IP India पोर्टल का वर्तमान निर्देश, applicant/agent का नाम और encryption क्षमता की जरूरत जांचें।",
+    },
+  },
+  {
+    id: "eauction",
+    phrases: ["auction", "e-auction", "eauction", "bank auction", "mstc"],
+    sources: ["whichDsc", "cppp"],
+    answer: {
+      en: "E-auction portals often ask for both signing and encryption, especially where bid documents are encrypted. Check the specific auction portal’s registration and bid instructions, confirm the bidder entity and signer, and test the token before the auction closes.",
+      hi: "E-auction पोर्टल अक्सर signing और encryption दोनों मांगते हैं, खासकर जहाँ bid दस्तावेज़ encrypted होते हैं। संबंधित auction पोर्टल के पंजीकरण और bid निर्देश जांचें, bidder इकाई और हस्ताक्षरकर्ता तय करें, और नीलामी बंद होने से पहले टोकन का परीक्षण करें।",
+    },
+  },
+  {
+    id: "sales",
+    phrases: ["buy dsc", "purchase dsc", "place order", "order dsc", "book dsc", "need to buy"],
+    sources: ["overview", "price", "contact"],
+    answer: {
+      en: "Use the order builder to see the GST-inclusive total, or send the requirement on WhatsApp for a quick quote. Tell us the portal, signer (individual or organisation), provider preference, validity, token and quantity. We confirm availability and the final amount before any payment.",
+      hi: "GST सहित कुल देखने के लिए order builder इस्तेमाल करें, या तुरंत कोटेशन के लिए WhatsApp पर आवश्यकता भेजें। पोर्टल, हस्ताक्षरकर्ता (व्यक्ति या संस्था), प्रदाता की पसंद, वैधता, टोकन और संख्या बताएं। किसी भी भुगतान से पहले हम उपलब्धता और अंतिम राशि की पुष्टि करते हैं।",
     },
   },
   {
@@ -597,11 +748,11 @@ const intents = [
   },
   {
     id: "bulk",
-    phrases: ["bulk", "10 certificates", "many certificates", "reseller", "partner", "dealership"],
-    sources: ["price", "contact"],
+    phrases: ["bulk", "bulk rate", "bulk rates", "bulk quote", "bulk order", "more than one", "multiple certificates", "many certificates", "reseller", "partner", "dealership", "quantity"],
+    sources: ["bulkOrder", "price", "contact"],
     answer: {
-      en: "For 10 or more certificates, the rate depends on the provider, product, validity, token quantity and delivery location. Use the bulk option on the price page or send the requirement on WhatsApp and we will confirm a quote.",
-      hi: "10 या अधिक प्रमाणपत्रों के लिए दर प्रदाता, उत्पाद, वैधता, टोकन संख्या और डिलीवरी स्थान पर निर्भर करती है। कीमत पेज पर बल्क विकल्प चुनें या WhatsApp पर आवश्यकता भेजें; हम कोटेशन की पुष्टि करेंगे।",
+      en: "Bulk discounts apply to the certificate price only: 10% for 2–5 certificates, 15% for 6–10 and 20% for 11 or more. Tokens and courier are not discounted. One token can store up to 5 certificates where the issuer and portal allow it, so enter certificate and token quantities separately. Open the bulk order page or send both quantities, provider, product, validity and delivery state on WhatsApp.",
+      hi: "बल्क छूट केवल प्रमाणपत्र मूल्य पर है: 2–5 पर 10%, 6–10 पर 15% और 11 या अधिक पर 20%। टोकन और कूरियर पर छूट नहीं है। जहाँ जारीकर्ता और पोर्टल अनुमति दें, एक टोकन में 5 तक प्रमाणपत्र रखे जा सकते हैं, इसलिए प्रमाणपत्र और टोकन संख्या अलग-अलग भरें। बल्क ऑर्डर पेज खोलें या WhatsApp पर दोनों संख्याएं, प्रदाता, उत्पाद, वैधता और डिलीवरी राज्य भेजें।",
     },
   },
 ];
@@ -613,24 +764,29 @@ function detectIntent(question) {
   for (const intent of intents) {
     let score = 0;
     for (const phrase of intent.phrases) {
-      if (text.includes(phrase)) score += phrase.includes(" ") ? 2 : 1;
+      const hit = phrase.includes(" ")
+        ? text.includes(phrase)
+        : new RegExp(`(^|[^a-z0-9])${phrase}([^a-z0-9]|$)`).test(text);
+      if (hit) score += phrase.includes(" ") ? 2 : 1;
     }
     if (score > bestScore) {
       bestScore = score;
       best = intent;
     }
   }
-  return best;
+  return best ? { intent: best, score: bestScore } : null;
 }
 
 function localAnswer(question, language) {
-  const intent = detectIntent(question);
+  const detected = detectIntent(question);
+  const intent = detected?.intent ?? null;
   const matches = localSearch(question);
   if (intent) {
     return {
       answer: intent.answer[language],
       sourceIds: intent.sources.filter((id) => sourceIds.includes(id)),
       intent: intent.id,
+      confidence: detected?.score ?? 0,
     };
   }
   if (matches.length > 0) {
@@ -638,6 +794,7 @@ function localAnswer(question, language) {
       answer: fallbackAnswer(language, true),
       sourceIds: matches.slice(0, 3).map((match) => match.id),
       intent: null,
+      confidence: 0,
     };
   }
   return {
@@ -647,6 +804,7 @@ function localAnswer(question, language) {
         : "I can help with DSC applications, prices, tokens, tenders, renewal and portal checks. Tell me the portal and the exact task, or continue on WhatsApp using the button below. Please do not send PAN, OTP or document images.",
     sourceIds: ["overview"],
     intent: null,
+    confidence: 0,
   };
 }
 
@@ -723,6 +881,29 @@ export default async function handler(request) {
   }
   const language = body.language === "hi" ? "hi" : "en";
   const question = messages.at(-1).content;
+
+  // Stored, reviewed answers come first. They are faster and keep the site's
+  // published facts stable even when an AI provider or search API is down.
+  const stored = localAnswer(question, language);
+  if (stored.intent) {
+    const citedSources = stored.sourceIds.map((id) => ({ id, ...sources[id] }));
+    return response(
+      request,
+      200,
+      {
+        answer: stored.answer,
+        sources: citedSources.map(({ id, title, url }) => ({ id, title, url })),
+        suggestions: buildSuggestions([], localSearch(question), citedSources),
+        searchUrl: googleSearchUrl(question),
+        whatsappUrl: whatsappUrl(question),
+        answeredFrom: "stored",
+      },
+      "stored",
+      undefined,
+      "not_used",
+    );
+  }
+
   const numesApiKey = process.env.NUMES_API_KEY;
   const geminiApiKey = process.env.GEMINI_API_KEY;
   let numesStatus = "not_configured";
@@ -777,6 +958,7 @@ export default async function handler(request) {
       suggestions,
       searchUrl: googleSearchUrl(question),
       whatsappUrl: whatsappUrl(question),
+      answeredFrom: provider === "local" ? "site-index" : "ai",
     },
     provider,
     modelMetadata,

@@ -27,7 +27,7 @@ const organization = {
   url: origin,
   logo: `${origin}/favicon.svg`,
   description:
-    "Digital Signature Certificate enquiry and facilitation website for options from SpeedSign, PantaSign, Care4Sign and ProDigiSign.",
+    "Authorised Digital Signature Certificate dealer and reseller for options from SpeedSign, PantaSign, Care4Sign and ProDigiSign in India.",
   areaServed: { "@type": "Country", name: "India" },
   knowsLanguage: ["en-IN", "hi-IN"],
   sameAs: ["https://g.page/r/Cd1IFJTvW_XIEB0/"],
@@ -147,9 +147,110 @@ const faq = {
   ],
 };
 
+const whichDscFaq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Is a combo DSC always required for e-tendering?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Not always. CPPP guidance and many tenders use signing and encryption, but a specific state portal or tender may ask for signing only. Read the active tender and portal DSC page, then choose.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can I use one DSC for GST, MCA and income tax?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Often the same signing certificate can be registered on more than one portal, but the signer must be authorised for that portal and the certificate must be active. Confirm each portal’s registration step.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Is a DGFT certificate different from a normal combo?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "DGFT uses a Class 2 or Class 3 DSC and, for an IEC holder, an IEC-based certificate. Confirm whether your task needs the IEC-linked DGFT product or an ordinary Class 3 certificate.",
+      },
+    },
+  ],
+};
+
+const bulkFaq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Is there a fixed bulk DSC discount?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. The certificate price gets 10% off for 2–5 certificates, 15% for 6–10 and 20% for 11 or more. The discount applies to the certificate subtotal only; tokens and courier are not discounted. The provider, product, validity and token quantity are added separately.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How many certificates can one DSC token hold?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "One Precision or mToken can store up to five certificates where the issuer and portal allow it. Enter certificate quantity and token quantity separately. Different signers or entities may still need separate tokens, so confirm before sharing.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can I mix providers or validities in one bulk order?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Send the split you need. We will confirm whether it can be quoted together and how delivery and invoicing would work.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Do you support resellers and consultants?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Send the expected monthly or project quantity, provider preference and delivery locations. We will confirm what can be supported.",
+      },
+    },
+  ],
+};
+
+const softwareFaq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Where do I download the Precision or mToken DSC driver?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Use the official Precision InnaITKey download page, the manufacturer’s mToken page or a licensed CA download page that lists the token driver. Download only from an official source and check the publisher before installing.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What should I do if the portal does not detect the token?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Confirm the driver matches the exact token model, restart the browser, try another USB port, and check whether the certificate is expired or the portal expects signing versus encryption. On a managed laptop, confirm the token and driver are allowed.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can I use a Precision or mToken on another computer?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Usually yes, after installing the correct driver on that computer. A managed or locked-down computer may block driver installation.",
+      },
+    },
+  ],
+};
+
 const pages = [
   { name: "index.html", route: "/", structuredData: [organization, website, faq, enquiryService] },
-  { name: "privacy.html", route: "/privacy.html", title: "Privacy notice | DSC India" },
+  { name: "privacy.html", route: "/privacy.html", title: "Privacy notice: what DSC India collects and avoids | DSC India" },
   {
     name: "about.html",
     route: "/about.html",
@@ -186,14 +287,35 @@ const pages = [
   {
     name: "dsc-price-in-india.html",
     route: "/dsc-price-in-india.html",
-    title: "DSC price list: provider-wise rates including GST | DSC India",
+    title: "Class 3 DSC price in India 2026: GST-inclusive rates | DSC India",
     extraRecords: priceProducts,
   },
   {
     name: "order.html",
     route: "/order.html",
-    title: "Build your DSC order and see the total | DSC India",
+    title: "DSC price calculator: build your order and total | DSC India",
     schemaType: "WebPage",
+  },
+  {
+    name: "which-dsc-do-i-need.html",
+    route: "/which-dsc-do-i-need.html",
+    title: "Which DSC do I need? Check by portal | DSC India",
+    schemaType: "WebPage",
+    extraRecords: [whichDscFaq],
+  },
+  {
+    name: "bulk-dsc-order.html",
+    route: "/bulk-dsc-order.html",
+    title: "Bulk DSC rate request for multiple certificates | DSC India",
+    schemaType: "WebPage",
+    extraRecords: [bulkFaq],
+  },
+  {
+    name: "dsc-token-software-download.html",
+    route: "/dsc-token-software-download.html",
+    title: "Precision and mToken DSC software download | DSC India",
+    schemaType: "WebPage",
+    extraRecords: [softwareFaq],
   },
   {
     name: "dsc-renewal.html",
@@ -290,6 +412,13 @@ const decodeAttribute = (value) =>
     .replaceAll("&lt;", "<")
     .replaceAll("&gt;", ">");
 
+const escapeAttribute = (value) =>
+  value
+    .replaceAll("&", "&amp;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+
 /** Article pages get page-level Article and BreadcrumbList records. */
 function pageStructuredData(page, canonicalUrl, description, modified, published) {
   const headline = page.title.replace(/ \| DSC India$/, "");
@@ -372,9 +501,34 @@ for (const page of pages) {
   const description = decodeAttribute(
     contents.match(/<meta name="description" content="([^"]*)"/i)?.[1] ?? "",
   );
+  // The page's own <title> is authoritative so the metadata optimizer and the
+  // schema/OG output cannot drift apart.
+  const title = decodeAttribute(
+    contents.match(/<title>([^<]*)<\/title>/i)?.[1] ?? page.title ?? "DSC India",
+  );
+  const pageMeta = { ...page, title };
+  // Keep social titles and descriptions aligned with the page metadata that
+  // search engines and the metadata optimizer actually use.
+  contents = contents
+    .replace(
+      /<meta property="og:title" content="[^"]*">/i,
+      `<meta property="og:title" content="${escapeAttribute(title)}">`,
+    )
+    .replace(
+      /<meta property="og:description" content="[^"]*">/i,
+      `<meta property="og:description" content="${escapeAttribute(description)}">`,
+    )
+    .replace(
+      /<meta name="twitter:title" content="[^"]*">/i,
+      `<meta name="twitter:title" content="${escapeAttribute(title)}">`,
+    )
+    .replace(
+      /<meta name="twitter:description" content="[^"]*">/i,
+      `<meta name="twitter:description" content="${escapeAttribute(description)}">`,
+    );
   const baseRecords =
     page.structuredData ??
-    pageStructuredData(page, canonicalUrl, description, modified, published);
+    pageStructuredData(pageMeta, canonicalUrl, description, modified, published);
   const records = [
     ...(Array.isArray(baseRecords) ? baseRecords : [baseRecords]),
     ...(page.extraRecords ?? []),
@@ -385,7 +539,7 @@ for (const page of pages) {
   }
   contents = contents.replace(
     token,
-    `${socialTags(contents, page.title ?? "DSC India", description)}${token}`,
+    `${socialTags(contents, title, description)}${token}`,
   );
   contents = contents.replace(token, seoTags(canonicalUrl, records, true));
   if (name === "index.html") {

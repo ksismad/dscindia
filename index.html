@@ -53,7 +53,7 @@
       <section class="hero" id="top">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-dot"></span><span data-en="Digital Signature Certificates · India" data-hi="डिजिटल सिग्नेचर सर्टिफिकेट · भारत">Digital Signature Certificates · India</span></p>
-          <h1 data-en="A DSC for your task. <em>Clear checks before you apply.</em>" data-hi="आपके काम के लिए DSC. <em>आवेदन से पहले साफ़ जांच।</em>">A DSC for your task. <em>Clear checks before you apply.</em></h1>
+          <h1 data-en="A Digital Signature Certificate for your task. <em>Clear checks before you apply.</em>" data-hi="आपके काम के लिए Digital Signature Certificate. <em>आवेदन से पहले साफ़ जांच।</em>">A Digital Signature Certificate for your task. <em>Clear checks before you apply.</em></h1>
           <p class="hero-intro" data-en="Start with the portal and the person who will sign—not a product guess. We’ll help you compare current options from four listed providers and understand what to confirm next." data-hi="उत्पाद का अनुमान लगाने के बजाय portal और हस्ताक्षर करने वाले व्यक्ति से शुरुआत करें। हम चार सूचीबद्ध प्रदाताओं के मौजूदा विकल्पों की तुलना और अगले कदम समझने में मदद करेंगे।">Start with the portal and the person who will sign—not a product guess. We’ll help you compare current options from four listed providers and understand what to confirm next.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="./order.html">
@@ -64,6 +64,7 @@
           </div>
           <div class="hero-trust" aria-label="Enquiry details">
             <span><i aria-hidden="true">✓</i><span data-en="No PAN, PIN or OTP in chat" data-hi="चैट में PAN, PIN या OTP नहीं">No PAN, PIN or OTP in chat</span></span>
+            <span><i aria-hidden="true">✓</i><span data-en="Authorised DSC dealer and reseller" data-hi="अधिकृत DSC डीलर और रीसेलर">Authorised DSC dealer and reseller</span></span>
             <span><i aria-hidden="true">✓</i><span data-en="Online enquiries across India" data-hi="पूरे भारत में ऑनलाइन पूछताछ">Online enquiries across India</span></span>
           </div>
         </div>
@@ -95,6 +96,8 @@
             <p data-en="Choose the product, provider, validity and token. The estimate updates immediately, then WhatsApp opens with the exact selection. We confirm availability and the final amount before you pay." data-hi="उत्पाद, प्रदाता, वैधता और टोकन चुनें। अनुमान तुरंत बदलता है, फिर WhatsApp में पूरी जानकारी भर जाती है। भुगतान से पहले हम उपलब्धता और अंतिम राशि की पुष्टि करते हैं।">Choose the product, provider, validity and token. The estimate updates immediately, then WhatsApp opens with the exact selection. We confirm availability and the final amount before you pay.</p>
             <ul class="quick-price-points">
               <li data-en="Certificate rates include GST" data-hi="प्रमाणपत्र दरें GST सहित">Certificate rates include GST</li>
+              <li data-en="2–5: 10%, 6–10: 15%, 11+: 20% off the certificate price" data-hi="2–5: 10%, 6–10: 15%, 11+: 20% प्रमाणपत्र मूल्य पर छूट">2–5: 10%, 6–10: 15%, 11+: 20% off the certificate price</li>
+              <li data-en="Up to 5 certificates can be stored on one token" data-hi="एक टोकन में 5 तक प्रमाणपत्र रखे जा सकते हैं">Up to 5 certificates can be stored on one token</li>
               <li data-en="Precision token includes the bulk PDF signing utility" data-hi="Precision टोकन में बल्क PDF साइनिंग utility शामिल">Precision token includes the bulk PDF signing utility</li>
               <li data-en="No payment and no identity documents on this site" data-hi="इस साइट पर भुगतान या पहचान दस्तावेज़ नहीं">No payment and no identity documents on this site</li>
             </ul>
@@ -136,8 +139,12 @@
                 </select>
               </label>
               <label class="quick-price-field">
-                <span data-en="Quantity" data-hi="संख्या">Quantity</span>
+                <span data-en="Certificate qty" data-hi="प्रमाणपत्र संख्या">Certificate qty</span>
                 <input type="number" inputmode="numeric" min="1" max="50" value="1" data-price-quantity aria-label="Certificate quantity">
+              </label>
+              <label class="quick-price-field">
+                <span data-en="Token qty" data-hi="टोकन संख्या">Token qty</span>
+                <input type="number" inputmode="numeric" min="0" max="50" value="1" data-price-token-quantity aria-label="Token quantity">
               </label>
             </div>
             <div class="quick-price-result">
@@ -307,6 +314,12 @@
         </div>
         <div class="guide-grid">
           <article class="guide-card">
+            <p class="guide-type">CERTIFICATE CHOICE · PORTAL FIRST</p>
+            <h3><a href="./which-dsc-do-i-need.html">Which DSC do I need? Check by portal</a></h3>
+            <p>Match GST, MCA, income tax, EPFO, GeM, e-tender, ICEGATE and DGFT work to a starting point.</p>
+            <a class="guide-link" href="./which-dsc-do-i-need.html">Use the portal finder <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="guide-card">
             <p class="guide-type">DSC BASICS · CHECKLIST</p>
             <h3><a href="./dsc-application-checklist.html">Digital Signature Certificate application checklist</a></h3>
             <p>Check portal, subscriber, signing capability, setup, full cost and issuer before you proceed.</p>
@@ -323,6 +336,12 @@
             <h3><a href="./dsc-for-gst-mca.html">DSC for GST or MCA filing: what should you check?</a></h3>
             <p>Start with the exact filing, signer and portal instructions—not a generic product label.</p>
             <a class="guide-link" href="./dsc-for-gst-mca.html">Read the GST and MCA guide <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="guide-card">
+            <p class="guide-type">COST · MULTIPLE CERTIFICATES</p>
+            <h3><a href="./bulk-dsc-order.html">Bulk DSC orders: request a rate</a></h3>
+            <p>Ordering for a team, tender or reseller? Send the quantity and requirement for a bulk quote.</p>
+            <a class="guide-link" href="./bulk-dsc-order.html">Request a bulk rate <span aria-hidden="true">→</span></a>
           </article>
           <article class="guide-card">
             <p class="guide-type">COST · BUYER CHECKLIST</p>
@@ -378,6 +397,12 @@
             <p>Verify drivers, browsers, managed-laptop limits, replacement terms and PIN safety.</p>
             <a class="guide-link" href="./usb-token-for-dsc.html">Read the token guide <span aria-hidden="true">→</span></a>
           </article>
+          <article class="guide-card">
+            <p class="guide-type">SOFTWARE · PRECISION & MTOKEN</p>
+            <h3><a href="./dsc-token-software-download.html">Precision and mToken driver downloads</a></h3>
+            <p>Official pages for the InnaITKey and mToken drivers, plus install order and detection checks.</p>
+            <a class="guide-link" href="./dsc-token-software-download.html">Open the software guide <span aria-hidden="true">→</span></a>
+          </article>
         </div>
       </section>
 
@@ -417,7 +442,7 @@
             <a class="card-link" data-provider="ProDigiSign" href="https://wa.me/917388288022?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20ProDigiSign%20options." target="_blank" rel="noopener noreferrer"><span data-en="Enquire about ProDigiSign" data-hi="ProDigiSign के बारे में पूछें">Enquire about ProDigiSign</span><span aria-hidden="true">↗</span></a>
           </article>
         </div>
-        <p class="disclaimer"><span class="disclaimer-mark">i</span><span data-en="DSC India is an enquiry and facilitation website, not a Certifying Authority. Digital Signature Certificates, where applicable, are issued by the relevant licensed Certifying Authority. Provider names identify options available through our authorized relationships; availability and terms are confirmed at enquiry." data-hi="DSC India पूछताछ और सहायता के लिए वेबसाइट है, Certifying Authority नहीं। लागू होने पर Digital Signature Certificate संबंधित लाइसेंस प्राप्त Certifying Authority जारी करती है। प्रदाताओं के नाम हमारे अधिकृत संबंधों में उपलब्ध विकल्प पहचानने के लिए हैं; उपलब्धता और शर्तों की पुष्टि पूछताछ के समय होगी।">DSC India is an enquiry and facilitation website, not a Certifying Authority. Digital Signature Certificates, where applicable, are issued by the relevant licensed Certifying Authority. Provider names identify options available through our authorized relationships; availability and terms are confirmed at enquiry.</span><a class="cca-link" href="https://cca.gov.in/licensed_ca.html" target="_blank" rel="noopener noreferrer" data-en="Check the CCA licensed-CA directory ↗" data-hi="CCA licensed-CA directory देखें ↗">Check the CCA licensed-CA directory ↗</a></p>
+        <p class="disclaimer"><span class="disclaimer-mark">i</span><span data-en="DSC India is an authorised DSC dealer and reseller, not a Certifying Authority. Digital Signature Certificates, where applicable, are issued by the relevant licensed Certifying Authority. Provider names identify options available through our authorised relationships; availability and terms are confirmed at enquiry." data-hi="DSC India एक अधिकृत DSC डीलर और रीसेलर है, Certifying Authority नहीं। लागू होने पर Digital Signature Certificate संबंधित लाइसेंस प्राप्त Certifying Authority जारी करती है। प्रदाताओं के नाम हमारे अधिकृत संबंधों में उपलब्ध विकल्प पहचानने के लिए हैं; उपलब्धता और शर्तों की पुष्टि पूछताछ के समय होगी।">DSC India is an authorised DSC dealer and reseller, not a Certifying Authority. Digital Signature Certificates, where applicable, are issued by the relevant licensed Certifying Authority. Provider names identify options available through our authorised relationships; availability and terms are confirmed at enquiry.</span><a class="cca-link" href="https://cca.gov.in/licensed_ca.html" target="_blank" rel="noopener noreferrer" data-en="Check the CCA licensed-CA directory ↗" data-hi="CCA licensed-CA directory देखें ↗">Check the CCA licensed-CA directory ↗</a></p>
       </section>
 
       <section class="how-section" id="how-it-works">

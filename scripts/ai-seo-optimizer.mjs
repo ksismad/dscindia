@@ -18,6 +18,10 @@ const pages = [
   "dsc-for-gem.html",
   "dsc-for-income-tax.html",
   "usb-token-for-dsc.html",
+  "order.html",
+  "which-dsc-do-i-need.html",
+  "bulk-dsc-order.html",
+  "dsc-token-software-download.html",
 ];
 
 const responseSchema = {

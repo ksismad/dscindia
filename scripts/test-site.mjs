@@ -112,7 +112,8 @@ test("internal links, assets and section anchors resolve", () => {
     if (!name.endsWith(".html")) continue;
     for (const [, href] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
       if (/^(?:[a-z]+:|#)/i.test(href)) continue;
-      const [filePart, fragment] = href.split("#");
+      const [beforeHash, fragment] = href.split("#");
+      const filePart = beforeHash.split("?")[0];
       const targetName = filePart === "" ? name : path.posix.basename(filePart);
       if (filePart !== "" && !documents.has(targetName)) {
         assert.ok(assets.has(targetName), `${name}: missing file ${href}`);
@@ -222,6 +223,27 @@ test("the quick order page builds a deterministic total from visible choices", a
   assert.match(app, /bulkDialog\.open/);
 });
 
+test("the chatbot uses a mobile sheet with viewport, scroll-lock and safe-area handling", async () => {
+  const styles = await readFile(path.join(root, "styles.css"), "utf8");
+  const client = await readFile(path.join(root, "chatbot.js"), "utf8");
+  assert.match(styles, /body\.dsc-chat-open\s*\{\s*overflow:\s*hidden/);
+  assert.match(styles, /env\(safe-area-inset-bottom\)/);
+  assert.match(styles, /100dvh/);
+  assert.match(client, /visualViewport/);
+  assert.match(client, /document\.body\.classList\.toggle\("dsc-chat-open"/);
+});
+
+test("new portal, bulk and token software pages are linked from the homepage", () => {
+  const page = documents.get("index.html");
+  for (const href of [
+    "which-dsc-do-i-need.html",
+    "bulk-dsc-order.html",
+    "dsc-token-software-download.html",
+  ]) {
+    assert.match(page, new RegExp(`href="\\./${href}"`), `homepage link ${href}`);
+  }
+});
+
 test("the price catalog matches every published table and the token charges", () => {
   const page = documents.get("dsc-price-in-india.html");
   for (const product of priceData.products) {
@@ -273,4 +295,37 @@ test("the homepage shows a quick price check wired to the shared catalog", () =>
     page.includes(`>₹${defaultTotal.toLocaleString("en-IN")}<`),
     `initial total should be ₹${defaultTotal}`,
   );
+});
+
+test("bulk discount applies only to certificates, with separate token quantity", async () => {
+  assert.equal(priceData.tokenCapacity, 5);
+  assert.deepEqual(
+    [1, 2, 5, 6, 10, 11, 25].map((qty) => priceData.discountPercent(qty)),
+    [0, 10, 10, 15, 15, 20, 20],
+    "discount tiers: 2–5 = 10%, 6–10 = 15%, 11+ = 20%",
+  );
+  assert.deepEqual(
+    [1, 5, 6, 10, 11, 25].map((qty) => priceData.suggestedTokenQuantity(qty)),
+    [1, 1, 2, 2, 3, 5],
+    "one token stores up to five certificates",
+  );
+
+  for (const name of [
+    "index.html",
+    "dsc-price-in-india.html",
+    "order.html",
+    "bulk-dsc-order.html",
+  ]) {
+    const html = documents.get(name);
+    assert.match(html, /data-price-token-quantity|data-bulk-token-quantity/, `${name}: token quantity`);
+    assert.match(html, /up to 5 certificates|up to five certificates/i, `${name}: token capacity notice`);
+  }
+  assert.match(documents.get("order.html"), /2–5 certificates get 10%/);
+  assert.match(documents.get("bulk-dsc-order.html"), /11 or more[\s\S]{0,80}20%/);
+
+  const app = await readFile(path.join(root, "app.js"), "utf8");
+  assert.match(app, /discountPercent\(qty\)/);
+  assert.match(app, /certificateAfterDiscount \+ tokens \+ courier/);
+  assert.match(app, /tokens and courier are not discounted/i);
+  assert.match(app, /suggestedTokenQuantity/);
 });

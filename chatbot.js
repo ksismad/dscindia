@@ -23,8 +23,8 @@ const translations = {
     suggestionHeading: "Matching pages",
     google: "Search this on Google",
     official: "Official",
-    answerWhatsapp: "Continue on WhatsApp",
-    answerNote: "For a specific answer, tell us the portal and the exact task on WhatsApp.",
+    answerWhatsapp: "Get a quote on WhatsApp",
+    answerNote: "Send the portal, signer and quantity for a quick quote. Do not send PAN, OTP, KYC PIN, passwords, private keys or document images.",
   },
   hi: {
     welcome:
@@ -43,8 +43,8 @@ const translations = {
     suggestionHeading: "मिलते-जुलते पेज",
     google: "Google पर खोजें",
     official: "आधिकारिक",
-    answerWhatsapp: "WhatsApp पर आगे बढ़ें",
-    answerNote: "सटीक उत्तर के लिए WhatsApp पर पोर्टल और सही काम बताएं।",
+    answerWhatsapp: "WhatsApp पर कोटेशन लें",
+    answerNote: "तुरंत कोटेशन के लिए पोर्टल, हस्ताक्षरकर्ता और संख्या बताएं। PAN, OTP, KYC PIN, पासवर्ड, private key या दस्तावेज़ की तस्वीर न भेजें।",
   },
 };
 
@@ -74,6 +74,30 @@ const quickQuestions = [
     },
   },
   {
+    en: "Which DSC do I need?",
+    hi: "मुझे कौन सा DSC चाहिए?",
+    question: {
+      en: "Which type of DSC do I need for my portal?",
+      hi: "मेरे पोर्टल के लिए किस प्रकार का DSC चाहिए?",
+    },
+  },
+  {
+    en: "Token software download?",
+    hi: "टोकन सॉफ़्टवेयर डाउनलोड?",
+    question: {
+      en: "Where do I download the Precision or mToken driver?",
+      hi: "Precision या mToken ड्राइवर कहाँ से डाउनलोड करें?",
+    },
+  },
+  {
+    en: "Bulk rates?",
+    hi: "बल्क दरें?",
+    question: {
+      en: "Can I get a bulk rate for more than one certificate?",
+      hi: "एक से अधिक प्रमाणपत्र पर बल्क दर मिल सकती है?",
+    },
+  },
+  {
     en: "Gorakhpur appointment?",
     hi: "गोरखपुर अपॉइंटमेंट?",
     question: {
@@ -84,10 +108,10 @@ const quickQuestions = [
 ];
 
 const fallbackPages = [
-  { en: "Class 3 DSC options", hi: "Class 3 DSC विकल्प", url: "./class-3-dsc.html" },
+  { en: "Which DSC do I need?", hi: "मुझे कौन सा DSC चाहिए?", url: "./which-dsc-do-i-need.html" },
   { en: "DSC price list", hi: "DSC कीमत सूची", url: "./dsc-price-in-india.html" },
-  { en: "Documents required", hi: "आवश्यक दस्तावेज़", url: "./documents-required-for-dsc.html" },
-  { en: "DSC for e-tendering", hi: "E-tendering के लिए DSC", url: "./dsc-for-e-tender.html" },
+  { en: "Precision and mToken software", hi: "Precision और mToken सॉफ़्टवेयर", url: "./dsc-token-software-download.html" },
+  { en: "Bulk DSC orders", hi: "बल्क DSC ऑर्डर", url: "./bulk-dsc-order.html" },
 ];
 
 const language = () => (document.documentElement.lang === "hi" ? "hi" : "en");
@@ -304,17 +328,32 @@ for (const suggestion of quickQuestions) {
 }
 transcript.append(suggestions);
 
+function syncViewport() {
+  const height = window.visualViewport?.height || window.innerHeight;
+  document.documentElement.style.setProperty(
+    "--dsc-chat-vh",
+    `${Math.max(320, Math.round(height))}px`,
+  );
+}
+syncViewport();
+window.visualViewport?.addEventListener("resize", syncViewport);
+
 function setOpen(open, focus = true) {
   panel.hidden = !open;
   launcher.setAttribute("aria-expanded", String(open));
+  document.body.classList.toggle("dsc-chat-open", open);
   if (open) {
+    syncViewport();
     alreadyOpened = true;
     try {
       window.sessionStorage.setItem(autoOpenKey, "1");
     } catch {
       alreadyOpened = true;
     }
-    if (focus) input.focus();
+    if (focus) {
+      input.focus();
+      window.setTimeout(() => input.scrollIntoView({ block: "nearest" }), 50);
+    }
   } else launcher.focus();
 }
 

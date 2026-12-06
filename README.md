@@ -1,9 +1,10 @@
 # DSC India
 
-A lightweight static enquiry website for Digital Signature Certificate options
-from SpeedSign, PantaSign, Care4Sign and ProDigiSign. Every enquiry link opens
-WhatsApp at the dedicated number in `app.js`. The site does not collect or store
-PAN, KYC PINs, OTPs, identity documents or payment details.
+A lightweight static website for an authorised DSC dealer and reseller, selling
+Digital Signature Certificate options from SpeedSign, PantaSign, Care4Sign and
+ProDigiSign. Every order and enquiry link opens WhatsApp at the dedicated number
+in `app.js`. The site does not collect or store PAN, KYC PINs, OTPs, identity
+documents or payment details.
 
 The official Controller of Certifying Authorities licensed-CA directory page
 lists all four names and links to their disclosure records. The website links to
@@ -33,9 +34,9 @@ If you later connect a registered custom domain, change `SITE_URL` in
 `netlify.toml` to that HTTPS origin and redeploy so canonical metadata and the
 sitemap use the primary domain.
 
-The DSC chatbot runs in `netlify/functions/chat.mjs` with Numes' `deepseek/deepseek-v4.1-flash:free` as the primary model and Gemini 3.5 Flash-Lite as fallback. Add `NUMES_API_KEY` and `GEMINI_API_KEY` as Netlify site environment variables; both are used only by the server-side function. Free Numes model requests require a verified Numes account email. Responses identify the selected route in `x-dsc-ai-provider` and the Numes result as `used`, `no_usable_response`, or `not_configured` in `x-dsc-ai-numes-status`; Numes answers also include the returned model and upstream endpoint in `x-dsc-ai-model` and `x-dsc-ai-upstream-provider`. The GitHub Actions secret used by the metadata workflow is not automatically available to Netlify. The Numes key is not needed in GitHub because no repository workflow calls Numes. Never put either key in site files or browser code.
+The DSC chatbot runs in `netlify/functions/chat.mjs`. Reviewed answers for common portal, price, token, renewal and bulk questions are served first from the function's stored source catalog; those answers do not call an AI provider. When no stored answer matches, the function uses Numes' `deepseek/deepseek-v4.1-flash:free` as the primary model and Gemini 3.5 Flash-Lite as fallback. Add `NUMES_API_KEY` and `GEMINI_API_KEY` as Netlify site environment variables; both are used only by the server-side function. Free Numes model requests require a verified Numes account email. Responses identify the selected route in `x-dsc-ai-provider` and the Numes result as `used`, `no_usable_response`, or `not_configured` in `x-dsc-ai-numes-status`; Numes answers also include the returned model and upstream endpoint in `x-dsc-ai-model` and `x-dsc-ai-upstream-provider`. The GitHub Actions secret used by the metadata workflow is not automatically available to Netlify. The Numes key is not needed in GitHub because no repository workflow calls Numes. Never put either key in site files or browser code.
 
-Numes' `:free` qualifier routes only to zero-priced endpoints and does not fall back to paid endpoints, but free endpoints have separate rate limits and may be unavailable. If the Numes request fails or its response is malformed or cannot be validated against approved sources, the chatbot tries Gemini. If neither model is available, a built-in index of this website's own guides answers common questions, so the widget never dead-ends on a 502. Gemini usage is quota-limited, so unlimited use is not available. The function limits request and reply sizes, uses a fixed source catalog, and does not store conversation transcripts. Visitor messages go to Numes first and may also go to Google Gemini, as explained in the privacy notice. After adding or rotating a variable, trigger a new production deploy for the function to receive it. The bilingual widget offers common DSC questions and opens automatically once after eight seconds per browser tab session; visitors can close it and reopen it from the launcher.
+Numes' `:free` qualifier routes only to zero-priced endpoints and does not fall back to paid endpoints, but free endpoints have separate rate limits and may be unavailable. If a question does not match a stored answer and the Numes request fails, or its response is malformed or cannot be validated against approved sources, the chatbot tries Gemini. If neither model is available, a built-in index of this website's own guides answers common questions, so the widget never dead-ends on a 502. Gemini usage is quota-limited, so unlimited use is not available. The function limits request and reply sizes, uses a fixed source catalog, and does not store conversation transcripts. Visitor messages that are not answered from stored knowledge go to Numes first and may also go to Google Gemini, as explained in the privacy notice. After adding or rotating a variable, trigger a new production deploy for the function to receive it. The bilingual widget offers common DSC questions and opens automatically once after eight seconds per browser tab session; visitors can close it and reopen it from the launcher. On small screens the panel uses a near-full-screen sheet with a scroll lock and safe-area padding.
 
 To suggest official pages with a question, add `GOOGLE_CSE_KEY` and `GOOGLE_CSE_ID` from a Google Programmable Search Engine as Netlify environment variables. The function sends only the visitor's current question to the Google Custom Search JSON API, keeps results on this site or on allowlisted official domains (`.gov.in`, `.nic.in`, `cca.gov.in` and similar), marks them as official, and never shows other domains. Without those variables, no question is sent to Google: the chatbot shows its curated site links plus a normal Google search link that opens only when the visitor clicks it. The WhatsApp button is always available with the question prefilled.
 
@@ -56,8 +57,13 @@ To suggest official pages with a question, add `GOOGLE_CSE_KEY` and `GOOGLE_CSE_
 - The price page lists four providers' published GST-inclusive certificate rates
   checked on 6 December 2026, plus a ₹350 Precision or mToken and ₹100 all-India
   courier. Re-check the linked provider pages and update `prices.js`, the price
-  table and the "checked on" date before changing any figure. Bulk orders are
-  quoted manually; do not invent a bulk slab or discount.
+  table and the "checked on" date before changing any figure. Certificate
+  discounts are 10% for 2–5 certificates, 15% for 6–10 and 20% for 11 or more,
+  applied to the certificate subtotal only; tokens and courier are never
+  discounted. One token can store up to five certificates where the issuer and
+  portal allow it, so certificate and token quantities are entered separately.
+  10 or more certificates opens the bulk form automatically. Do not invent any
+  other discount.
 - The order page does not take payment and does not collect identity data. It
   only prepares a WhatsApp message. Keep it that way unless a properly reviewed
   payment and privacy flow is added.

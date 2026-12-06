@@ -107,9 +107,10 @@ test("works without AI keys and never dead-ends on a 502", async () => {
     }),
   );
   assert.equal(result.status, 200);
-  assert.equal(result.headers.get("x-dsc-ai-provider"), "local");
+  assert.equal(result.headers.get("x-dsc-ai-provider"), "stored");
   assert.equal(result.headers.get("cache-control"), "no-store");
   const body = await result.json();
+  assert.equal(body.answeredFrom, "stored");
   assert.equal(typeof body.answer, "string");
   assert.ok(body.answer.length > 20);
   assert.ok(Array.isArray(body.sources));
@@ -151,7 +152,7 @@ test("uses Numes first and returns only allowlisted sources", async () => {
     );
   };
   const result = await handler(
-    request({ messages: [{ role: "user", content: "What DSC do I need for a tender?" }] }),
+    request({ messages: [{ role: "user", content: "How does a certifying authority validate a subscriber?" }] }),
   );
   assert.equal(result.status, 200);
   assert.equal(result.headers.get("x-dsc-ai-provider"), "numes");
@@ -210,7 +211,7 @@ test("class guidance forbids a universal class claim and exposes CCA references"
   const result = await handler(
     request({
       messages: [
-        { role: "user", content: "Which DSC class will work for my e-tender?" },
+        { role: "user", content: "How should I interpret certificate categories for a portal?" },
       ],
     }),
   );
@@ -256,7 +257,7 @@ test("falls back to Gemini when Numes is unavailable", async () => {
   };
 
   const result = await handler(
-    request({ messages: [{ role: "user", content: "Which documents do I need?" }] }),
+    request({ messages: [{ role: "user", content: "How does the issuer check my application?" }] }),
   );
   assert.equal(result.status, 200);
   assert.equal(result.headers.get("x-dsc-ai-provider"), "gemini");
@@ -380,6 +381,45 @@ test("answers a bulk PDF question with the Precision token inclusion", async () 
   );
 });
 
+test("stored answers cover portal choice, token software and bulk orders with a quote action", async () => {
+  clearAiKeys();
+  globalThis.fetch = async () => {
+    throw new Error("stored answers must not call an AI provider");
+  };
+  for (const [question, expectedSource, expectedText] of [
+    [
+      "Which DSC do I need for my portal?",
+      "which-dsc-do-i-need.html",
+      /not a guarantee/i,
+    ],
+    [
+      "Where do I download the Precision or mToken driver?",
+      "dsc-token-software-download.html",
+      /InnaITKey/i,
+    ],
+    [
+      "Can I get a bulk rate for 50 certificates?",
+      "bulk-dsc-order.html",
+      /20% for 11 or more/i,
+    ],
+  ]) {
+    const result = await handler(
+      request({ language: "en", messages: [{ role: "user", content: question }] }),
+    );
+    assert.equal(result.status, 200, question);
+    assert.equal(result.headers.get("x-dsc-ai-provider"), "stored", question);
+    const body = await result.json();
+    assert.equal(body.answeredFrom, "stored", question);
+    assert.match(body.answer, expectedText, question);
+    assert.ok(
+      body.sources.some((source) => source.url.includes(expectedSource)),
+      `${question}: source ${expectedSource}`,
+    );
+    assert.match(body.whatsappUrl, /^https:\/\/wa\.me\/917388288022\?text=/, question);
+    assert.equal(new URL(body.searchUrl).hostname, "www.google.com", question);
+  }
+});
+
 test("filters Google results to trusted official domains and excludes cited pages", async () => {
   clearAiKeys();
   process.env.NUMES_API_KEY = "numes-test-key";
@@ -408,7 +448,7 @@ test("filters Google results to trusted official domains and excludes cited page
     assert.equal(parsed.searchParams.get("key"), "cse-key");
     assert.equal(parsed.searchParams.get("cx"), "cse-id");
     assert.equal(parsed.searchParams.get("safe"), "high");
-    assert.equal(parsed.searchParams.get("q"), "GeM bid signing");
+    assert.equal(parsed.searchParams.get("q"), "portal signature help");
     return new Response(
       JSON.stringify({
         items: [
@@ -444,23 +484,28 @@ test("filters Google results to trusted official domains and excludes cited page
   };
 
   const result = await handler(
-    request({ messages: [{ role: "user", content: "GeM bid signing" }] }),
+    request({ messages: [{ role: "user", content: "portal signature help" }] }),
   );
   assert.equal(result.status, 200);
   const body = await result.json();
-  assert.deepEqual(
-    body.suggestions.map((suggestion) => suggestion.url),
-    [
-      "https://gem.gov.in/help",
-      "https://www.mca.gov.in/content/mca/global/en/home.html",
-      `${origin}/dsc-for-gem.html`,
-      `${origin}/class-3-signing-vs-combo-dsc.html`,
-      `${origin}/class-3-dsc.html`,
-    ],
-  );
+  const urls = body.suggestions.map((suggestion) => suggestion.url);
+  assert.deepEqual(urls.slice(0, 2), [
+    "https://gem.gov.in/help",
+    "https://www.mca.gov.in/content/mca/global/en/home.html",
+  ]);
+  assert.ok(!urls.includes("https://untrusted.example/dsc"));
+  assert.ok(!urls.includes("http://cca.gov.in/licensed_ca.html"));
+  assert.ok(!urls.includes(`${origin}/dsc-for-e-tender.html`));
+  for (const url of urls) {
+    const parsed = new URL(url);
+    assert.ok(
+      parsed.origin === origin || parsed.hostname.endsWith(".gov.in"),
+      `unexpected suggestion host ${parsed.hostname}`,
+    );
+  }
   assert.equal(body.suggestions[0].official, true);
   assert.equal(body.suggestions[0].snippet, "Official GeM seller help.");
-  assert.equal(body.suggestions[2].official, false);
+  assert.ok(body.suggestions.slice(2).every((suggestion) => !suggestion.official));
 });
 
 test("returns an empty suggestion list but keeps the WhatsApp and Google actions", async () => {
@@ -530,11 +575,12 @@ class MockElement {
 
 function makePage(sessionValues, fetchImpl) {
   const body = new MockElement();
+  body.classList = { toggle() {} };
   const timers = [];
   const languageButton = new MockElement();
   const document = {
     body,
-    documentElement: { lang: "en" },
+    documentElement: { lang: "en", style: { setProperty() {} } },
     createElement: () => new MockElement(),
     getElementById: (id) => (id === "year" ? new MockElement() : null),
     querySelectorAll: () => [],
@@ -624,7 +670,7 @@ test("chat client initializes, auto-opens once and renders answer suggestions an
 
   const suggestions = transcript.children.at(-1);
   assert.equal(suggestions.className, "dsc-chat-suggestions");
-  assert.equal(suggestions.children.length, 4);
+  assert.equal(suggestions.children.length, 7);
   assert.equal(suggestions.children[0].dataset.en, "DSC for e-tender or GeM?");
   input.value = "GeM bid signing";
   await form.listeners.submit({ preventDefault() {} });

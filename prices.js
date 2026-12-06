@@ -7,7 +7,42 @@
     checked: "2026-12-06",
     currency: "INR",
     courier: 100,
-    tokenNote: "Token is charged per certificate. Courier is charged once per order.",
+    tokenCapacity: 5,
+    tokenNote:
+      "One Precision or mToken can store up to 5 certificates where the issuer and portal allow it. Confirm before sharing a token between different signers. Tokens and courier are not discounted.",
+    bulkDiscounts: [
+      {
+        minQuantity: 2,
+        maxQuantity: 5,
+        percent: 10,
+        label: "2–5 certificates",
+      },
+      {
+        minQuantity: 6,
+        maxQuantity: 10,
+        percent: 15,
+        label: "6–10 certificates",
+      },
+      {
+        minQuantity: 11,
+        maxQuantity: null,
+        percent: 20,
+        label: "11 or more certificates",
+      },
+    ],
+    discountPercent(quantity) {
+      const count = Math.max(1, Math.trunc(Number(quantity) || 1));
+      const tier = this.bulkDiscounts.find(
+        (item) =>
+          count >= item.minQuantity &&
+          (item.maxQuantity === null || count <= item.maxQuantity),
+      );
+      return tier?.percent ?? 0;
+    },
+    suggestedTokenQuantity(quantity) {
+      const count = Math.max(1, Math.trunc(Number(quantity) || 1));
+      return Math.max(1, Math.ceil(count / this.tokenCapacity));
+    },
     providers: [
       { id: "SpeedSign", name: "SpeedSign" },
       { id: "PantaSign", name: "PantaSign" },
