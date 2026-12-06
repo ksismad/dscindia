@@ -51,30 +51,25 @@ h1 { max-width: 570px; margin: 24px 0 18px; color: var(--navy); font-size: clamp
 h1 em { color: var(--green); font-style: normal; }
 .hero-intro { max-width: 480px; margin-bottom: 28px; color: var(--muted); font-size: 15px; line-height: 1.8; }
 .hero-actions { display: flex; align-items: center; gap: 25px; }
-.hero-shortcuts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
-.hero-shortcuts a { min-height: 36px; padding: 0 12px; display: inline-flex; align-items: center; gap: 9px; border: 1px solid #e1e9e5; border-radius: 999px; color: #36534c; background: #fff; font-size: 11px; font-weight: 700; transition: border-color .2s, background .2s, transform .2s; }
-.hero-shortcuts a:hover { transform: translateY(-2px); border-color: #bed6ca; background: #f7fbf9; }
 .text-link, .inline-link { display: inline-flex; align-items: center; gap: 8px; color: var(--navy); font-size: 12px; font-weight: 700; transition: color .2s; }
 .privacy-note { display: flex; align-items: center; gap: 8px; margin: 23px 0 0; color: #748093; font-size: 11px; }
 .lock-icon { color: var(--green); font-size: 16px; }
-.hero-art { position: relative; z-index: 1; min-height: 360px; display: grid; place-items: center; }
+.hero-art { position: relative; z-index: 1; min-height: 390px; display: grid; place-items: center; }
 .orbit { position: absolute; width: 370px; height: 370px; border: 1px solid #d4e4de; border-radius: 50%; }
 .orbit-two { width: 300px; height: 300px; border-style: dashed; opacity: .8; }
-.certificate-card { position: relative; z-index: 1; width: min(320px, 78vw); height: 212px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #fff; border-radius: 13px; background: linear-gradient(135deg, #fff, #f4f8f6); box-shadow: 0 28px 75px #1f3a3226; transform: rotate(-5deg); }
-.certificate-top, .certificate-bottom { display: flex; align-items: center; justify-content: space-between; }
-.certificate-symbol { width: 34px; height: 34px; display: grid; place-items: center; color: white; background: var(--green); border-radius: 50%; font-weight: 700; }
-.certificate-label { color: #718078; font-size: 9px; font-weight: 800; letter-spacing: .12em; }
-.certificate-lines { display: grid; gap: 10px; }
-.certificate-lines span { width: 78%; height: 7px; display: block; border-radius: 9px; background: #dce5e1; }
-.certificate-lines span:nth-child(2) { width: 58%; }
-.certificate-lines span:nth-child(3) { width: 37%; }
-.certificate-bottom { color: #65756c; font-size: 10px; }
-.certificate-seal { width: 35px; height: 35px; display: grid; place-items: center; border: 1px solid #c8d8d1; border-radius: 50%; color: var(--green); font-size: 9px; font-weight: 800; }
-.floating-tag { position: absolute; z-index: 3; display: flex; align-items: center; gap: 8px; padding: 11px 14px; border: 1px solid #edf0f2; border-radius: 7px; color: #475569; background: white; box-shadow: 0 10px 24px #17263b12; font-size: 10px; font-weight: 700; }
-.tag-sign { top: 16%; right: -3%; }
-.tag-trust { bottom: 11%; left: -4%; }
-.tag-check { width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; color: var(--green); background: #e6f4ee; }
-.tag-spark { color: var(--saffron); font-size: 16px; }
+.hero-route-card { position: relative; z-index: 1; width: min(430px, 100%); padding: 22px; border: 1px solid #fff; border-radius: 17px; background: linear-gradient(145deg, #fff, #f8fbf9); box-shadow: 0 28px 75px #1f3a3226; }
+.hero-route-heading { margin-bottom: 11px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.hero-route-kicker { margin: 0 0 7px; color: var(--green); font-size: 8px; font-weight: 800; letter-spacing: .13em; }
+.hero-route-heading h2 { margin: 0; color: var(--navy); font-size: 19px; letter-spacing: -.5px; }
+.hero-route-count { flex-shrink: 0; padding: 7px 9px; border-radius: 999px; color: #45675b; background: #eaf4ef; font-size: 8px; font-weight: 800; letter-spacing: .07em; }
+.hero-route { padding: 13px 0; display: grid; grid-template-columns: 34px minmax(0, 1fr) 20px; align-items: center; gap: 12px; border-top: 1px solid #e9efec; transition: transform .2s; }
+.hero-route:hover { transform: translateX(3px); }
+.hero-route:focus-visible { outline: 3px solid #14825f55; outline-offset: 3px; border-radius: 5px; }
+.hero-route-number { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; color: var(--green); background: #eef6f2; font-size: 9px; font-weight: 800; }
+.hero-route-copy { display: grid; gap: 4px; }
+.hero-route-copy strong { color: var(--navy); font-size: 12px; }
+.hero-route-copy small { color: var(--muted); font-size: 10px; line-height: 1.45; }
+.hero-route-arrow { color: var(--green); font-size: 16px; }
 .hero-bottom { position: absolute; left: 10%; right: 10%; bottom: 0; min-height: 72px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #e8edef; color: #83908d; font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .hero-provider-link { color: inherit; transition: color .2s; }
 .hero-provider-link:hover { color: var(--green); }
@@ -238,13 +233,10 @@ h1 em { color: var(--green); font-style: normal; }
   .hero { min-height: unset; padding: 65px 7% 95px; grid-template-columns: 1fr; }
   h1 { margin-top: 19px; font-size: clamp(43px, 11vw, 58px); letter-spacing: -2.7px; }
   .hero-intro { max-width: 520px; font-size: 14px; }
-  .hero-shortcuts { gap: 7px; }
-  .hero-shortcuts a { min-height: 34px; padding: 0 10px; font-size: 10px; }
-  .hero-art { min-height: 330px; margin-top: 22px; }
+  .hero-art { min-height: unset; margin-top: 22px; }
+  .hero-route-card { padding: 18px; }
   .orbit { width: 310px; height: 310px; }
   .orbit-two { width: 255px; height: 255px; }
-  .tag-sign { top: 14%; right: 0; }
-  .tag-trust { bottom: 8%; left: 0; }
   .hero-bottom { min-height: 64px; left: 7%; right: 7%; align-items: flex-start; flex-direction: column; justify-content: center; gap: 8px; font-size: 8px; }
   .provider-ribbon { width: 100%; justify-content: space-between; gap: 8px; font-size: 9px; }
   .intro-section { padding-top: 75px; padding-bottom: 70px; }
