@@ -99,7 +99,7 @@
               <li data-en="2–5: 10%, 6–10: 15%, 11+: 20% off the certificate price" data-hi="2–5: 10%, 6–10: 15%, 11+: 20% प्रमाणपत्र मूल्य पर छूट">2–5: 10%, 6–10: 15%, 11+: 20% off the certificate price</li>
               <li data-en="Up to 5 certificates can be stored on one token" data-hi="एक टोकन में 5 तक प्रमाणपत्र रखे जा सकते हैं">Up to 5 certificates can be stored on one token</li>
               <li data-en="Precision token includes the bulk PDF signing utility" data-hi="Precision टोकन में बल्क PDF साइनिंग utility शामिल">Precision token includes the bulk PDF signing utility</li>
-              <li data-en="No payment and no identity documents on this site" data-hi="इस साइट पर भुगतान या पहचान दस्तावेज़ नहीं">No payment and no identity documents on this site</li>
+              <li data-en="No payment on this site; share documents only after WhatsApp confirmation" data-hi="इस साइट पर भुगतान नहीं; दस्तावेज़ WhatsApp पर पुष्टि के बाद ही साझा करें">No payment on this site; share documents only after WhatsApp confirmation</li>
             </ul>
             <a class="text-link" href="./order.html"><span data-en="Open the full order builder" data-hi="पूरा ऑर्डर बिल्डर खोलें">Open the full order builder</span><span aria-hidden="true">↗</span></a>
           </div>
@@ -111,6 +111,8 @@
                   <option value="signing" data-en="Class 3 signing" data-hi="Class 3 साइनिंग">Class 3 signing</option>
                   <option value="combo" data-en="Class 3 combo" data-hi="Class 3 कॉम्बो">Class 3 combo</option>
                   <option value="dgft" data-en="DGFT certificate" data-hi="DGFT प्रमाणपत्र">DGFT certificate</option>
+                  <option value="foreign-signing" data-en="Foreign individual DSC (signing)" data-hi="विदेशी व्यक्ति DSC (साइनिंग)">Foreign individual DSC (signing)</option>
+                  <option value="foreign-combo" data-en="Foreign individual DSC (signing + encryption)" data-hi="विदेशी व्यक्ति DSC (साइनिंग + एन्क्रिप्शन)">Foreign individual DSC (signing + encryption)</option>
                 </select>
               </label>
               <label class="quick-price-field">
@@ -268,7 +270,7 @@
           </select>
           <div class="choice-guide-result" id="choice-guide-result" role="status" aria-live="polite" hidden></div>
           <button class="button button-primary" id="choice-guide-submit" type="submit" disabled data-en="See what to confirm" data-hi="क्या पुष्टि करनी है, देखें">See what to confirm</button>
-          <p class="choice-guide-privacy" data-en="Your choices stay on this page and go into WhatsApp only if you choose to continue. Don’t enter PAN, OTP, PIN, password or private-key details." data-hi="आपकी पसंद इसी पेज पर रहती है और आगे बढ़ने पर ही WhatsApp में जाती है। PAN, OTP, PIN, पासवर्ड या private key की जानकारी न लिखें।">Your choices stay on this page and go into WhatsApp only if you choose to continue. Don’t enter PAN, OTP, PIN, password or private-key details.</p>
+          <p class="choice-guide-privacy" data-en="Your choices stay on this page and go into WhatsApp only if you choose to continue. Share documents only after we confirm the process. Don’t enter OTP, PIN, password or private-key details." data-hi="आपकी पसंद इसी पेज पर रहती है और आगे बढ़ने पर ही WhatsApp में जाती है। दस्तावेज़ प्रक्रिया की पुष्टि के बाद साझा करें; OTP, PIN, पासवर्ड या private key की जानकारी न लिखें।">Your choices stay on this page and go into WhatsApp only if you choose to continue. Share documents only after we confirm the process. Don’t enter OTP, PIN, password or private-key details.</p>
         </form>
       </section>
 
@@ -374,6 +376,12 @@
             <a class="guide-link" href="./class-3-dsc.html">Read the Class 3 guide <span aria-hidden="true">→</span></a>
           </article>
           <article class="guide-card">
+            <p class="guide-type">FOREIGN APPLICANT · PRICE & TOKEN</p>
+            <h3><a href="./foreign-individual-dsc.html">Foreign individual DSC: price, documents and free token</a></h3>
+            <p>Compare SpeedSign and Care4Sign foreign-applicant prices, signing versus combo, and the verification checks.</p>
+            <a class="guide-link" href="./foreign-individual-dsc.html">Read the foreign DSC guide <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="guide-card">
             <p class="guide-type">IMPORT-EXPORT · DGFT</p>
             <h3><a href="./dsc-for-dgft.html">DSC for DGFT and import-export: what to confirm</a></h3>
             <p>Check the IEC holder, authorised signer, portal task and token setup before you apply.</p>
@@ -463,7 +471,7 @@
 
       <section class="section safety-section">
         <div class="safety-icon" aria-hidden="true">!</div>
-        <div><h2 data-en="Keep your identity details private." data-hi="अपनी पहचान संबंधी जानकारी सुरक्षित रखें।">Keep your identity details private.</h2><p data-en="Never send an OTP, KYC PIN, password or private key in a WhatsApp chat. Share identity documents only through the official provider’s secure application process when required." data-hi="WhatsApp चैट में OTP, KYC PIN, पासवर्ड या private key कभी न भेजें। पहचान दस्तावेज़ केवल ज़रूरत पड़ने पर प्रदाता की आधिकारिक सुरक्षित आवेदन प्रक्रिया से साझा करें।">Never send an OTP, KYC PIN, password or private key in a WhatsApp chat. Share identity documents only through the official provider’s secure application process when required.</p></div>
+        <div><h2 data-en="Keep your identity details private." data-hi="अपनी पहचान संबंधी जानकारी सुरक्षित रखें।">Keep your identity details private.</h2><p data-en="Never send an OTP, KYC PIN, password or private key in a WhatsApp chat. Share application documents only after we confirm the process. Share identity documents only through the official provider’s secure application process when required." data-hi="WhatsApp चैट में OTP, KYC PIN, पासवर्ड या private key कभी न भेजें। प्रक्रिया की पुष्टि के बाद आवेदन के दस्तावेज़ WhatsApp पर साझा कर सकते हैं।">Never send an OTP, KYC PIN, password or private key in a WhatsApp chat. Share application documents only after we confirm the process. Share identity documents only through the official provider’s secure application process when required.</p></div>
       </section>
 
       <section class="section faq-section" id="faq">
@@ -478,7 +486,7 @@
           <details><summary data-en="Can I enquire online or visit in person?" data-hi="क्या मैं ऑनलाइन पूछताछ या आमने-सामने मिल सकता हूँ?">Can I enquire online or visit in person?</summary><p data-en="Online WhatsApp enquiries are available across India. In-person service is available at our Gorakhpur location by appointment only. Contact us first to arrange your visit; do not arrive without an appointment. The selected provider handles the certificate application and identity verification." data-hi="पूरे भारत में WhatsApp पर ऑनलाइन पूछताछ उपलब्ध है। गोरखपुर के स्थान पर आमने-सामने सेवा केवल अपॉइंटमेंट से उपलब्ध है। आने से पहले समय तय करने के लिए संपर्क करें; बिना अपॉइंटमेंट न आएं। प्रमाणपत्र आवेदन और पहचान सत्यापन चुना गया प्रदाता संभालता है।">Online WhatsApp enquiries are available across India. In-person service is available at our Gorakhpur location by appointment only. Contact us first to arrange your visit; do not arrive without an appointment. The selected provider handles the certificate application and identity verification.</p></details>
           <details><summary data-en="Which providers can I enquire about?" data-hi="किन प्रदाताओं के बारे में पूछ सकते हैं?">Which providers can I enquire about?</summary><p data-en="This website currently handles enquiries only for SpeedSign, PantaSign, Care4Sign and ProDigiSign. We don’t list or offer other Certifying Authorities here." data-hi="यह वेबसाइट फिलहाल केवल SpeedSign, PantaSign, Care4Sign और ProDigiSign के लिए पूछताछ लेती है। यहां अन्य Certifying Authorities सूचीबद्ध या उपलब्ध नहीं हैं।">This website currently handles enquiries only for SpeedSign, PantaSign, Care4Sign and ProDigiSign. We don’t list or offer other Certifying Authorities here.</p></details>
           <details><summary data-en="Can I get a certificate directly from this website?" data-hi="क्या इस वेबसाइट से सीधे सर्टिफिकेट मिलेगा?">Can I get a certificate directly from this website?</summary><p data-en="No. This site helps you enquire and understand the next steps. The selected licensed Certifying Authority handles the application, identity verification and issuance under its current rules." data-hi="नहीं। यह साइट पूछताछ और अगले कदम समझने में मदद करती है। चुनी गई लाइसेंस प्राप्त Certifying Authority अपने मौजूदा नियमों के अनुसार आवेदन, पहचान सत्यापन और प्रमाणपत्र जारी करती है।">No. This site helps you enquire and understand the next steps. The selected licensed Certifying Authority handles the application, identity verification and issuance under its current rules.</p></details>
-          <details><summary data-en="What should I send on WhatsApp?" data-hi="WhatsApp पर क्या भेजें?">What should I send on WhatsApp?</summary><p data-en="Just a short description of what you need and which provider you’re asking about. Don’t send PAN, identity-document images, OTPs, KYC PINs, passwords or private keys in chat." data-hi="सिर्फ़ अपनी ज़रूरत और किस प्रदाता के बारे में पूछ रहे हैं, इसका संक्षिप्त विवरण भेजें। चैट में PAN, पहचान दस्तावेज़ की तस्वीरें, OTP, KYC PIN, पासवर्ड या private key न भेजें।">Just a short description of what you need and which provider you’re asking about. Don’t send PAN, identity-document images, OTPs, KYC PINs, passwords or private keys in chat.</p></details>
+          <details><summary data-en="What should I send on WhatsApp?" data-hi="WhatsApp पर क्या भेजें?">What should I send on WhatsApp?</summary><p data-en="Just a short description of what you need and which provider you’re asking about. After we confirm the process, share the documents needed for the application. Never send OTPs, KYC PINs, passwords or private keys." data-hi="सिर्फ़ अपनी ज़रूरत और किस प्रदाता के बारे में पूछ रहे हैं, इसका संक्षिप्त विवरण भेजें। प्रक्रिया की पुष्टि के बाद दस्तावेज़ साझा कर सकते हैं; चैट में OTP, KYC PIN, पासवर्ड या private key न भेजें।">Just a short description of what you need and which provider you’re asking about. After we confirm the process, share the documents needed for the application. Never send OTPs, KYC PINs, passwords or private keys.</p></details>
           <details><summary data-en="Are pricing and availability fixed?" data-hi="क्या कीमत और उपलब्धता तय है?">Are pricing and availability fixed?</summary><p data-en="No. Product eligibility, price, validity, processing time and verification requirements can vary by provider and change over time. We’ll confirm current details before you decide." data-hi="नहीं। पात्रता, कीमत, वैधता, प्रक्रिया का समय और सत्यापन की शर्तें प्रदाता के अनुसार अलग हो सकती हैं और बदल सकती हैं। निर्णय से पहले मौजूदा जानकारी की पुष्टि करेंगे।">No. Product eligibility, price, validity, processing time and verification requirements can vary by provider and change over time. We’ll confirm current details before you decide.</p></details>
         </div>
       </section>

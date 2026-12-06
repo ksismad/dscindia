@@ -8,7 +8,7 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
 const translations = {
   en: {
     welcome:
-      "Hi! Ask a DSC question. I check our guides and trusted official sources, show matching pages, and then you can continue on WhatsApp. Requirements and prices change, so confirm them with the portal or issuer. Please don’t share PAN, OTP, KYC PIN, passwords, private keys, or document images.",
+      "Hi! Ask a DSC question. I check our guides and trusted official sources, show matching pages, and then you can continue on WhatsApp. Requirements and prices change, so confirm them with the portal or issuer. Once we confirm the process on WhatsApp, you can share the documents and application details we ask for. Enter any OTP yourself in the official portal, and never share passwords or private keys.",
     ask: "Ask a question",
     title: "DSC India assistant",
     close: "Close chat",
@@ -20,15 +20,15 @@ const translations = {
     whatsapp: "Ask us on WhatsApp",
     review: "Used our service? Leave an honest Google review",
     sourceHeading: "Sources:",
-    suggestionHeading: "Matching pages",
+    suggestionHeading: "Google and site results",
     google: "Search this on Google",
     official: "Official",
     answerWhatsapp: "Get a quote on WhatsApp",
-    answerNote: "Send the portal, signer and quantity for a quick quote. Do not send PAN, OTP, KYC PIN, passwords, private keys or document images.",
+    answerNote: "Send the portal, signer and quantity for a quick quote. After we confirm the process on WhatsApp, you can share the application documents there.",
   },
   hi: {
     welcome:
-      "नमस्ते! DSC से जुड़ा सवाल पूछें। मैं हमारी गाइड और भरोसेमंद आधिकारिक स्रोत देखकर मिलते पेज दिखाता/दिखाती हूँ, फिर आप WhatsApp पर आगे बढ़ सकते हैं। नियम और कीमतें बदलती हैं, इसलिए पोर्टल या जारीकर्ता से पुष्टि करें। कृपया PAN, OTP, KYC PIN, पासवर्ड, private key या दस्तावेज़ की तस्वीर साझा न करें।",
+      "नमस्ते! DSC से जुड़ा सवाल पूछें। मैं हमारी गाइड और भरोसेमंद आधिकारिक स्रोत देखकर मिलते पेज दिखाता/दिखाती हूँ, फिर आप WhatsApp पर आगे बढ़ सकते हैं। नियम और कीमतें बदलती हैं, इसलिए पोर्टल या जारीकर्ता से पुष्टि करें। WhatsApp पर प्रक्रिया की पुष्टि के बाद आवेदन के दस्तावेज़ और जानकारी साझा कर सकते हैं। OTP आप स्वयं आधिकारिक पोर्टल में डालें; पासवर्ड या private key साझा न करें।",
     ask: "सवाल पूछें",
     title: "DSC India सहायक",
     close: "चैट बंद करें",
@@ -40,11 +40,11 @@ const translations = {
     whatsapp: "WhatsApp पर पूछें",
     review: "हमारी सेवा ली है? Google पर निष्पक्ष समीक्षा दें",
     sourceHeading: "स्रोत:",
-    suggestionHeading: "मिलते-जुलते पेज",
+    suggestionHeading: "Google और साइट परिणाम",
     google: "Google पर खोजें",
     official: "आधिकारिक",
     answerWhatsapp: "WhatsApp पर कोटेशन लें",
-    answerNote: "तुरंत कोटेशन के लिए पोर्टल, हस्ताक्षरकर्ता और संख्या बताएं। PAN, OTP, KYC PIN, पासवर्ड, private key या दस्तावेज़ की तस्वीर न भेजें।",
+    answerNote: "तुरंत कोटेशन के लिए पोर्टल, हस्ताक्षरकर्ता और संख्या बताएं। WhatsApp पर प्रक्रिया की पुष्टि के बाद आवेदन के दस्तावेज़ साझा कर सकते हैं।",
   },
 };
 

@@ -200,7 +200,7 @@ test("the quick order page builds a deterministic total from visible choices", a
   assert.match(page, /data-price-total/);
   assert.match(page, /data-price-whatsapp/);
   assert.match(page, /data-order-copy/);
-  for (const value of ["signing", "combo", "dgft"]) {
+  for (const value of ["signing", "combo", "dgft", "foreign-signing", "foreign-combo"]) {
     assert.match(page, new RegExp(`name="order-product" value="${value}"`));
   }
   for (const provider of ["SpeedSign", "PantaSign", "Care4Sign", "ProDigiSign"]) {
@@ -216,6 +216,7 @@ test("the quick order page builds a deterministic total from visible choices", a
   assert.match(page, /data-order-quantity-step="1"/);
   assert.match(page, /Bulk PDF signing utility at no extra charge/i);
   assert.match(page, /No payment is taken on this page/i);
+  assert.match(page, /value="ProDigiSign" data-order-provider checked/);
   assert.ok(assets.has("prices.js"), "price catalog is copied");
   const app = await readFile(path.join(root, "app.js"), "utf8");
   assert.match(app, /\[data-order-product\]/);
@@ -239,6 +240,7 @@ test("new portal, bulk and token software pages are linked from the homepage", (
     "which-dsc-do-i-need.html",
     "bulk-dsc-order.html",
     "dsc-token-software-download.html",
+    "foreign-individual-dsc.html",
   ]) {
     assert.match(page, new RegExp(`href="\\./${href}"`), `homepage link ${href}`);
   }
@@ -251,18 +253,27 @@ test("the price catalog matches every published table and the token charges", ()
       new RegExp(`<table[^>]*data-price-product="${product.id}"[\\s\\S]*?</table>`),
     )?.[0];
     assert.ok(table, `${product.id}: table`);
-    for (const provider of priceData.providers) {
+    const allowed = priceData.allowedProviders(product.id);
+    for (const providerId of allowed) {
       const row = table.match(
-        new RegExp(`<tr data-provider="${provider.id}"[\\s\\S]*?</tr>`),
+        new RegExp(`<tr data-provider="${providerId}"[\\s\\S]*?</tr>`),
       )?.[0];
-      assert.ok(row, `${product.id}/${provider.id}: row`);
+      assert.ok(row, `${product.id}/${providerId}: row`);
       const published = [...row.matchAll(/data-validity="(\d)" data-price="(\d+)"/g)].map(
         ([, validity, price]) => [Number(validity), Number(price)],
       );
       assert.deepEqual(
         published,
-        product.prices[provider.id].map((price, index) => [index + 1, price]),
-        `${product.id}/${provider.id}: three prices match prices.js`,
+        product.prices[providerId].map((price, index) => [index + 1, price]),
+        `${product.id}/${providerId}: three prices match prices.js`,
+      );
+    }
+    for (const provider of priceData.providers) {
+      if (allowed.includes(provider.id)) continue;
+      assert.doesNotMatch(
+        table,
+        new RegExp(`<tr data-provider="${provider.id}"`),
+        `${product.id}: ${provider.id} is not offered`,
       );
     }
   }
@@ -273,6 +284,11 @@ test("the price catalog matches every published table and the token charges", ()
   assert.equal(priceData.courier, 100);
   assert.match(pageText, /₹100/);
   assert.match(documents.get("order.html"), /₹350/);
+  assert.deepEqual(priceData.allowedProviders("foreign-signing"), ["SpeedSign", "Care4Sign"]);
+  assert.equal(priceData.isFreeToken("foreign-signing"), true);
+  assert.equal(priceData.isFreeToken("signing"), false);
+  assert.match(page, /Foreign individual DSC/);
+  assert.match(page, /USB token is free with a foreign individual DSC/i);
 });
 
 test("the homepage shows a quick price check wired to the shared catalog", () => {

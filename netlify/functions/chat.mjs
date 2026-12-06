@@ -64,6 +64,12 @@ const sources = {
     summary: "Individual, organisation, signing and combo Class 3 options.",
     keywords: ["class", "3", "class3", "individual", "organisation", "organization", "combo"],
   },
+  foreignDsc: {
+    title: "Foreign individual DSC in India",
+    url: `${site}/foreign-individual-dsc.html`,
+    summary: "Foreign national and foreign organisation DSC prices, free token, documents and verification checks.",
+    keywords: ["foreign", "foreign national", "nri", "overseas", "passport", "foreign organisation", "foreign company"],
+  },
   dgft: {
     title: "DSC for DGFT and import-export",
     url: `${site}/dsc-for-dgft.html`,
@@ -253,7 +259,7 @@ Answer only DSC enquiry questions using these verified website facts:
 - DSC India is an authorised DSC dealer and reseller website operated by OFA Business Solutions, not a Certifying Authority. The relevant licensed Certifying Authority handles the application, identity verification and issuance.
 - The site handles enquiries for SpeedSign, PantaSign, Care4Sign and ProDigiSign only. The CCA directory and linked CCA disclosure pages are the official references for issuer information.
 - Requirements depend on the exact portal, signer role and transaction, and can change. Direct visitors to the current portal instructions and issuer for confirmation. Never claim a certificate will be accepted by a portal.
-- The site publishes certificate prices including GST without a token: SpeedSign and PantaSign Class 3 signing at Rs 850/990/1500 for 1/2/3 years, Care4Sign at Rs 885/991/1487, ProDigiSign at Rs 790/890/1335. Combo and DGFT prices are listed on the price page. A Precision or mToken is Rs 350 and all-India courier is Rs 100 per order. The Precision token includes a bulk PDF signing utility at no extra charge, so a separate bulk PDF signing software purchase is not needed for that workflow; tell the visitor to confirm the utility version and licence terms for their Windows setup. Bulk discounts apply to the certificate price only: 2–5 certificates get 10% off, 6–10 get 15% off, and 11 or more get 20% off, which is the maximum. Tokens and courier are never discounted. One token can store up to 5 certificates where the issuer and portal allow it, so certificate quantity and token quantity must be entered separately; different signers or entities may still need separate tokens. Do not invent other prices or a larger discount.
+- The site publishes certificate prices including GST without a token: SpeedSign and PantaSign Class 3 signing at Rs 850/990/1500 for 1/2/3 years, Care4Sign at Rs 885/991/1487, ProDigiSign at Rs 790/890/1335. Combo and DGFT prices are listed on the price page. A foreign individual DSC is offered only with SpeedSign or Care4Sign: signing at Rs 3540/4130/6195 (SpeedSign) or Rs 3540/4366/6549 (Care4Sign), and combo at Rs 7080/8260/12390 (SpeedSign) or Rs 7080/8732/13098 (Care4Sign), with a free USB token. A Precision or mToken is Rs 350 and all-India courier is Rs 100 per order. The Precision token includes a bulk PDF signing utility at no extra charge, so a separate bulk PDF signing software purchase is not needed for that workflow; tell the visitor to confirm the utility version and licence terms for their Windows setup. Bulk discounts apply to the certificate price only: 2–5 certificates get 10% off, 6–10 get 15% off, and 11 or more get 20% off, which is the maximum. Tokens and courier are never discounted. One token can store up to 5 certificates where the issuer and portal allow it, so certificate quantity and token quantity must be entered separately; different signers or entities may still need separate tokens. Do not invent other prices or a larger discount.
 - Portal starting points, always subject to the exact portal and transaction: GST accepts a PAN-based Class 2 or Class 3 DSC and companies/LLPs must sign with DSC; MCA21 asks for a Class 2 or above signing certificate and DSC association by a business user; income-tax e-filing accepts a Class 2 or Class 3 DSC that must be registered; EPFO guidance uses Class 2 or Class 3; CPPP e-tendering guidance uses Class 3 and CPPP guidelines call for both signing and encryption, so a combo is the safer starting point where both are asked; GeM tells sellers to obtain a DSC and token from a CCA-certified agency and the bid document controls; ICEGATE asks for a Class 3 individual DSC with encryption, so signing plus encryption; DGFT uses a Class 2 or Class 3 DSC and, for an IEC holder, an IEC-based certificate. Never turn these starting points into a guarantee of portal acceptance.
 - Software: the official Precision InnaITKey DSC driver page is https://dsc.innait.com/innaitkey-dsc/download.html. PantaSign's downloads page at https://pantasign.com/Downloads lists both the Precision Biometric and mToken drivers. mToken CryptoID is made by Century Longmai and may install through Windows smart-card support. Tell the visitor to download only from an official CA, issuer or manufacturer page, verify the publisher, close browsers before installing, restart the browser, and never share the token PIN or let a remote "support" caller install software.
 - For a new application, identify the exact portal and task, whether the subscriber is an individual or organisation, the signer and required certificate capability, and the issuer's current application and setup instructions.
@@ -265,7 +271,7 @@ Answer only DSC enquiry questions using these verified website facts:
 - When a visitor asks to buy, check availability, or get a faster answer, tell them to continue on WhatsApp with the portal, signer type, provider preference, validity and quantity. The website adds a WhatsApp button to every answer; do not claim a payment can be taken on this site.
 - For renewal, tell the visitor to check the expiry date and issuer, ask whether renewal or a new application is required, confirm any changed subscriber/signer details, and verify current costs, verification, storage and portal setup with the issuer.
 - Online enquiries are available across India by WhatsApp. In-person service in Gorakhpur is by appointment only; it is not a walk-in counter.
-- Never ask for PAN, identity-document images, OTPs, KYC PINs, passwords, private keys or payment details.
+- After the visitor confirms the requirement and process with us on WhatsApp, they may share the application documents and details we ask for. Never ask for OTPs, KYC PINs, passwords, private keys or payment details, and tell visitors to enter OTPs only in the official portal.
 
 Use the source catalog below. Return at most three source IDs from this catalog, and cite the most relevant sources. If the catalog does not support a reliable answer, return an empty sourceIds array; the website will show local suggestions instead of your answer.
 ${JSON.stringify(
@@ -580,8 +586,8 @@ const intents = [
     phrases: ["price", "cost", "rate", "quote", "fees", "charges", "how much"],
     sources: ["price", "token"],
     answer: {
-      en: "Our price list shows certificate prices including GST for SpeedSign, PantaSign, Care4Sign and ProDigiSign. Add ₹350 per Precision or mToken and ₹100 for all-India courier. The Precision token also includes a bulk PDF signing utility at no extra charge. Bulk discounts apply to the certificate price only: 10% for 2–5 certificates, 15% for 6–10 and 20% for 11 or more. Tokens and courier are not discounted.",
-      hi: "हमारी कीमत सूची में SpeedSign, PantaSign, Care4Sign और ProDigiSign के प्रमाणपत्र शुल्क GST सहित दिए हैं। प्रत्येक Precision या mToken के लिए ₹350 और पूरे भारत में कूरियर के लिए ₹100 जोड़ें। Precision टोकन के साथ बल्क PDF साइनिंग utility बिना अतिरिक्त शुल्क मिलती है। बल्क छूट केवल प्रमाणपत्र मूल्य पर है: 2–5 पर 10%, 6–10 पर 15% और 11 या अधिक पर 20%। टोकन और कूरियर पर छूट नहीं है।",
+      en: "Our price list shows certificate prices including GST for SpeedSign, PantaSign, Care4Sign and ProDigiSign. Add ₹350 per Precision or mToken and ₹100 for all-India courier. The Precision token also includes a bulk PDF signing utility at no extra charge. A foreign individual DSC is available with SpeedSign or Care4Sign: signing starts at ₹3,540 and combo at ₹7,080, and the USB token is free. Bulk discounts apply to the certificate price only: 10% for 2–5 certificates, 15% for 6–10 and 20% for 11 or more. Tokens and courier are not discounted.",
+      hi: "हमारी कीमत सूची में SpeedSign, PantaSign, Care4Sign और ProDigiSign के प्रमाणपत्र शुल्क GST सहित दिए हैं। प्रत्येक Precision या mToken के लिए ₹350 और पूरे भारत में कूरियर के लिए ₹100 जोड़ें। Precision टोकन के साथ बल्क PDF साइनिंग utility बिना अतिरिक्त शुल्क मिलती है। विदेशी व्यक्ति DSC SpeedSign या Care4Sign के साथ उपलब्ध है: साइनिंग ₹3,540 से और कॉम्बो ₹7,080 से, और USB टोकन मुफ़्त है। बल्क छूट केवल प्रमाणपत्र मूल्य पर है: 2–5 पर 10%, 6–10 पर 15% और 11 या अधिक पर 20%। टोकन और कूरियर पर छूट नहीं है।",
     },
   },
   {
@@ -618,6 +624,15 @@ const intents = [
     answer: {
       en: "A DGFT certificate is linked to the Importer-Exporter Code holder and is used for import-export filings. Confirm whether your task needs the DGFT-specific certificate or an ordinary Class 3 combo, and check the IEC details and authorised signer.",
       hi: "DGFT प्रमाणपत्र Importer-Exporter Code धारक से जुड़ा होता है और आयात-निर्यात फाइलिंग में उपयोग होता है। देखें कि आपके काम के लिए DGFT-विशिष्ट प्रमाणपत्र चाहिए या सामान्य Class 3 कॉम्बो, और IEC विवरण तथा अधिकृत हस्ताक्षरकर्ता जांचें।",
+    },
+  },
+  {
+    id: "foreign",
+    phrases: ["foreign", "foreign national", "foreign individual", "nri", "overseas", "foreign organisation", "foreign organization", "foreign company"],
+    sources: ["foreignDsc", "price", "documents"],
+    answer: {
+      en: "A foreign individual DSC is for a foreign national or foreign organisation signer. We offer it with SpeedSign or Care4Sign: signing-only starts at ₹3,540 and combo at ₹7,080, including GST, and the USB token is free. Courier within India is ₹100; international delivery is quoted separately. Confirm the issuer’s current document, notarisation and video-verification requirements before applying.",
+      hi: "विदेशी व्यक्ति DSC विदेशी नागरिक या विदेशी संस्था के हस्ताक्षरकर्ता के लिए होता है। यह SpeedSign या Care4Sign के साथ उपलब्ध है: केवल साइनिंग ₹3,540 से और कॉम्बो ₹7,080 से, GST सहित, और USB टोकन मुफ़्त है। भारत में कूरियर ₹100 है; अंतर्राष्ट्रीय डिलीवरी का कोटेशन अलग से दिया जाता है। आवेदन से पहले जारीकर्ता की वर्तमान दस्तावेज़, नोटराइज़ेशन और वीडियो सत्यापन शर्तें पुष्टि करें।",
     },
   },
   {
@@ -738,15 +753,6 @@ const intents = [
     },
   },
   {
-    id: "foreign",
-    phrases: ["foreign", "nri", "passport", "foreign national", "overseas"],
-    sources: ["class3", "documents"],
-    answer: {
-      en: "Foreign-national applications usually need passport-based verification and may not use Aadhaar eKYC. Confirm the accepted documents, verification route, delivery and total cost with the issuer before applying.",
-      hi: "विदेशी नागरिक के आवेदन में आमतौर पर पासपोर्ट आधारित सत्यापन होता है और Aadhaar eKYC उपलब्ध नहीं हो सकता। आवेदन से पहले स्वीकार्य दस्तावेज़, सत्यापन मार्ग, डिलीवरी और कुल शुल्क जारीकर्ता से पुष्टि करें।",
-    },
-  },
-  {
     id: "bulk",
     phrases: ["bulk", "bulk rate", "bulk rates", "bulk quote", "bulk order", "more than one", "multiple certificates", "many certificates", "reseller", "partner", "dealership", "quantity"],
     sources: ["bulkOrder", "price", "contact"],
@@ -800,8 +806,8 @@ function localAnswer(question, language) {
   return {
     answer:
       language === "hi"
-        ? "मैं DSC आवेदन, कीमत, टोकन, टेंडर, नवीनीकरण और पोर्टल से जुड़े सवालों में मदद कर सकता/सकती हूँ। पोर्टल और सही काम बताएं, या नीचे दिए बटन से WhatsApp पर पूछें। कृपया PAN, OTP या दस्तावेज़ की तस्वीर न भेजें।"
-        : "I can help with DSC applications, prices, tokens, tenders, renewal and portal checks. Tell me the portal and the exact task, or continue on WhatsApp using the button below. Please do not send PAN, OTP or document images.",
+        ? "मैं DSC आवेदन, कीमत, टोकन, टेंडर, नवीनीकरण और पोर्टल से जुड़े सवालों में मदद कर सकता/सकती हूँ। पोर्टल और सही काम बताएं, या नीचे दिए बटन से WhatsApp पर पूछें। प्रक्रिया की पुष्टि के बाद आवेदन के दस्तावेज़ WhatsApp पर साझा कर सकते हैं; OTP स्वयं आधिकारिक पोर्टल में डालें।"
+        : "I can help with DSC applications, prices, tokens, tenders, renewal and portal checks. Tell me the portal and the exact task, or continue on WhatsApp using the button below. After we confirm the process, you can share the application documents there; enter OTPs yourself in the official portal.",
     sourceIds: ["overview"],
     intent: null,
     confidence: 0,
@@ -881,6 +887,16 @@ export default async function handler(request) {
   }
   const language = body.language === "hi" ? "hi" : "en";
   const question = messages.at(-1).content;
+  const numesApiKey = process.env.NUMES_API_KEY;
+  const geminiApiKey = process.env.GEMINI_API_KEY;
+  let numesStatus = "not_configured";
+  const deadline = Date.now() + 6000;
+  // Search runs alongside the stored answer so the chat can show Google and
+  // site result cards without making the visitor leave the page.
+  const googlePromise = requestGoogle(
+    question,
+    Math.min(deadline, Date.now() + 1500),
+  );
 
   // Stored, reviewed answers come first. They are faster and keep the site's
   // published facts stable even when an AI provider or search API is down.
@@ -893,7 +909,11 @@ export default async function handler(request) {
       {
         answer: stored.answer,
         sources: citedSources.map(({ id, title, url }) => ({ id, title, url })),
-        suggestions: buildSuggestions([], localSearch(question), citedSources),
+        suggestions: buildSuggestions(
+          await googlePromise,
+          localSearch(question),
+          citedSources,
+        ),
         searchUrl: googleSearchUrl(question),
         whatsappUrl: whatsappUrl(question),
         answeredFrom: "stored",
@@ -903,15 +923,6 @@ export default async function handler(request) {
       "not_used",
     );
   }
-
-  const numesApiKey = process.env.NUMES_API_KEY;
-  const geminiApiKey = process.env.GEMINI_API_KEY;
-  let numesStatus = "not_configured";
-  const deadline = Date.now() + 6000;
-  const googlePromise = requestGoogle(
-    question,
-    Math.min(deadline, Date.now() + 2000),
-  );
 
   let generated = null;
   let provider;

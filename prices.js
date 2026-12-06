@@ -54,6 +54,8 @@
         id: "signing",
         name: "Class 3 signing",
         description: "For portals that ask only for signing.",
+        providers: ["SpeedSign", "PantaSign", "Care4Sign", "ProDigiSign"],
+        freeToken: false,
         prices: {
           SpeedSign: [850, 990, 1500],
           PantaSign: [850, 990, 1500],
@@ -65,6 +67,8 @@
         id: "combo",
         name: "Class 3 combo",
         description: "Signing and encryption, where the portal asks for both.",
+        providers: ["SpeedSign", "PantaSign", "Care4Sign", "ProDigiSign"],
+        freeToken: false,
         prices: {
           SpeedSign: [1700, 1980, 3000],
           PantaSign: [1700, 2000, 3000],
@@ -76,6 +80,8 @@
         id: "dgft",
         name: "DGFT certificate",
         description: "For an IEC holder's import-export filings.",
+        providers: ["SpeedSign", "PantaSign", "Care4Sign", "ProDigiSign"],
+        freeToken: false,
         prices: {
           SpeedSign: [1700, 1980, 3000],
           PantaSign: [1700, 2000, 3000],
@@ -83,7 +89,43 @@
           ProDigiSign: [1580, 1780, 2670],
         },
       },
+      {
+        id: "foreign-signing",
+        name: "Foreign individual DSC (signing)",
+        description:
+          "For a foreign national or foreign organisation signer who needs signing only.",
+        providers: ["SpeedSign", "Care4Sign"],
+        freeToken: true,
+        prices: {
+          SpeedSign: [3540, 4130, 6195],
+          Care4Sign: [3540, 4366, 6549],
+        },
+      },
+      {
+        id: "foreign-combo",
+        name: "Foreign individual DSC (signing + encryption)",
+        description:
+          "For a foreign national or foreign organisation signer where the portal asks for both signing and encryption.",
+        providers: ["SpeedSign", "Care4Sign"],
+        freeToken: true,
+        prices: {
+          SpeedSign: [7080, 8260, 12390],
+          Care4Sign: [7080, 8732, 13098],
+        },
+      },
     ],
+    productById(id) {
+      return this.products.find((product) => product.id === id) ?? null;
+    },
+    allowedProviders(productId) {
+      return (
+        this.productById(productId)?.providers ??
+        this.providers.map((provider) => provider.id)
+      );
+    },
+    isFreeToken(productId) {
+      return this.productById(productId)?.freeToken === true;
+    },
     tokens: [
       {
         id: "precision",

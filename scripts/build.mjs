@@ -100,6 +100,27 @@ const priceProducts = [
   },
 }));
 
+const foreignProducts = [
+  ["SpeedSign", 3540, 12390],
+  ["Care4Sign", 3540, 13098],
+].map(([brand, low, high]) => ({
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: `${brand} Foreign Individual Digital Signature Certificate`,
+  brand: { "@type": "Brand", name: brand },
+  description: `Foreign national and foreign organisation DSC options from ${brand}, signing only or signing plus encryption. Prices include GST and include a free USB token.`,
+  image: `${origin}/og-image.png`,
+  offers: {
+    "@type": "AggregateOffer",
+    priceCurrency: "INR",
+    lowPrice: String(low),
+    highPrice: String(high),
+    offerCount: 6,
+    availability: "https://schema.org/InStock",
+    url: `${origin}/foreign-individual-dsc.html`,
+  },
+}));
+
 const faq = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -217,6 +238,84 @@ const bulkFaq = {
   ],
 };
 
+const priceFaq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Which provider is cheapest for Class 3 signing?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "In the published list on this site, ProDigiSign has the lowest Class 3 signing price at Rs 790 for one year, Rs 890 for two years and Rs 1,335 for three years. Compare the token, support, delivery and portal setup as well, because the certificate price alone is not the full cost.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Are these DSC prices inclusive of GST?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. The certificate prices in the tables include GST. The Rs 350 token and Rs 100 all-India courier are separate. Care4Sign publishes rates without GST, so 18% GST is added in the figures shown here.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is the foreign individual DSC price?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Foreign individual DSC is offered with SpeedSign and Care4Sign. Signing starts at Rs 3,540 and signing plus encryption starts at Rs 7,080, including GST. The USB token is free with this product; courier within India is Rs 100 and international delivery is quoted separately.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Does the bulk discount apply to the token or courier?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No. The 10%, 15% or 20% bulk discount applies to the certificate subtotal only. Tokens and courier are charged separately and are never discounted.",
+      },
+    },
+  ],
+};
+
+const foreignDscFaq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Is a foreign individual DSC different from a normal Class 3 DSC?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. It is issued for a foreign national or foreign organisation subscriber and can carry a different price and verification route. It can be signing only or a signing-plus-encryption combo. The portal still decides what it accepts.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Which providers offer the foreign individual DSC here?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Only SpeedSign and Care4Sign are offered for this product on this site. Prices include GST and include a free USB token.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Is the USB token free with a foreign individual DSC?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes, the token is included at no extra charge with the foreign individual DSC. Courier within India is Rs 100; international delivery is quoted separately.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can I use a foreign individual DSC for GST, MCA or e-tendering?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Do not assume it. Open the exact portal or tender instruction and confirm the accepted subscriber type, signer and capability. The portal and issuer decide whether a foreign subscriber certificate is accepted for that transaction.",
+      },
+    },
+  ],
+};
+
 const softwareFaq = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -287,8 +386,8 @@ const pages = [
   {
     name: "dsc-price-in-india.html",
     route: "/dsc-price-in-india.html",
-    title: "Class 3 DSC price in India 2026: GST-inclusive rates | DSC India",
-    extraRecords: priceProducts,
+    title: "DSC price in India 2026: Class 3 and foreign individual rates | DSC India",
+    extraRecords: [...priceProducts, ...foreignProducts, priceFaq],
   },
   {
     name: "order.html",
@@ -302,6 +401,13 @@ const pages = [
     title: "Which DSC do I need? Check by portal | DSC India",
     schemaType: "WebPage",
     extraRecords: [whichDscFaq],
+  },
+  {
+    name: "foreign-individual-dsc.html",
+    route: "/foreign-individual-dsc.html",
+    title: "Foreign individual DSC in India: price, documents and token | DSC India",
+    schemaType: "WebPage",
+    extraRecords: [foreignDscFaq],
   },
   {
     name: "bulk-dsc-order.html",

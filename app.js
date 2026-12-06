@@ -568,14 +568,80 @@ if (priceCalculator) {
     return Number(cell?.dataset.price || 0);
   };
   const certificatePrice = () => priceFor();
+  const allowedProviders = (id = productSelect.value) =>
+    catalog?.allowedProviders?.(id) ??
+    catalog?.providers?.map((provider) => provider.id) ??
+    [];
+  const isFreeToken = (id = productSelect.value) =>
+    catalog?.isFreeToken?.(id) === true;
+  const syncProviderAvailability = () => {
+    const allowed = new Set(allowedProviders());
+    for (const option of providerSelect.options) {
+      option.disabled = !allowed.has(option.value);
+    }
+    if (!allowed.has(providerSelect.value)) {
+      const first = [...providerSelect.options].find((option) => !option.disabled);
+      if (first) providerSelect.value = first.value;
+    }
+    if (!orderBuilder) return;
+    orderBuilder.querySelectorAll("[data-order-provider]").forEach((radio) => {
+      const usable = allowed.has(radio.value);
+      radio.disabled = !usable;
+      const label = radio.closest("label");
+      if (label) label.hidden = !usable;
+    });
+    const checked = orderBuilder.querySelector(
+      "[data-order-provider]:checked:not(:disabled)",
+    );
+    if (!checked) {
+      const first = orderBuilder.querySelector(
+        "[data-order-provider]:not(:disabled)",
+      );
+      if (first) {
+        first.checked = true;
+        providerSelect.value = first.value;
+      }
+    }
+  };
+  const syncTokenLabels = () => {
+    const freeToken = isFreeToken();
+    for (const option of tokenSelect.options) {
+      if (!option.dataset.baseLabel) {
+        option.dataset.baseLabel = option.textContent.trim();
+      }
+      if (option.value === "own") continue;
+      const base = option.dataset.baseLabel.replace(/\s+—.*$/, "");
+      option.textContent = freeToken ? `${base} — Free` : option.dataset.baseLabel;
+    }
+    if (!orderBuilder) return;
+    orderBuilder.querySelectorAll("[data-order-token-price]").forEach((node) => {
+      node.textContent = freeToken ? "Free" : "₹350";
+    });
+    orderBuilder.querySelectorAll("[data-order-token-note]").forEach((node) => {
+      const precision = node.dataset.orderTokenNote === "precision";
+      node.textContent = freeToken
+        ? precision
+          ? "Free with a foreign individual DSC. Includes the bulk PDF signing utility."
+          : "Free with a foreign individual DSC."
+        : precision
+          ? "Includes the bulk PDF signing utility at no extra charge."
+          : "Standard token and driver.";
+    });
+  };
   const summary = () => {
     const qty = quantity();
     const tokenQty = tokenQuantity();
+    const freeToken = isFreeToken();
+    const tokenId = tokenSelect.value;
     const tokenPrice =
-      Number(tokenSelect.selectedOptions[0]?.dataset.price ?? tokenSelect.value) ||
-      0;
-    const tokenLabel = selectedText(tokenSelect);
-    const precisionToken = tokenPrice > 0 && tokenLabel === "Precision";
+      freeToken
+        ? 0
+        : Number(tokenSelect.selectedOptions[0]?.dataset.price ?? tokenSelect.value) ||
+          0;
+    const baseTokenLabel = selectedText(tokenSelect);
+    const tokenLabel =
+      freeToken && tokenId !== "own" ? `${baseTokenLabel} (free)` : baseTokenLabel;
+    const precisionToken = tokenId === "precision";
     const productLabel = selectedText(productSelect);
     const validityLabel = selectedText(validitySelect);
     const certificate = certificatePrice() * qty;
@@ -588,6 +654,8 @@ if (priceCalculator) {
     return {
       qty,
       tokenQty,
+      tokenId,
+      freeToken,
       tokenPrice,
       tokenLabel,
       precisionToken,
@@ -605,9 +673,9 @@ if (priceCalculator) {
   };
 
   const update = () => {
-    const selectedTokenPrice =
-      Number(tokenSelect.selectedOptions[0]?.dataset.price ?? tokenSelect.value) || 0;
-    const ownTokenSelected = selectedTokenPrice === 0;
+    syncProviderAvailability();
+    syncTokenLabels();
+    const ownTokenSelected = tokenSelect.value === "own";
     if (tokenQuantityInput) {
       tokenQuantityInput.disabled = ownTokenSelected;
       if (ownTokenSelected) tokenQuantityInput.value = "0";
@@ -633,13 +701,18 @@ if (priceCalculator) {
         `−${currency.format(data.discount)}`,
       ]);
     }
-    if (data.tokenPrice > 0) {
+    if (data.tokenId === "own") {
+      rows.push(["Own compatible token", "₹0"]);
+    } else if (data.freeToken) {
+      rows.push([
+        `${data.tokenQty} × ${data.tokenLabel} token${data.tokenQty === 1 ? "" : "s"}`,
+        "Free",
+      ]);
+    } else {
       rows.push([
         `${data.tokenQty} × ${data.tokenLabel} token${data.tokenQty === 1 ? "" : "s"}`,
         currency.format(data.tokens),
       ]);
-    } else {
-      rows.push(["Own compatible token", "₹0"]);
     }
     if (data.precisionToken) {
       rows.push(["Bulk PDF signing utility (Precision)", "Included"]);
@@ -654,14 +727,19 @@ if (priceCalculator) {
       item.append(name, amount);
       breakdown.append(item);
     }
-    noteNode.textContent = data.bulk
-      ? `Certificate prices include GST. A ${data.discountPercent}% bulk discount is applied to the certificate subtotal only; tokens and courier are not discounted. One token can store up to ${tokenCapacity} certificates where the issuer and portal allow it; confirm before sharing a token between different signers.`
-      : data.precisionToken
-        ? `Prices include GST. The Precision token includes the bulk PDF signing utility at no extra charge. Courier is charged once per order. One token can store up to ${tokenCapacity} certificates where the issuer allows it.`
-        : `Prices include GST for the certificate. Courier is charged once per order. One token can store up to ${tokenCapacity} certificates where the issuer allows it.`;
-    const tokenText = data.tokenPrice > 0
-      ? `${data.tokenQty} × ${data.tokenLabel} token${data.tokenQty === 1 ? "" : "s"}${data.precisionToken ? " with included bulk PDF signer" : ""}`
-      : "own token";
+    const tokenCapacityNote = `One token can store up to ${tokenCapacity} certificates where the issuer and portal allow it.`;
+    if (data.freeToken && data.tokenId !== "own") {
+      noteNode.textContent = `The USB token is free with your foreign individual DSC. Prices include GST; courier is ₹100 across India and international delivery is quoted separately. ${data.bulk ? `The ${data.discountPercent}% bulk discount applies to the certificate subtotal only. ` : ""}${tokenCapacityNote}`;
+    } else if (data.bulk) {
+      noteNode.textContent = `Certificate prices include GST. A ${data.discountPercent}% bulk discount is applied to the certificate subtotal only; tokens and courier are not discounted. ${tokenCapacityNote} Confirm before sharing a token between different signers.`;
+    } else if (data.precisionToken) {
+      noteNode.textContent = `Prices include GST. The Precision token includes the bulk PDF signing utility at no extra charge. Courier is charged once per order. ${tokenCapacityNote}`;
+    } else {
+      noteNode.textContent = `Prices include GST for the certificate. Courier is charged once per order. ${tokenCapacityNote}`;
+    }
+    const tokenText = data.tokenId === "own"
+      ? "own token"
+      : `${data.tokenQty} × ${data.tokenLabel} token${data.tokenQty === 1 ? "" : "s"}${data.freeToken ? " (free with foreign DSC)" : ""}${data.precisionToken ? " with included bulk PDF signer" : ""}`;
     const discountText = data.discount > 0
       ? `, ${data.discountPercent}% certificate discount`
       : "";
@@ -671,7 +749,10 @@ if (priceCalculator) {
     lastQuote = message;
     whatsappLink.href = `https://wa.me/917388288022?text=${encodeURIComponent(message)}`;
     if (bulkCopy) {
-      bulkCopy.textContent = `You selected ${data.qty} certificates and ${data.tokenQty} token${data.tokenQty === 1 ? "" : "s"}: ${providerSelect.value} ${data.productLabel}, ${data.validityLabel}. ${data.discountPercent ? `${data.discountPercent}% is applied to the certificate subtotal only; tokens and courier are not discounted. ` : ""}One token can store up to ${tokenCapacity} certificates where the issuer allows it. Share the requirement and we will confirm availability.`;
+      const freeText = data.freeToken && data.tokenId !== "own"
+        ? "The USB token is free with the foreign individual DSC. "
+        : "";
+      bulkCopy.textContent = `You selected ${data.qty} certificates and ${data.tokenQty} token${data.tokenQty === 1 ? "" : "s"}: ${providerSelect.value} ${data.productLabel}, ${data.validityLabel}. ${freeText}${data.discountPercent ? `${data.discountPercent}% is applied to the certificate subtotal only; tokens and courier are not discounted. ` : ""}One token can store up to ${tokenCapacity} certificates where the issuer allows it. Share the requirement and we will confirm availability.`;
     }
     if (bulkWhatsapp) {
       bulkWhatsapp.href = `https://wa.me/917388288022?text=${encodeURIComponent(message)}`;
@@ -965,9 +1046,32 @@ if (bulkBuilder) {
     if (tokenQuantityInput.value === "") return 0;
     return Math.max(0, Math.min(100, Math.trunc(Number(tokenQuantityInput.value) || 0)));
   };
+  const syncBulkProviders = () => {
+    const allowed = catalog?.allowedProviders?.(product.value) ?? [];
+    for (const option of provider.options) {
+      option.disabled = !allowed.includes(option.value);
+    }
+    if (!allowed.includes(provider.value)) {
+      const first = [...provider.options].find((option) => !option.disabled);
+      if (first) provider.value = first.value;
+    }
+    return catalog?.isFreeToken?.(product.value) === true;
+  };
+  const syncBulkTokenLabels = (freeToken) => {
+    for (const option of token.options) {
+      if (!option.dataset.baseLabel) {
+        option.dataset.baseLabel = option.textContent.trim();
+      }
+      if (option.value === "own") continue;
+      const base = option.dataset.baseLabel.replace(/\s+—.*$/, "");
+      option.textContent = freeToken ? `${base} — Free` : option.dataset.baseLabel;
+    }
+  };
   const updateBulk = () => {
     const count = certificateCount();
     quantity.value = String(count);
+    const freeToken = syncBulkProviders();
+    syncBulkTokenLabels(freeToken);
     const ownToken = token.value === "own";
     if (tokenQuantityInput) {
       tokenQuantityInput.disabled = ownToken;
@@ -989,7 +1093,7 @@ if (bulkBuilder) {
     const discountPercent = catalog?.discountPercent?.(count) ?? 0;
     const discount = Math.round((certificateTotal * discountPercent) / 100);
     const tokenData = catalog?.tokens?.find((item) => item.id === token.value);
-    const tokenUnit = Number(tokenData?.price ?? 0);
+    const tokenUnit = freeToken ? 0 : Number(tokenData?.price ?? 0);
     const tokenTotal = tokenUnit * tokenQty;
     const courier = Number(catalog?.courier ?? 100);
     const total = certificateTotal - discount + tokenTotal + courier;
@@ -998,7 +1102,7 @@ if (bulkBuilder) {
     const validityLabel = validity.selectedOptions[0]?.textContent.trim() ?? validity.value;
     const tokenPart = ownToken
       ? "own compatible token"
-      : `${tokenQty} token${tokenQty === 1 ? "" : "s"} (${tokenLabel})`;
+      : `${tokenQty} token${tokenQty === 1 ? "" : "s"} (${tokenLabel}${freeToken ? ", free with foreign DSC" : ""})`;
     const parts = [
       `${count} certificate${count === 1 ? "" : "s"}`,
       tokenPart,
@@ -1012,7 +1116,10 @@ if (bulkBuilder) {
     link.href = whatsappUrl(text);
     summary.textContent = `${count} certificate${count === 1 ? "" : "s"} · ${ownToken ? "own token" : `${tokenQty} token${tokenQty === 1 ? "" : "s"}`} · ${provider.value} ${productLabel} · ${validityLabel} · ${tokenLabel}`;
     if (note) {
-      note.textContent = `${discountPercent ? `${discountPercent}% discount on the certificate subtotal: −${currency.format(discount)}. ` : "No certificate discount at this quantity. "}Tokens: ${currency.format(tokenTotal)}. Courier: ${currency.format(courier)}. Estimated total: ${currency.format(total)}. Token and courier charges are not discounted.`;
+      const freeText = freeToken && !ownToken
+        ? "The USB token is free with the foreign individual DSC. "
+        : "";
+      note.textContent = `${freeText}${discountPercent ? `${discountPercent}% discount on the certificate subtotal: −${currency.format(discount)}. ` : "No certificate discount at this quantity. "}Tokens: ${currency.format(tokenTotal)}. Courier: ${currency.format(courier)}. Estimated total: ${currency.format(total)}. Token and courier charges are not discounted.`;
     }
   };
   tokenQuantityInput?.addEventListener("input", () => {
