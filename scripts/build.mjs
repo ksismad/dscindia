@@ -101,6 +101,16 @@ const pages = [
     route: "/dsc-renewal.html",
     title: "DSC renewal in India: a safe checklist | DSC India",
   },
+  {
+    name: "documents-required-for-dsc.html",
+    route: "/documents-required-for-dsc.html",
+    title: "Documents required for a DSC application | DSC India",
+  },
+  {
+    name: "class-3-signing-vs-combo-dsc.html",
+    route: "/class-3-signing-vs-combo-dsc.html",
+    title: "Class 3 Signing vs Combo DSC: what to check | DSC India",
+  },
 ];
 
 function seoTags(canonicalUrl, structuredData, openGraphUrl = false) {
