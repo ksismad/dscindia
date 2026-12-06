@@ -59,6 +59,7 @@ test("rejects malformed messages and reports missing server configuration", asyn
     request({ messages: [{ role: "user", content: "What is a DSC?" }] }),
   );
   assert.equal(unconfigured.status, 503);
+  assert.equal(unconfigured.headers.get("x-dsc-ai-numes-status"), "not_configured");
 });
 
 test("uses Numes first and returns only allowlisted sources", async () => {
@@ -93,6 +94,7 @@ test("uses Numes first and returns only allowlisted sources", async () => {
   );
   assert.equal(result.status, 200);
   assert.equal(result.headers.get("x-dsc-ai-provider"), "numes");
+  assert.equal(result.headers.get("x-dsc-ai-numes-status"), "used");
   assert.equal(result.headers.get("x-dsc-ai-model"), "deepseek/deepseek-v4.1-flash:free");
   assert.equal(result.headers.get("x-dsc-ai-upstream-provider"), "Numes Test Endpoint");
   assert.equal(sentApiKey, "Bearer numes-test-key");
@@ -156,6 +158,7 @@ test("falls back to Gemini when Numes is unavailable", async () => {
   );
   assert.equal(result.status, 200);
   assert.equal(result.headers.get("x-dsc-ai-provider"), "gemini");
+  assert.equal(result.headers.get("x-dsc-ai-numes-status"), "no_usable_response");
   assert.equal(result.headers.get("x-dsc-ai-model"), null);
   assert.deepEqual(calls, [
     "https://api.numes.ai/api/v1/chat/completions",
@@ -222,6 +225,7 @@ test("falls back to Gemini when Numes returns invalid or unapproved citations", 
   );
   assert.equal(result.status, 200);
   assert.equal(result.headers.get("x-dsc-ai-provider"), "gemini");
+  assert.equal(result.headers.get("x-dsc-ai-numes-status"), "no_usable_response");
   assert.equal(callCount, 2);
   assert.equal((await result.json()).answer, "Check the official issuer information.");
 });

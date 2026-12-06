@@ -102,7 +102,7 @@ const jsonHeaders = {
   "cache-control": "no-store",
 };
 
-function response(request, status, body, provider, modelMetadata) {
+function response(request, status, body, provider, modelMetadata, numesStatus) {
   const headers = new Headers(jsonHeaders);
   const origin = request.headers.get("origin");
   if (origin === siteOrigin()) {
@@ -114,6 +114,7 @@ function response(request, status, body, provider, modelMetadata) {
   if (modelMetadata?.upstreamProvider) {
     headers.set("x-dsc-ai-upstream-provider", modelMetadata.upstreamProvider);
   }
+  if (numesStatus) headers.set("x-dsc-ai-numes-status", numesStatus);
   return new Response(JSON.stringify(body), { status, headers });
 }
 
@@ -314,8 +315,16 @@ export default async function handler(request) {
   const language = body.language === "hi" ? "hi" : "en";
   const numesApiKey = process.env.NUMES_API_KEY;
   const geminiApiKey = process.env.GEMINI_API_KEY;
+  let numesStatus = "not_configured";
   if (!numesApiKey && !geminiApiKey) {
-    return response(request, 503, { error: "chat_not_configured" });
+    return response(
+      request,
+      503,
+      { error: "chat_not_configured" },
+      undefined,
+      undefined,
+      numesStatus,
+    );
   }
 
   const deadline = Date.now() + 8500;
@@ -326,10 +335,13 @@ export default async function handler(request) {
     generated = await requestNumes(numesApiKey, messages, deadline);
     if (generated) {
       provider = "numes";
+      numesStatus = "used";
       modelMetadata = {
         model: generated.model,
         upstreamProvider: generated.upstreamProvider,
       };
+    } else {
+      numesStatus = "no_usable_response";
     }
   }
   if (!generated && geminiApiKey) {
@@ -343,10 +355,10 @@ export default async function handler(request) {
     return response(request, 200, {
       answer: unverifiedAnswer(language),
       sources: [],
-    }, provider, modelMetadata);
+    }, provider, modelMetadata, numesStatus);
   }
   return response(request, 200, {
     answer: generated.answer,
     sources: generated.sourceIds.map((id) => ({ id, ...sources[id] })),
-  }, provider, modelMetadata);
+  }, provider, modelMetadata, numesStatus);
 }
