@@ -25,6 +25,14 @@ If you later connect a registered custom domain, change `SITE_URL` in
 `netlify.toml` to that HTTPS origin and redeploy so canonical metadata and the
 sitemap use the primary domain.
 
+The DSC chatbot runs in `netlify/functions/chat.mjs`. Add `GEMINI_API_KEY` as a
+Netlify site environment variable before enabling it; the GitHub Actions secret
+used by the metadata workflow is not automatically available to Netlify. Never
+put the key in site files or browser code. The function limits request and reply
+sizes, uses a fixed source catalog, and does not store conversation transcripts.
+Set an appropriate Gemini API quota for the key to control usage. Visitor
+messages are sent to Google Gemini, as explained in the privacy notice.
+
 ## Before publishing
 
 - Confirm the legal business name and contact details are correct, and review
@@ -33,6 +41,9 @@ sitemap use the primary domain.
 - The build generates absolute canonical URLs, an XML sitemap and a sitemap
   reference in `robots.txt` from `SITE_URL`. Netlify deploy previews and local
   builds are marked `noindex`; the production context is indexable.
+- The chatbot provides source-linked, limited DSC guidance; it cannot verify
+  live portal requirements or guarantee that every question is answerable.
+  Unsupported questions fall back to WhatsApp.
 - Check the current licensed Certifying Authority and product details with the
   official Controller of Certifying Authorities and each provider. Do not publish
   unverified pricing, issuance, eligibility, turnaround or ranking claims.

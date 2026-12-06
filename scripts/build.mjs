@@ -161,12 +161,22 @@ for (const page of pages) {
       'content="noindex,follow"',
     );
   }
+  if (!contents.includes("./chatbot.js")) {
+    if (!contents.includes("</body>")) {
+      throw new Error(`Missing closing body tag in ${name}.`);
+    }
+    contents = contents.replace(
+      "</body>",
+      '    <script src="./chatbot.js" defer></script>\n  </body>',
+    );
+  }
   await writeFile(destination, contents);
 }
 
 for (const name of [
   "styles.css",
   "app.js",
+  "chatbot.js",
   "favicon.svg",
   "indexnow-key.txt",
   "googled0ad9d32fd69c840.html",
