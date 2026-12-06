@@ -170,6 +170,7 @@ for (const name of [
   "favicon.svg",
   "indexnow-key.txt",
   "googled0ad9d32fd69c840.html",
+  "BingSiteAuth.xml",
 ]) {
   await writeFile(path.join(output, name), await readFile(path.join(root, name)));
 }
