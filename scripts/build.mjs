@@ -86,6 +86,21 @@ const pages = [
     route: "/dsc-for-e-tender.html",
     title: "DSC for e-tendering: what to check first | DSC India",
   },
+  {
+    name: "dsc-for-gst-mca.html",
+    route: "/dsc-for-gst-mca.html",
+    title: "DSC for GST and MCA filing: what to check | DSC India",
+  },
+  {
+    name: "dsc-price-in-india.html",
+    route: "/dsc-price-in-india.html",
+    title: "Digital Signature Certificate price in India | DSC India",
+  },
+  {
+    name: "dsc-renewal.html",
+    route: "/dsc-renewal.html",
+    title: "DSC renewal in India: a safe checklist | DSC India",
+  },
 ];
 
 function seoTags(canonicalUrl, structuredData, openGraphUrl = false) {

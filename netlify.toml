@@ -2,6 +2,9 @@
   command = "node scripts/build.mjs"
   publish = "dist"
 
+  [build.environment]
+    SITE_URL = "https://dsc-india.netlify.app"
+
 [[headers]]
   for = "/*"
   [headers.values]

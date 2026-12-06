@@ -20,9 +20,10 @@ There are no third-party runtime or build dependencies.
 ## Deploy on Netlify
 
 The repository includes `netlify.toml` to build and publish `dist/`. Netlify
-provides a deployment URL for canonical metadata and the sitemap; configure the
-registered production domain as the site's primary URL (or set `SITE_URL`) so
-production canonical URLs and sitemap entries use that domain.
+builds the site with `https://dsc-india.netlify.app` as its canonical origin.
+If you later connect a registered custom domain, change `SITE_URL` in
+`netlify.toml` to that HTTPS origin and redeploy so canonical metadata and the
+sitemap use the primary domain.
 
 ## Before publishing
 
@@ -30,9 +31,8 @@ production canonical URLs and sitemap entries use that domain.
   the privacy notice before publication.
 - Confirm each provider relationship and any permission needed for names or logos.
 - The build generates absolute canonical URLs, an XML sitemap and a sitemap
-  reference in `robots.txt` from `SITE_URL` or Netlify's primary site URL. Netlify
-  deploy previews and local builds are marked `noindex`; the production context
-  is indexable.
+  reference in `robots.txt` from `SITE_URL`. Netlify deploy previews and local
+  builds are marked `noindex`; the production context is indexable.
 - Check the current licensed Certifying Authority and product details with the
   official Controller of Certifying Authorities and each provider. Do not publish
   unverified pricing, issuance, eligibility, turnaround or ranking claims.
