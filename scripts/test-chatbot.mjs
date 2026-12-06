@@ -121,6 +121,68 @@ test("uses Numes first and returns only allowlisted sources", async () => {
   });
 });
 
+test("class guidance follows CCA categories and links to portal-specific checks", async () => {
+  process.env.NUMES_API_KEY = "numes-test-key";
+  delete process.env.GEMINI_API_KEY;
+  globalThis.fetch = async (url, options) => {
+    assert.equal(url, "https://api.numes.ai/api/v1/chat/completions");
+    const body = JSON.parse(options.body);
+    const instruction = body.messages[0].content;
+    assert.match(instruction, /do not guess a universal class/i);
+    assert.match(instruction, /categories offered differ by licensed CA/i);
+    assert.match(instruction, /not a portal-specific guarantee/i);
+    assert.match(instruction, /public requirement wording through the site's WhatsApp button/i);
+    assert.match(instruction, /ccaClasses/);
+    assert.match(instruction, /https:\/\/cca\.gov\.in\/digital_signature\.html/);
+    return new Response(
+      JSON.stringify({
+        choices: [
+          {
+            message: {
+              content: JSON.stringify({
+                answer:
+                  "Check the active tender’s stated class and confirm the signer and capability with the portal and issuer.",
+                sourceIds: ["ccaClasses", "tender", "signing"],
+              }),
+            },
+          },
+        ],
+      }),
+      { status: 200 },
+    );
+  };
+
+  const result = await handler(
+    request({
+      messages: [
+        { role: "user", content: "Which DSC class will work for my e-tender?" },
+      ],
+    }),
+  );
+  assert.equal(result.status, 200);
+  assert.deepEqual(await result.json(), {
+    answer:
+      "Check the active tender’s stated class and confirm the signer and capability with the portal and issuer.",
+    sources: [
+      {
+        id: "ccaClasses",
+        title: "CCA guidance on DSC categories",
+        url: "https://cca.gov.in/digital_signature.html",
+      },
+      {
+        id: "tender",
+        title: "DSC for e-tendering",
+        url: `${origin}/dsc-for-e-tender.html`,
+      },
+      {
+        id: "signing",
+        title: "Class 3 Signing vs Combo DSC",
+        url: `${origin}/class-3-signing-vs-combo-dsc.html`,
+      },
+    ],
+  });
+});
+
 test("falls back to Gemini when Numes is unavailable", async () => {
   process.env.NUMES_API_KEY = "numes-test-key";
   process.env.GEMINI_API_KEY = "gemini-test-key";
@@ -482,4 +544,176 @@ test("mobile navigation closes after choosing a section", async () => {
 
   link.listeners.click();
   assert.equal(menu.open, false);
+});
+
+test("state examples rotate every five seconds and support pause and manual advance", async () => {
+  class MockElement {
+    constructor() {
+      this.dataset = {};
+      this.attributes = {};
+      this.listeners = {};
+      this.textContent = "";
+      this.href = "";
+    }
+
+    addEventListener(name, callback) {
+      this.listeners[name] = callback;
+    }
+
+    setAttribute(name, value) {
+      this.attributes[name] = value;
+    }
+  }
+
+  const stateName = new MockElement();
+  const avatar = new MockElement();
+  const attire = new MockElement();
+  const whatsapp = new MockElement();
+  const rotationButton = new MockElement();
+  const nextButton = new MockElement();
+  const showcase = new MockElement();
+  const languageButton = new MockElement();
+  showcase.querySelector = (selector) =>
+    ({
+      "[data-region-state]": stateName,
+      "[data-region-avatar]": avatar,
+      "[data-region-attire]": attire,
+      "[data-region-whatsapp]": whatsapp,
+      "[data-region-toggle]": rotationButton,
+      "[data-region-next]": nextButton,
+    })[selector] ?? null;
+
+  const intervals = [];
+  const document = {
+    documentElement: { lang: "en" },
+    hidden: false,
+    querySelectorAll: () => [],
+    querySelector: (selector) =>
+      selector === "[data-state-showcase]"
+        ? showcase
+        : selector === ".language-toggle"
+          ? languageButton
+          : null,
+    getElementById: (id) => (id === "year" ? {} : null),
+  };
+  const window = {
+    matchMedia: () => ({ matches: false }),
+    setInterval: (callback, delay) => intervals.push({ callback, delay }),
+  };
+  const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  vm.runInContext(app, vm.createContext({ document, window, URL }));
+
+  assert.equal(intervals.length, 1);
+  assert.equal(intervals[0].delay, 5000);
+  const firstState = stateName.textContent;
+  assert.ok(firstState);
+  const firstTone = avatar.dataset.tone;
+  intervals[0].callback();
+  assert.notEqual(stateName.textContent, firstState);
+  assert.notEqual(avatar.dataset.tone, firstTone);
+  assert.ok(avatar.dataset.femaleCut);
+  assert.ok(avatar.dataset.maleCut);
+  assert.match(attire.textContent, /Illustrative male and female outfit cues:/);
+  assert.match(new URL(whatsapp.href).searchParams.get("text"), new RegExp(stateName.textContent));
+
+  showcase.listeners.mouseenter();
+  const hoveredState = stateName.textContent;
+  intervals[0].callback();
+  assert.equal(stateName.textContent, hoveredState);
+  showcase.listeners.mouseleave();
+
+  rotationButton.listeners.click();
+  assert.equal(rotationButton.textContent, "Resume rotation");
+  const pausedState = stateName.textContent;
+  intervals[0].callback();
+  assert.equal(stateName.textContent, pausedState);
+  nextButton.listeners.click();
+  assert.notEqual(stateName.textContent, pausedState);
+  rotationButton.listeners.click();
+  assert.equal(rotationButton.textContent, "Pause rotation");
+
+  const allStates = new Set([stateName.textContent]);
+  for (let index = 0; index < 27; index += 1) {
+    nextButton.listeners.click();
+    allStates.add(stateName.textContent);
+    assert.ok(avatar.dataset.femaleCut);
+    assert.ok(avatar.dataset.maleCut);
+  }
+  assert.equal(allStates.size, 28);
+  languageButton.listeners.click();
+  assert.equal(document.documentElement.lang, "hi");
+  assert.match(attire.textContent, /उदाहरणात्मक पुरुष और महिला पहनावे/);
+  assert.equal(rotationButton.textContent, "रोटेशन रोकें");
+});
+
+test("state examples default to paused when reduced motion is requested", async () => {
+  class MockElement {
+    constructor() {
+      this.dataset = {};
+      this.attributes = {};
+      this.listeners = {};
+      this.textContent = "";
+      this.href = "";
+    }
+
+    addEventListener(name, callback) {
+      this.listeners[name] = callback;
+    }
+
+    setAttribute(name, value) {
+      this.attributes[name] = value;
+    }
+  }
+
+  const controls = new Map(
+    [
+      "[data-region-state]",
+      "[data-region-avatar]",
+      "[data-region-attire]",
+      "[data-region-whatsapp]",
+      "[data-region-toggle]",
+      "[data-region-next]",
+    ].map((selector) => [selector, new MockElement()]),
+  );
+  const showcase = new MockElement();
+  showcase.querySelector = (selector) => controls.get(selector) ?? null;
+  const intervals = [];
+  const document = {
+    documentElement: { lang: "en" },
+    hidden: false,
+    querySelectorAll: () => [],
+    querySelector: (selector) =>
+      selector === "[data-state-showcase]" ? showcase : null,
+    getElementById: (id) => (id === "year" ? {} : null),
+  };
+  const window = {
+    matchMedia: () => ({ matches: true }),
+    setInterval: (callback, delay) => intervals.push({ callback, delay }),
+  };
+  const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  vm.runInContext(app, vm.createContext({ document, window, URL }));
+
+  const stateName = controls.get("[data-region-state]");
+  const attire = controls.get("[data-region-attire]");
+  const rotationButton = controls.get("[data-region-toggle]");
+  const nextButton = controls.get("[data-region-next]");
+  assert.equal(rotationButton.textContent, "Resume rotation");
+  const initialState = stateName.textContent;
+  intervals[0].callback();
+  assert.equal(stateName.textContent, initialState);
+  nextButton.listeners.click();
+  assert.notEqual(stateName.textContent, initialState);
+  assert.match(attire.textContent, /Illustrative male and female outfit cues:/);
+});
+
+test("homepage class guidance is sourced and state portraits are disclosed as illustrations", async () => {
+  const homepage = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(homepage, /Which DSC class should I use for e-tendering/);
+  assert.match(homepage, /https:\/\/cca\.gov\.in\/digital_signature\.html/);
+  assert.match(homepage, /Class 3 is only a possibility if your exact portal calls for it/);
+  assert.match(homepage, /not real customers, endorsements or testimonials/);
+  assert.match(homepage, /these are not definitive state costumes/);
+  assert.match(homepage, /state is prefilled in WhatsApp only if you choose the button/);
+  assert.match(homepage, /state-portrait-female/);
+  assert.match(homepage, /state-portrait-male/);
 });

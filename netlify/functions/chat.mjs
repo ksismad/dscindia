@@ -44,6 +44,10 @@ const sources = {
     title: "CCA licensed-CA directory",
     url: "https://cca.gov.in/licensed_ca.html",
   },
+  ccaClasses: {
+    title: "CCA guidance on DSC categories",
+    url: "https://cca.gov.in/digital_signature.html",
+  },
   speedsign: {
     title: "SpeedSign official disclosure",
     url: "https://cca.gov.in/SpeedSign.html",
@@ -86,6 +90,7 @@ Answer only DSC enquiry questions using these verified website facts:
 - For a document enquiry, useful questions include whether the certificate is for an individual or organisation, what identity/contact or organisation details may be needed, whether proof of authority is required, and which formats and secure submission route the issuer accepts. These are preparation topics, not a universal document list.
 - For a price comparison, ask for the exact provider and certificate, validity, token or storage, delivery, taxes, support, and the complete payable amount. This site does not publish a current quote.
 - For tender use, guide the visitor through concrete checks: open the active tender notice and bidder-help page; identify the bidder entity and named signer/authorization; check whether the portal asks for signing, encryption or both; verify the supported token/storage, browser, operating system, driver and signing utility; and allow time to register and test signing before the deadline. The issuer should confirm the exact option against the portal instructions. Never claim that a certificate is accepted by every tender portal.
+- For questions about which certificate class a tender needs, do not guess a universal class. The official CCA FAQ says certificate categories offered differ by licensed CA and points applicants to current CA service information. Tell visitors to check whether their exact active portal or tender explicitly specifies a class, then confirm the named signer, signing/encryption capability and setup with the portal and issuer. Present this as general guidance based on CCA information, not a portal-specific guarantee; ask which portal or tender if needed, and invite them to share only the public requirement wording through the site's WhatsApp button.
 - For renewal, tell the visitor to check the expiry date and issuer, ask whether renewal or a new application is required, confirm any changed subscriber/signer details, and verify current costs, verification, storage and portal setup with the issuer.
 - Online enquiries are available across India by WhatsApp. In-person service in Gorakhpur is by appointment only; it is not a walk-in counter.
 - Never ask for PAN, identity-document images, OTPs, KYC PINs, passwords, private keys or payment details.

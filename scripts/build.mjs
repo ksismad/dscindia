@@ -56,6 +56,14 @@ const faq = {
     },
     {
       "@type": "Question",
+      name: "Which DSC class should I use for e-tendering?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "There is no single class we can confirm for every tender. The official CCA FAQ says certificate categories offered differ between licensed CAs. Check whether your active tender or portal explicitly specifies a class, signer and Signing/Encryption requirement, then ask the issuer to confirm a matching current product. Class 3 is only a possibility if your exact portal calls for it—not a guarantee of acceptance. This is general guidance based on published CCA information, not a check of your tender or a guarantee.",
+      },
+    },
+    {
+      "@type": "Question",
       name: "Can I enquire online or visit in person?",
       acceptedAnswer: {
         "@type": "Answer",

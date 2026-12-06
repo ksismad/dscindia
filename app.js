@@ -16,6 +16,211 @@ document.querySelectorAll("a[href^='https://wa.me/']").forEach((link) => {
   link.href = whatsappUrl(message);
 });
 
+let updateRegionRotationLabel = () => {};
+let updateRegionAttireLabel = () => {};
+const stateShowcase = document.querySelector("[data-state-showcase]");
+if (stateShowcase) {
+  const states = [
+    {
+      name: "Andhra Pradesh", theme: "blue", femaleCut: "sari", maleCut: "dhoti",
+      motif: "gold", attire: "Dharmavaram-silk-inspired sari and pancha",
+    },
+    {
+      name: "Arunachal Pradesh", theme: "coral", femaleCut: "wrap", maleCut: "wrap",
+      motif: "woven", attire: "Handwoven wrap and shoulder-cloth inspiration",
+    },
+    {
+      name: "Assam", theme: "green", femaleCut: "mekhela", maleCut: "dhoti",
+      motif: "red-border", attire: "Mekhela chador and gamosa-inspired border",
+    },
+    {
+      name: "Bihar", theme: "gold", femaleCut: "sari", maleCut: "kurta",
+      motif: "floral", attire: "Bhagalpuri silk and Madhubani-inspired accents",
+    },
+    {
+      name: "Chhattisgarh", theme: "violet", femaleCut: "sari", maleCut: "dhoti",
+      motif: "border", attire: "Kosa-silk-inspired drape",
+    },
+    {
+      name: "Goa", theme: "coral", femaleCut: "sari", maleCut: "dhoti",
+      motif: "stripes", attire: "Kunbi-sari-inspired drape",
+    },
+    {
+      name: "Gujarat", theme: "gold", femaleCut: "ghagra", maleCut: "kediyu",
+      motif: "mirror", attire: "Chaniya choli and kediyu with mirrorwork-inspired accents",
+    },
+    {
+      name: "Haryana", theme: "teal", femaleCut: "ghagra", maleCut: "kurta",
+      motif: "woven", attire: "Ghagra, odhni and kurta with woven borders",
+    },
+    {
+      name: "Himachal Pradesh", theme: "indigo", femaleCut: "shawl", maleCut: "shawl",
+      motif: "geometric", attire: "Kullu-shawl-inspired wool layers",
+    },
+    {
+      name: "Jharkhand", theme: "gold", femaleCut: "wrap", maleCut: "wrap",
+      motif: "woven", attire: "Tussar-silk-inspired wrap",
+    },
+    {
+      name: "Karnataka", theme: "violet", femaleCut: "sari", maleCut: "dhoti",
+      motif: "gold", attire: "Mysore-silk-inspired sari and panche",
+    },
+    {
+      name: "Kerala", theme: "teal", femaleCut: "mundu", maleCut: "veshti",
+      motif: "gold", attire: "Kasavu-inspired mundu and gold border",
+    },
+    {
+      name: "Madhya Pradesh", theme: "blue", femaleCut: "sari", maleCut: "kurta",
+      motif: "checks", attire: "Chanderi and Maheshwari weave-inspired drape",
+    },
+    {
+      name: "Maharashtra", theme: "rose", femaleCut: "sari", maleCut: "dhoti",
+      motif: "gold", attire: "Nauvari and Paithani-inspired styling",
+    },
+    {
+      name: "Manipur", theme: "blue", femaleCut: "phanek", maleCut: "wrap",
+      motif: "woven", attire: "Phanek and inaphi-inspired wrap",
+    },
+    {
+      name: "Meghalaya", theme: "green", femaleCut: "jainsem", maleCut: "shawl",
+      motif: "geometric", attire: "Jainsem and layered woven-cloth inspiration",
+    },
+    {
+      name: "Mizoram", theme: "coral", femaleCut: "puan", maleCut: "puan",
+      motif: "stripes", attire: "Puan-inspired wrap and stripes",
+    },
+    {
+      name: "Nagaland", theme: "indigo", femaleCut: "wrap", maleCut: "shawl",
+      motif: "geometric", attire: "Woven shawl-inspired layers; patterns vary by community",
+    },
+    {
+      name: "Odisha", theme: "rose", femaleCut: "sari", maleCut: "dhoti",
+      motif: "ikat", attire: "Sambalpuri ikat-inspired drape",
+    },
+    {
+      name: "Punjab", theme: "rose", femaleCut: "salwar", maleCut: "kurta",
+      motif: "floral", headwear: "turban",
+      attire: "Salwar suit, phulkari-inspired detail and kurta styling",
+    },
+    {
+      name: "Rajasthan", theme: "coral", femaleCut: "ghagra", maleCut: "angarkha",
+      motif: "dots", headwear: "safa",
+      attire: "Ghagra, odhni and angarkha with bandhani-inspired dots",
+    },
+    {
+      name: "Sikkim", theme: "indigo", femaleCut: "robe", maleCut: "robe",
+      motif: "woven", attire: "Bakhu-inspired layered robe from one regional tradition",
+    },
+    {
+      name: "Tamil Nadu", theme: "gold", femaleCut: "sari", maleCut: "veshti",
+      motif: "gold", attire: "Kanchipuram-silk-inspired sari and veshti border",
+    },
+    {
+      name: "Telangana", theme: "blue", femaleCut: "sari", maleCut: "dhoti",
+      motif: "ikat", attire: "Pochampally ikat-inspired drape",
+    },
+    {
+      name: "Tripura", theme: "green", femaleCut: "wrap", maleCut: "wrap",
+      motif: "woven", attire: "Rignai and risa-inspired woven bands",
+    },
+    {
+      name: "Uttar Pradesh", theme: "teal", femaleCut: "sari", maleCut: "kurta",
+      motif: "embroidery", attire: "Chikankari-inspired embroidery and sari styling",
+    },
+    {
+      name: "Uttarakhand", theme: "indigo", femaleCut: "shawl", maleCut: "shawl",
+      motif: "stripes", attire: "Pichora-inspired color and wool-layer styling",
+    },
+    {
+      name: "West Bengal", theme: "red", femaleCut: "sari", maleCut: "dhoti",
+      motif: "red-border", attire: "Tant-sari and dhoti styling with a red border",
+    },
+  ];
+  const portraits = [
+    "warm",
+    "deep",
+    "medium",
+    "light",
+  ];
+  const stateName = stateShowcase.querySelector("[data-region-state]");
+  const avatar = stateShowcase.querySelector("[data-region-avatar]");
+  const attire = stateShowcase.querySelector("[data-region-attire]");
+  const whatsapp = stateShowcase.querySelector("[data-region-whatsapp]");
+  const rotationButton = stateShowcase.querySelector("[data-region-toggle]");
+  const nextButton = stateShowcase.querySelector("[data-region-next]");
+
+  if (stateName && avatar && attire && whatsapp && rotationButton && nextButton) {
+    let stateIndex = Math.floor(Math.random() * states.length);
+    let portraitIndex = Math.floor(Math.random() * portraits.length);
+    let rotationPaused =
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
+    let pointerOverShowcase = false;
+
+    let activeState = states[stateIndex];
+
+    updateRegionAttireLabel = () => {
+      const label =
+        document.documentElement.lang === "hi"
+          ? "उदाहरणात्मक पुरुष और महिला पहनावे की प्रेरणा: "
+          : "Illustrative male and female outfit cues: ";
+      attire.textContent = `${label}${activeState.attire}.`;
+    };
+
+    function showState(index) {
+      stateIndex = index;
+      activeState = states[stateIndex];
+      stateName.textContent = activeState.name;
+      updateRegionAttireLabel();
+      avatar.dataset.theme = activeState.theme;
+      portraitIndex =
+        (portraitIndex + 1 + Math.floor(Math.random() * (portraits.length - 1))) %
+        portraits.length;
+      avatar.dataset.tone = portraits[portraitIndex];
+      avatar.dataset.femaleCut = activeState.femaleCut;
+      avatar.dataset.maleCut = activeState.maleCut;
+      avatar.dataset.motif = activeState.motif;
+      avatar.dataset.headwear = activeState.headwear ?? "none";
+      whatsapp.href = whatsappUrl(
+        `Hello, I'm enquiring from ${activeState.name} about a DSC. My portal or task is: `,
+      );
+    }
+
+    updateRegionRotationLabel = () => {
+      const hindi = document.documentElement.lang === "hi";
+      rotationButton.textContent = rotationPaused
+        ? hindi ? "रोटेशन शुरू करें" : "Resume rotation"
+        : hindi ? "रोटेशन रोकें" : "Pause rotation";
+      rotationButton.setAttribute(
+        "aria-label",
+        rotationPaused
+          ? hindi ? "राज्य रोटेशन शुरू करें" : "Resume state rotation"
+          : hindi ? "राज्य रोटेशन रोकें" : "Pause state rotation",
+      );
+    };
+
+    showState(stateIndex);
+    updateRegionRotationLabel();
+    rotationButton.addEventListener("click", () => {
+      rotationPaused = !rotationPaused;
+      updateRegionRotationLabel();
+    });
+    nextButton.addEventListener("click", () => {
+      showState((stateIndex + 1) % states.length);
+    });
+    stateShowcase.addEventListener("mouseenter", () => {
+      pointerOverShowcase = true;
+    });
+    stateShowcase.addEventListener("mouseleave", () => {
+      pointerOverShowcase = false;
+    });
+    window.setInterval(() => {
+      if (rotationPaused || pointerOverShowcase || document.hidden) return;
+      const offset = 1 + Math.floor(Math.random() * (states.length - 1));
+      showState((stateIndex + offset) % states.length);
+    }, 5000);
+  }
+}
+
 const choiceGuideForm = document.getElementById("choice-guide-form");
 const choiceUseCase = document.getElementById("choice-use-case");
 const choiceSigner = document.getElementById("choice-signer");
@@ -228,6 +433,8 @@ languageButton?.addEventListener("click", () => {
   document.querySelectorAll("[data-en][data-hi]").forEach((element) => {
     element.innerHTML = element.dataset[language];
   });
+  updateRegionRotationLabel();
+  updateRegionAttireLabel();
   languageButton.textContent = language === "en" ? "हिन्दी" : "English";
   languageButton.setAttribute(
     "aria-label",

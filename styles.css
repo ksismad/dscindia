@@ -132,6 +132,77 @@ h1 em { color: var(--green); font-style: normal; }
 .city-list { display: flex; flex-wrap: wrap; gap: 8px; }
 .city-list span { padding: 7px 10px; border: 1px solid #e4e9ed; border-radius: 20px; color: #536077; background: #fff; font-size: 10px; font-weight: 600; }
 .coverage-cta { margin-bottom: 2px; white-space: nowrap; }
+.state-showcase-section { width: min(1120px, 84%); margin: 30px auto 0; }
+.state-showcase-card { min-height: 204px; padding: 24px 30px; display: grid; grid-template-columns: 152px minmax(0, 1fr) auto; align-items: center; gap: 25px; border: 1px solid #dfe9e4; border-radius: 14px; background: linear-gradient(110deg, #f8fbf9, #fff 62%); box-shadow: 0 12px 32px #17263b08; }
+.state-avatar-pair { width: 148px; padding: 7px 4px 0; display: flex; align-items: end; gap: 3px; border-radius: 18px; background: var(--portrait-background); box-shadow: 0 5px 20px #17263b12; --portrait-skin: #8d503c; --portrait-hair: #26333b; --portrait-detail: #42302b; }
+.state-portrait { width: calc(50% - 2px); height: auto; display: block; }
+.state-avatar-pair[data-theme="teal"] { --portrait-background: #dcefe9; --portrait-shirt: #19745d; --portrait-accent: #10513f; }
+.state-avatar-pair[data-theme="rose"] { --portrait-background: #f5e5e2; --portrait-shirt: #9c4f5c; --portrait-accent: #713745; }
+.state-avatar-pair[data-theme="blue"] { --portrait-background: #e2edf5; --portrait-shirt: #32678b; --portrait-accent: #214663; }
+.state-avatar-pair[data-theme="gold"] { --portrait-background: #f5eddb; --portrait-shirt: #9a6c27; --portrait-accent: #674718; }
+.state-avatar-pair[data-theme="violet"] { --portrait-background: #ece7f4; --portrait-shirt: #6d5790; --portrait-accent: #493963; }
+.state-avatar-pair[data-theme="green"] { --portrait-background: #e4eee2; --portrait-shirt: #47774c; --portrait-accent: #2e5233; }
+.state-avatar-pair[data-theme="coral"] { --portrait-background: #f7e5dc; --portrait-shirt: #bd654c; --portrait-accent: #814332; }
+.state-avatar-pair[data-theme="indigo"] { --portrait-background: #e4e8f4; --portrait-shirt: #485c95; --portrait-accent: #303e69; }
+.state-avatar-pair[data-theme="red"] { --portrait-background: #f6e2e0; --portrait-shirt: #a94847; --portrait-accent: #70302f; }
+.state-avatar-pair[data-tone="warm"] { --portrait-skin: #8d503c; --portrait-hair: #26333b; --portrait-detail: #42302b; }
+.state-avatar-pair[data-tone="deep"] { --portrait-skin: #70452f; --portrait-hair: #1e2529; --portrait-detail: #34251e; }
+.state-avatar-pair[data-tone="medium"] { --portrait-skin: #bd805c; --portrait-hair: #302622; --portrait-detail: #49332e; }
+.state-avatar-pair[data-tone="light"] { --portrait-skin: #c28b64; --portrait-hair: #3a2a25; --portrait-detail: #473329; }
+.portrait-background { fill: var(--portrait-background); }
+.portrait-skin { fill: var(--portrait-skin); }
+.portrait-hair-female, .portrait-hair-male { fill: var(--portrait-hair); }
+.female-outfit, .male-outfit { fill: var(--portrait-shirt); stroke: var(--portrait-accent); stroke-width: 1.5; }
+.female-drape, .male-layer { display: none; fill: var(--portrait-accent); stroke: var(--portrait-shirt); stroke-width: 1; }
+.state-avatar-pair[data-female-cut="sari"] .female-drape-sari,
+.state-avatar-pair[data-female-cut="mekhela"] .female-drape-cross,
+.state-avatar-pair[data-female-cut="ghagra"] .female-drape-cross,
+.state-avatar-pair[data-female-cut="wrap"] .female-drape-cross,
+.state-avatar-pair[data-female-cut="shawl"] .female-drape-shawl,
+.state-avatar-pair[data-female-cut="mundu"] .female-drape-cross,
+.state-avatar-pair[data-female-cut="phanek"] .female-drape-cross,
+.state-avatar-pair[data-female-cut="jainsem"] .female-drape-shawl,
+.state-avatar-pair[data-female-cut="puan"] .female-drape-cross,
+.state-avatar-pair[data-female-cut="salwar"] .female-drape-shawl,
+.state-avatar-pair[data-female-cut="robe"] .female-drape-robe { display: block; }
+.state-avatar-pair[data-male-cut="dhoti"] .male-layer-dhoti,
+.state-avatar-pair[data-male-cut="veshti"] .male-layer-dhoti { display: block; }
+.state-avatar-pair[data-male-cut="wrap"] .male-layer-shawl,
+.state-avatar-pair[data-male-cut="shawl"] .male-layer-shawl,
+.state-avatar-pair[data-male-cut="puan"] .male-layer-shawl { display: block; }
+.state-avatar-pair[data-male-cut="kurta"] .male-layer-coat,
+.state-avatar-pair[data-male-cut="kediyu"] .male-layer-coat,
+.state-avatar-pair[data-male-cut="angarkha"] .male-layer-coat,
+.state-avatar-pair[data-male-cut="robe"] .male-layer-coat { display: block; }
+.portrait-headwear { display: none; fill: var(--portrait-accent); stroke: var(--portrait-shirt); stroke-width: 1; }
+.state-avatar-pair[data-headwear="turban"] .portrait-turban,
+.state-avatar-pair[data-headwear="safa"] .portrait-safa { display: block; }
+.female-mark, .male-mark { fill: none; stroke: var(--portrait-accent); stroke-width: 2; }
+.state-avatar-pair[data-motif="dots"] .textile-mark { stroke-dasharray: 1 5; stroke-linecap: round; }
+.state-avatar-pair[data-motif="mirror"] .textile-mark { stroke-dasharray: 2 4; stroke-linecap: square; stroke-width: 3; }
+.state-avatar-pair[data-motif="ikat"] .textile-mark { stroke-dasharray: 7 3; }
+.state-avatar-pair[data-motif="stripes"] .textile-mark { stroke-dasharray: 5 2; }
+.state-avatar-pair[data-motif="checks"] .textile-mark { stroke-dasharray: 3 2; }
+.state-avatar-pair[data-motif="woven"] .textile-mark { stroke-dasharray: 2 2; }
+.state-avatar-pair[data-motif="geometric"] .textile-mark { stroke-dasharray: 6 2 1 2; }
+.state-avatar-pair[data-motif="embroidery"] .textile-mark { stroke-dasharray: 1 3; stroke-linecap: round; }
+.state-avatar-pair[data-motif="gold"] .textile-mark,
+.state-avatar-pair[data-motif="red-border"] .textile-mark { stroke-width: 3; }
+.state-avatar-pair[data-motif="floral"] .textile-mark { stroke-dasharray: 1 3; stroke-linecap: round; }
+.portrait-detail { fill: none; stroke: var(--portrait-detail); stroke-linecap: round; stroke-width: 3; }
+.portrait-earring { fill: var(--portrait-accent); }
+.state-showcase-copy { max-width: 640px; }
+.state-showcase-kicker { margin: 0 0 7px; color: var(--green); font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+.state-showcase-copy h2 { margin: 0 0 8px; color: var(--navy); font-size: clamp(20px, 2.4vw, 27px); letter-spacing: -.8px; }
+.state-showcase-copy h2 [data-region-state] { color: var(--green); }
+.state-showcase-copy > p:not(.state-showcase-kicker):not(.state-showcase-note) { max-width: 590px; margin: 0 0 13px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.state-showcase-copy > .state-showcase-attire { font-size: 10px; font-weight: 700; }
+.state-showcase-cta { min-height: 38px; padding: 0 14px; font-size: 10px; }
+.state-showcase-note { margin: 11px 0 0; color: #768292; font-size: 9px; line-height: 1.55; }
+.state-showcase-controls { display: grid; justify-items: end; gap: 8px; }
+.state-control { min-height: 35px; padding: 0 11px; border: 1px solid #dce5e1; border-radius: 6px; color: #405466; background: white; font-size: 10px; font-weight: 700; cursor: pointer; }
+.state-control:hover { border-color: #9dc5b4; color: var(--green); }
+.faq-note { color: var(--muted); font-size: 10px; }
 
 .guides-section { padding-top: 82px; padding-bottom: 88px; }
 .guides-section .section-heading { margin-bottom: 30px; }
@@ -292,6 +363,17 @@ h1 em { color: var(--green); font-style: normal; }
   .coverage-section { padding-top: 55px; padding-bottom: 59px; grid-template-columns: 1fr; gap: 20px; align-items: start; }
   .coverage-copy h2 { font-size: 32px; }
   .coverage-cta { justify-self: start; }
+  .state-showcase-section { margin-top: 20px; }
+  .state-showcase-card { padding: 19px; grid-template-columns: 98px minmax(0, 1fr); align-items: start; gap: 14px; }
+  .state-avatar-pair { width: 96px; margin-top: 3px; padding: 4px 2px 0; border-radius: 12px; }
+  .state-showcase-kicker { font-size: 8px; }
+  .state-showcase-copy h2 { font-size: 20px; line-height: 1.3; }
+  .state-showcase-copy > p:not(.state-showcase-kicker):not(.state-showcase-note) { font-size: 10px; }
+  .state-showcase-copy > .state-showcase-attire { font-size: 9px; }
+  .state-showcase-cta { min-height: 36px; padding: 0 10px; font-size: 9px; }
+  .state-showcase-note { font-size: 8px; }
+  .state-showcase-controls { grid-column: 1 / -1; display: flex; justify-content: flex-end; }
+  .state-control { min-height: 33px; font-size: 9px; }
   .guides-section { padding-top: 59px; padding-bottom: 65px; }
   .guide-grid { grid-template-columns: 1fr; gap: 10px; }
   .guide-card { min-height: 185px; padding: 19px; }
