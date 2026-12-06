@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
+const model = process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
 const pages = [
   "index.html",
   "dsc-application-checklist.html",
@@ -67,7 +67,7 @@ function pageFacts(file, html) {
   )
     .replace(/\s+/g, " ")
     .trim()
-    .slice(0, 4000);
+    .slice(0, 2000);
   return {
     file,
     title: decodeHtml(title),
