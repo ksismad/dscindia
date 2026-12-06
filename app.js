@@ -7,20 +7,48 @@ function whatsappUrl(message) {
 
 document.querySelectorAll("a[href^='https://wa.me/']").forEach((link) => {
   const provider = link.dataset.provider;
+  const existingMessage = new URL(link.href).searchParams.get("text");
   const message =
     link.dataset.message ||
     (provider
       ? `Hello, I would like to enquire about ${provider} options.`
-      : defaultMessage);
+      : existingMessage || defaultMessage);
   link.href = whatsappUrl(message);
 });
 
 const choiceGuideForm = document.getElementById("choice-guide-form");
 const choiceUseCase = document.getElementById("choice-use-case");
+const choiceSigner = document.getElementById("choice-signer");
 const choiceProvider = document.getElementById("choice-provider");
 const choiceGuideResult = document.getElementById("choice-guide-result");
 const choiceGuideSubmit = document.getElementById("choice-guide-submit");
 let language = "en";
+
+const signerGuidance = {
+  en: {
+    individual:
+      "Confirm the subscriber name and the exact role the portal expects the signer to have.",
+    organization:
+      "Confirm the organization, named signer and any authorization the portal requires.",
+  },
+  hi: {
+    individual:
+      "Subscriber का नाम और portal के अनुसार signer की सही भूमिका की पुष्टि करें।",
+    organization:
+      "Portal के अनुसार संस्था, नामित signer और आवश्यक authorization की पुष्टि करें।",
+  },
+};
+
+const signerLabels = {
+  en: {
+    individual: "An individual",
+    organization: "An organization or its authorized signer",
+  },
+  hi: {
+    individual: "एक व्यक्ति",
+    organization: "एक संस्था या उसका अधिकृत signer",
+  },
+};
 
 const choiceGuidance = {
   en: {
@@ -145,6 +173,10 @@ choiceGuideForm?.addEventListener("submit", (event) => {
     guidance[choiceUseCase.value],
     guidance.disclaimer,
   ];
+  const signer = choiceSigner?.value;
+  if (signer && signerGuidance[language][signer]) {
+    paragraphs.splice(2, 0, signerGuidance[language][signer]);
+  }
   if (provider) paragraphs.push(`${guidance.provider} ${provider}`);
 
   choiceGuideResult.replaceChildren();
@@ -167,14 +199,25 @@ choiceGuideForm?.addEventListener("submit", (event) => {
 
   const enquiry = document.createElement("a");
   enquiry.className = "button button-primary";
+  const signerMessage =
+    signer && signerLabels[language][signer]
+      ? ` ${language === "en" ? "Signer type:" : "Signer का प्रकार:"} ${signerLabels[language][signer]}.`
+      : "";
   enquiry.href = whatsappUrl(
-    `${guidance.message} ${guidance.task} ${taskLabels[choiceUseCase.value]}.${provider ? ` ${guidance.provider} ${provider}.` : ""}`,
+    `${guidance.message} ${guidance.task} ${taskLabels[choiceUseCase.value]}.${signerMessage}${provider ? ` ${guidance.provider} ${provider}.` : ""}`,
   );
   enquiry.target = "_blank";
   enquiry.rel = "noopener noreferrer";
   enquiry.textContent = guidance.ask;
   choiceGuideResult.append(enquiry);
   choiceGuideResult.hidden = false;
+});
+
+const mobileMenu = document.querySelector(".mobile-menu");
+mobileMenu?.querySelectorAll("a[href^='#']").forEach((link) => {
+  link.addEventListener("click", () => {
+    mobileMenu.open = false;
+  });
 });
 
 const languageButton = document.querySelector(".language-toggle");

@@ -353,6 +353,7 @@ test("quick guide links renewal and quote paths to the matching guides", async (
 
   const form = new MockElement();
   const useCase = new MockElement();
+  const signer = new MockElement();
   const provider = new MockElement();
   const result = new MockElement();
   const submit = new MockElement();
@@ -360,6 +361,7 @@ test("quick guide links renewal and quote paths to the matching guides", async (
   const elements = new Map([
     ["choice-guide-form", form],
     ["choice-use-case", useCase],
+    ["choice-signer", signer],
     ["choice-provider", provider],
     ["choice-guide-result", result],
     ["choice-guide-submit", submit],
@@ -375,12 +377,13 @@ test("quick guide links renewal and quote paths to the matching guides", async (
   const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
   vm.runInContext(app, vm.createContext({ document }));
 
-  for (const [value, guidePath, expectedTask] of [
-    ["renewal", "./dsc-renewal.html", "Renew or replace"],
-    ["quote", "./dsc-price-in-india.html", "Compare a quote"],
-    ["troubleshooting", null, "Troubleshoot a DSC or token issue"],
+  for (const [value, guidePath, expectedTask, signerType] of [
+    ["renewal", "./dsc-renewal.html", "Renew or replace", ""],
+    ["quote", "./dsc-price-in-india.html", "Compare a quote", "organization"],
+    ["troubleshooting", null, "Troubleshoot a DSC or token issue", ""],
   ]) {
     useCase.value = value;
+    signer.value = signerType;
     useCase.listeners.change();
     assert.equal(submit.disabled, false);
     form.listeners.submit({ preventDefault() {} });
@@ -395,7 +398,75 @@ test("quick guide links renewal and quote paths to the matching guides", async (
       child.href?.startsWith("https://wa.me/"),
     );
     assert.ok(enquiry);
-    assert.match(new URL(enquiry.href).searchParams.get("text"), new RegExp(expectedTask));
+    const message = new URL(enquiry.href).searchParams.get("text");
+    assert.match(message, new RegExp(expectedTask));
+    if (signerType) {
+      assert.match(message, /Signer type: An organization or its authorized signer/);
+      assert.ok(result.children.some((child) =>
+        child.textContent?.includes("Confirm the organization, named signer"),
+      ));
+    }
     assert.equal(result.hidden, false);
   }
+});
+
+test("WhatsApp links keep their page-specific messages", async () => {
+  const links = [
+    {
+      href: "https://wa.me/917388288022?text=Please%20share%20the%20current%20itemized%20quote.",
+      dataset: {},
+    },
+    {
+      href: "https://wa.me/917388288022?text=Old%20provider%20message",
+      dataset: { provider: "SpeedSign" },
+    },
+    {
+      href: "https://wa.me/917388288022",
+      dataset: {},
+    },
+  ];
+  const document = {
+    querySelectorAll: (selector) =>
+      selector === "a[href^='https://wa.me/']" ? links : [],
+    querySelector: () => null,
+    getElementById: (id) => (id === "year" ? {} : null),
+  };
+  const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  vm.runInContext(app, vm.createContext({ document, URL }));
+
+  assert.equal(new URL(links[0].href).searchParams.get("text"), "Please share the current itemized quote.");
+  assert.equal(
+    new URL(links[1].href).searchParams.get("text"),
+    "Hello, I would like to enquire about SpeedSign options.",
+  );
+  assert.equal(
+    new URL(links[2].href).searchParams.get("text"),
+    "Hello, I would like to enquire about a Digital Signature Certificate.",
+  );
+});
+
+test("mobile navigation closes after choosing a section", async () => {
+  const link = {
+    listeners: {},
+    addEventListener(name, callback) {
+      this.listeners[name] = callback;
+    },
+  };
+  const menu = {
+    open: true,
+    querySelectorAll(selector) {
+      assert.equal(selector, "a[href^='#']");
+      return [link];
+    },
+  };
+  const document = {
+    querySelectorAll: () => [],
+    querySelector: (selector) => (selector === ".mobile-menu" ? menu : null),
+    getElementById: (id) => (id === "year" ? {} : null),
+  };
+  const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  vm.runInContext(app, vm.createContext({ document }));
+
+  link.listeners.click();
+  assert.equal(menu.open, false);
 });
