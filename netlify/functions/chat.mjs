@@ -726,17 +726,21 @@ export default async function handler(request) {
   const numesApiKey = process.env.NUMES_API_KEY;
   const geminiApiKey = process.env.GEMINI_API_KEY;
   let numesStatus = "not_configured";
-  const deadline = Date.now() + 7000;
+  const deadline = Date.now() + 6000;
   const googlePromise = requestGoogle(
     question,
-    Math.min(deadline, Date.now() + 3500),
+    Math.min(deadline, Date.now() + 2000),
   );
 
   let generated = null;
   let provider;
   let modelMetadata;
   if (numesApiKey) {
-    generated = await requestNumes(numesApiKey, messages, deadline);
+    generated = await requestNumes(
+      numesApiKey,
+      messages,
+      Math.min(deadline, Date.now() + 3000),
+    );
     if (generated) {
       provider = "numes";
       numesStatus = "used";
