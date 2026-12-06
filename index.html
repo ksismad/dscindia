@@ -90,6 +90,35 @@
         </div>
       </section>
 
+      <section class="section choice-guide-section" id="choice-guide" aria-labelledby="choice-guide-title">
+        <div class="choice-guide-copy">
+          <div class="section-kicker"><span>01B</span><span data-en="A quick, private guide" data-hi="एक आसान और निजी गाइड">A quick, private guide</span></div>
+          <h2 id="choice-guide-title" data-en="Not sure which DSC to ask about?" data-hi="किस DSC के बारे में पूछें, यह तय नहीं?">Not sure which DSC to ask about?</h2>
+          <p data-en="Choose your task and we’ll suggest what to confirm with the portal and issuer. This guide does not select or guarantee a certificate." data-hi="अपना काम चुनें और हम बताएंगे कि portal और जारीकर्ता से क्या पुष्टि करनी है। यह गाइड किसी certificate का चयन या गारंटी नहीं देता।">Choose your task and we’ll suggest what to confirm with the portal and issuer. This guide does not select or guarantee a certificate.</p>
+        </div>
+        <form class="choice-guide-form" id="choice-guide-form">
+          <label for="choice-use-case" data-en="What do you need to do?" data-hi="आपको क्या करना है?">What do you need to do?</label>
+          <select id="choice-use-case" name="use-case" required>
+            <option value="" data-en="Choose a task" data-hi="काम चुनें">Choose a task</option>
+            <option value="tender" data-en="Tender, GeM or e-procurement" data-hi="Tender, GeM या e-procurement">Tender, GeM or e-procurement</option>
+            <option value="filing" data-en="GST, MCA or Income Tax filing" data-hi="GST, MCA या Income Tax filing">GST, MCA or Income Tax filing</option>
+            <option value="dgft" data-en="DGFT or import/export" data-hi="DGFT या import/export">DGFT or import/export</option>
+            <option value="other" data-en="Another task or I’m not sure" data-hi="कोई अन्य काम या पता नहीं">Another task or I’m not sure</option>
+          </select>
+          <label for="choice-provider" data-en="Provider preference (optional)" data-hi="प्रदाता की पसंद (ज़रूरी नहीं)">Provider preference (optional)</label>
+          <select id="choice-provider" name="provider">
+            <option value="" data-en="No preference" data-hi="कोई पसंद नहीं">No preference</option>
+            <option value="SpeedSign">SpeedSign</option>
+            <option value="PantaSign">PantaSign</option>
+            <option value="Care4Sign">Care4Sign</option>
+            <option value="ProDigiSign">ProDigiSign</option>
+          </select>
+          <div class="choice-guide-result" id="choice-guide-result" aria-live="polite" hidden></div>
+          <button class="button button-primary" id="choice-guide-submit" type="submit" disabled data-en="See what to confirm" data-hi="क्या पुष्टि करनी है, देखें">See what to confirm</button>
+          <p class="choice-guide-privacy" data-en="Your choices stay in this page and are added to WhatsApp only if you choose to continue. Don’t enter PAN, OTP or KYC PIN." data-hi="आपकी पसंद इसी पेज पर रहती है और आगे बढ़ने पर ही WhatsApp में जोड़ी जाती है। PAN, OTP या KYC PIN न लिखें।">Your choices stay in this page and are added to WhatsApp only if you choose to continue. Don’t enter PAN, OTP or KYC PIN.</p>
+        </form>
+      </section>
+
       <section class="section coverage-section" id="online-coverage">
         <div class="coverage-copy">
           <div class="section-kicker"><span>01B</span><span data-en="Online enquiries across India" data-hi="भारत में ऑनलाइन पूछताछ">Online enquiries across India</span></div>

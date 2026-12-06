@@ -87,6 +87,18 @@ h1 em { color: var(--green); font-style: normal; }
 .use-cases-section { padding: 70px 0 78px; background: #f5f8f6; }
 .use-cases-inner > h2 { margin: 0 0 11px; color: var(--navy); font-size: clamp(28px, 3.4vw, 38px); letter-spacing: -1.5px; }
 .use-cases-intro { max-width: 680px; margin-bottom: 27px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.choice-guide-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 430px); gap: 48px; align-items: start; padding-top: 78px; padding-bottom: 82px; }
+.choice-guide-copy h2 { max-width: 530px; margin: 0 0 14px; color: var(--navy); font-size: clamp(29px, 3.5vw, 40px); letter-spacing: -1.5px; }
+.choice-guide-copy > p { max-width: 580px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+.choice-guide-form { display: grid; gap: 10px; padding: 24px; border: 1px solid var(--line); border-radius: 10px; background: #fff; box-shadow: 0 14px 36px #17263b0a; }
+.choice-guide-form label { margin-top: 5px; color: var(--navy); font-size: 12px; font-weight: 700; }
+.choice-guide-form select { width: 100%; min-height: 46px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); font: inherit; }
+.choice-guide-form select:focus-visible, .choice-guide-form button:focus-visible { outline: 3px solid #14825f55; outline-offset: 2px; }
+.choice-guide-form button:disabled { cursor: not-allowed; opacity: .58; }
+.choice-guide-result { padding: 14px; border-left: 3px solid var(--green); border-radius: 4px; background: #f5f8f6; color: var(--ink); font-size: 12px; line-height: 1.7; }
+.choice-guide-result p { margin: 0; }
+.choice-guide-result p + p { margin-top: 8px; }
+.choice-guide-privacy { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.65; }
 .use-case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .use-case-grid article { min-height: 160px; padding: 19px; border: 1px solid #e4ebe7; border-radius: 7px; background: white; }
 .use-case-grid article > span { color: var(--green); font-size: 9px; font-weight: 700; letter-spacing: .1em; }
@@ -229,6 +241,8 @@ h1 em { color: var(--green); font-style: normal; }
   .intro-grid { grid-template-columns: 1fr; gap: 18px; }
   .intro-grid h2, .section-heading h2 { font-size: 32px; }
   .use-cases-section { padding: 55px 0; }
+  .choice-guide-section { grid-template-columns: 1fr; gap: 18px; padding-top: 56px; padding-bottom: 60px; }
+  .choice-guide-form { padding: 19px; }
   .use-case-grid { grid-template-columns: 1fr; gap: 10px; }
   .use-case-grid article { min-height: 0; }
   .coverage-section { padding-top: 55px; padding-bottom: 59px; grid-template-columns: 1fr; gap: 20px; align-items: start; }
