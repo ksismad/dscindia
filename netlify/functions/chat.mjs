@@ -3,6 +3,7 @@ const siteOrigin = () => {
     process.env.SITE_URL || process.env.URL || "https://dsc-india.netlify.app";
   return new URL(configuredOrigin).origin;
 };
+const modelId = "gemini-3.5-flash-lite";
 
 const sources = {
   overview: {
@@ -182,7 +183,7 @@ export default async function handler(request) {
   let upstream;
   try {
     upstream = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent",
+      `https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent`,
       {
         method: "POST",
         headers: {

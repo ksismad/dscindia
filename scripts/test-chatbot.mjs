@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { after, test } from "node:test";
+import { readFile } from "node:fs/promises";
+import vm from "node:vm";
 import handler from "../netlify/functions/chat.mjs";
 
 const originalFetch = globalThis.fetch;
@@ -58,7 +60,8 @@ test("rejects malformed messages and reports missing server configuration", asyn
 test("returns only allowlisted sources from a structured Gemini response", async () => {
   process.env.GEMINI_API_KEY = "test-key";
   let sentApiKey;
-  globalThis.fetch = async (_url, options) => {
+  globalThis.fetch = async (url, options) => {
+    assert.match(url, /models\/gemini-3\.5-flash-lite:generateContent$/);
     sentApiKey = options.headers["x-goog-api-key"];
     const generated = {
       answer: "Check the portal instructions and issuer before choosing.",
@@ -96,6 +99,51 @@ test("returns only allowlisted sources from a structured Gemini response", async
       },
     ],
   });
+});
+
+test("chat client initializes alongside the existing site script", async () => {
+  class MockElement {
+    constructor() {
+      this.children = [];
+      this.dataset = {};
+      this.attributes = {};
+      this.textContent = "";
+      this.value = "";
+    }
+
+    append(...nodes) {
+      this.children.push(...nodes);
+    }
+
+    setAttribute(name, value) {
+      this.attributes[name] = value;
+    }
+
+    addEventListener() {}
+
+    focus() {}
+
+    get childElementCount() {
+      return this.children.length;
+    }
+  }
+
+  const body = new MockElement();
+  const document = {
+    body,
+    documentElement: { lang: "en" },
+    createElement: () => new MockElement(),
+    getElementById: (id) => (id === "year" ? new MockElement() : null),
+    querySelectorAll: () => [],
+    querySelector: (selector) => (selector === ".language-toggle" ? new MockElement() : null),
+  };
+  const context = vm.createContext({ document, URL });
+  const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  const client = await readFile(new URL("../chatbot.js", import.meta.url), "utf8");
+
+  vm.runInContext(app, context);
+  vm.runInContext(client, context);
+  assert.equal(body.children.length, 1);
 });
 
 test("uses a safe fallback when the model cannot cite an approved source", async () => {

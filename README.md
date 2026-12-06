@@ -25,14 +25,15 @@ If you later connect a registered custom domain, change `SITE_URL` in
 `netlify.toml` to that HTTPS origin and redeploy so canonical metadata and the
 sitemap use the primary domain.
 
-The DSC chatbot runs in `netlify/functions/chat.mjs`. Add `GEMINI_API_KEY` as a
+The DSC chatbot runs in `netlify/functions/chat.mjs` using Gemini 3.5 Flash-Lite,
+Google's current low-cost general-purpose model. Add `GEMINI_API_KEY` as a
 Netlify site environment variable before enabling it; the GitHub Actions secret
 used by the metadata workflow is not automatically available to Netlify. Never
 put the key in site files or browser code. The function limits request and reply
 sizes, uses a fixed source catalog, and does not store conversation transcripts.
 After adding or rotating the variable, trigger a new production deploy for the
-function to receive it. Set an appropriate Gemini API quota for the key to
-control usage. Visitor messages are sent to Google Gemini, as explained in the
+function to receive it. Gemini usage is quota-limited; unlimited use is not
+available. Visitor messages are sent to Google Gemini, as explained in the
 privacy notice.
 
 ## Before publishing

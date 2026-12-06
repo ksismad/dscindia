@@ -1,3 +1,4 @@
+(() => {
 const reviewUrl = "https://g.page/r/Cd1IFJTvW_XIEB0/review";
 const whatsappUrl =
   "https://wa.me/917388288022?text=Hello%2C%20I%20have%20a%20question%20about%20a%20Digital%20Signature%20Certificate.";
@@ -207,3 +208,4 @@ form.addEventListener("submit", async (event) => {
     input.focus();
   }
 });
+})();
