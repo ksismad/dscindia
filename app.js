@@ -605,11 +605,18 @@ if (priceCalculator) {
   };
 
   const update = () => {
-    syncTokenQuantity();
     const selectedTokenPrice =
       Number(tokenSelect.selectedOptions[0]?.dataset.price ?? tokenSelect.value) || 0;
-    if (tokenQuantityInput && selectedTokenPrice > 0 && tokenQuantity() < 1) {
-      tokenQuantityInput.value = "1";
+    const ownTokenSelected = selectedTokenPrice === 0;
+    if (tokenQuantityInput) {
+      tokenQuantityInput.disabled = ownTokenSelected;
+      if (ownTokenSelected) tokenQuantityInput.value = "0";
+    }
+    if (!ownTokenSelected) {
+      syncTokenQuantity();
+      if (tokenQuantityInput && tokenQuantity() < 1) {
+        tokenQuantityInput.value = "1";
+      }
     }
     const data = summary();
     totalNode.textContent = currency.format(data.total);
@@ -961,19 +968,20 @@ if (bulkBuilder) {
   const updateBulk = () => {
     const count = certificateCount();
     quantity.value = String(count);
-    const selectedTokenUnit = Number(
-      token.selectedOptions[0]?.value === "own"
-        ? 0
-        : catalog?.tokens?.find((item) => item.id === token.value)?.price ?? 0,
-    );
-    if (tokenQuantityInput && selectedTokenUnit > 0 && tokenCount(count) < 1) {
-      tokenQuantityInput.value = "1";
-    }
-    if (!tokenQtyDirty && tokenQuantityInput && token.value !== "own") {
-      const suggested = catalog?.suggestedTokenQuantity?.(count) ?? Math.max(1, Math.ceil(count / tokenCapacity));
-      tokenQuantityInput.value = String(suggested);
-    }
     const ownToken = token.value === "own";
+    if (tokenQuantityInput) {
+      tokenQuantityInput.disabled = ownToken;
+      if (ownToken) tokenQuantityInput.value = "0";
+    }
+    if (!ownToken) {
+      if (tokenQuantityInput && tokenCount(count) < 1) {
+        tokenQuantityInput.value = "1";
+      }
+      if (!tokenQtyDirty && tokenQuantityInput) {
+        const suggested = catalog?.suggestedTokenQuantity?.(count) ?? Math.max(1, Math.ceil(count / tokenCapacity));
+        tokenQuantityInput.value = String(suggested);
+      }
+    }
     const tokenQty = ownToken ? 0 : tokenCount(count);
     const productData = catalog?.products?.find((item) => item.id === product.value);
     const unitPrice = Number(productData?.prices?.[provider.value]?.[Number(validity.value) - 1] || 0);
