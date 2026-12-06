@@ -56,6 +56,14 @@ const faq = {
     },
     {
       "@type": "Question",
+      name: "Can I enquire from my city online?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. We take online WhatsApp enquiries from Delhi NCR, Mumbai, Bengaluru, Chennai, Hyderabad, Kolkata and Pune. We do not list local offices or walk-in counters. Certificate application and verification take place through the selected provider’s official process.",
+      },
+    },
+    {
+      "@type": "Question",
       name: "Which providers can I enquire about?",
       acceptedAnswer: {
         "@type": "Answer",

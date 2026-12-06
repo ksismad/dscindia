@@ -46,6 +46,13 @@ Google Business Profile only if the business meets Google's current eligibility
 rules for staffed locations or in-person service areas. Directory listings and
 indexing are not guaranteed and may require independent verification.
 
+The operator has described this service as online WhatsApp enquiries only.
+Google's Business Profile rules require an eligible in-person customer location
+or a service-area business that directly visits or delivers to customers.
+Online-only WhatsApp service does not establish that eligibility. Do not promote
+the supplied Maps review link or claim a city profile until the operator verifies
+the real-world listing and the business meets Google's current rules.
+
 Use AI to draft proposed content and technical updates for a person to review
 before publication. Do not automate third-party directory submissions, create
 fake locations/reviews, publish unsupported claims, or send customer identity

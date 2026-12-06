@@ -93,6 +93,13 @@ h1 em { color: var(--green); font-style: normal; }
 .use-case-grid h3 { margin: 15px 0 7px; color: var(--navy); font-size: 15px; letter-spacing: -.3px; }
 .use-case-grid p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
 
+.coverage-section { padding-top: 77px; padding-bottom: 82px; display: grid; grid-template-columns: 1fr auto; gap: 35px; align-items: end; }
+.coverage-copy h2 { max-width: 650px; margin: 0 0 13px; color: var(--navy); font-size: clamp(29px, 3.6vw, 41px); line-height: 1.2; letter-spacing: -1.6px; }
+.coverage-copy > p { max-width: 760px; margin: 0 0 18px; color: var(--muted); font-size: 12px; line-height: 1.85; }
+.city-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.city-list span { padding: 7px 10px; border: 1px solid #e4e9ed; border-radius: 20px; color: #536077; background: #fff; font-size: 10px; font-weight: 600; }
+.coverage-cta { margin-bottom: 2px; white-space: nowrap; }
+
 .guides-section { padding-top: 82px; padding-bottom: 88px; }
 .guides-section .section-heading { margin-bottom: 30px; }
 .guide-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -224,6 +231,9 @@ h1 em { color: var(--green); font-style: normal; }
   .use-cases-section { padding: 55px 0; }
   .use-case-grid { grid-template-columns: 1fr; gap: 10px; }
   .use-case-grid article { min-height: 0; }
+  .coverage-section { padding-top: 55px; padding-bottom: 59px; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+  .coverage-copy h2 { font-size: 32px; }
+  .coverage-cta { justify-self: start; }
   .guides-section { padding-top: 59px; padding-bottom: 65px; }
   .guide-grid { grid-template-columns: 1fr; gap: 10px; }
   .guide-card { min-height: 185px; padding: 19px; }

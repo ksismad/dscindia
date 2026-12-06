@@ -7,9 +7,11 @@ function whatsappUrl(message) {
 
 document.querySelectorAll("a[href^='https://wa.me/']").forEach((link) => {
   const provider = link.dataset.provider;
-  const message = provider
-    ? `Hello, I would like to enquire about ${provider} options.`
-    : defaultMessage;
+  const message =
+    link.dataset.message ||
+    (provider
+      ? `Hello, I would like to enquire about ${provider} options.`
+      : defaultMessage);
   link.href = whatsappUrl(message);
 });
 
