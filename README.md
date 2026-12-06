@@ -29,7 +29,9 @@ sitemap use the primary domain.
 
 The DSC chatbot runs in `netlify/functions/chat.mjs` with Numes' `deepseek/deepseek-v4.1-flash:free` as the primary model and Gemini 3.5 Flash-Lite as fallback. Add `NUMES_API_KEY` and `GEMINI_API_KEY` as Netlify site environment variables; both are used only by the server-side function. Free Numes model requests require a verified Numes account email. Responses identify the selected route in `x-dsc-ai-provider` and the Numes result as `used`, `no_usable_response`, or `not_configured` in `x-dsc-ai-numes-status`; Numes answers also include the returned model and upstream endpoint in `x-dsc-ai-model` and `x-dsc-ai-upstream-provider`. The GitHub Actions secret used by the metadata workflow is not automatically available to Netlify. The Numes key is not needed in GitHub because no repository workflow calls Numes. Never put either key in site files or browser code.
 
-Numes' `:free` qualifier routes only to zero-priced endpoints and does not fall back to paid endpoints, but free endpoints have separate rate limits and may be unavailable. If the Numes request fails or its response is malformed or cannot be validated against approved sources, the chatbot tries Gemini; if Numes returns no supporting citations, it shows a safe response instead. Gemini usage is quota-limited, so unlimited use is not available. The function limits request and reply sizes, uses a fixed source catalog, and does not store conversation transcripts. Visitor messages go to Numes first and may also go to Google Gemini, as explained in the privacy notice. After adding or rotating a variable, trigger a new production deploy for the function to receive it. The bilingual widget offers common DSC questions and opens automatically once after eight seconds per browser tab session; visitors can close it and reopen it from the launcher.
+Numes' `:free` qualifier routes only to zero-priced endpoints and does not fall back to paid endpoints, but free endpoints have separate rate limits and may be unavailable. If the Numes request fails or its response is malformed or cannot be validated against approved sources, the chatbot tries Gemini. If neither model is available, a built-in index of this website's own guides answers common questions, so the widget never dead-ends on a 502. Gemini usage is quota-limited, so unlimited use is not available. The function limits request and reply sizes, uses a fixed source catalog, and does not store conversation transcripts. Visitor messages go to Numes first and may also go to Google Gemini, as explained in the privacy notice. After adding or rotating a variable, trigger a new production deploy for the function to receive it. The bilingual widget offers common DSC questions and opens automatically once after eight seconds per browser tab session; visitors can close it and reopen it from the launcher.
+
+To suggest official pages with a question, add `GOOGLE_CSE_KEY` and `GOOGLE_CSE_ID` from a Google Programmable Search Engine as Netlify environment variables. The function sends only the visitor's current question to the Google Custom Search JSON API, keeps results on this site or on allowlisted official domains (`.gov.in`, `.nic.in`, `cca.gov.in` and similar), marks them as official, and never shows other domains. Without those variables, no question is sent to Google: the chatbot shows its curated site links plus a normal Google search link that opens only when the visitor clicks it. The WhatsApp button is always available with the question prefilled.
 
 ## Before publishing
 
@@ -45,6 +47,11 @@ Numes' `:free` qualifier routes only to zero-priced endpoints and does not fall 
 - Check the current licensed Certifying Authority and product details with the
   official Controller of Certifying Authorities and each provider. Do not publish
   unverified pricing, issuance, eligibility, turnaround or ranking claims.
+- The price page lists four providers' published GST-inclusive certificate rates
+  checked on 6 December 2026, plus a ₹350 Precision or mToken and ₹100 all-India
+  courier. Re-check the linked provider pages and update the "checked on" date
+  before changing any figure. Bulk orders are quoted manually; do not invent a
+  bulk slab or discount.
 - Publish only after reviewing the copy, Hindi translation and provider terms.
 
 ## Free discovery and updates

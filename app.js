@@ -491,4 +491,152 @@ if (docChecklist) {
   updateChecklist();
 }
 
+
+const priceCalculator = document.querySelector("[data-price-calculator]");
+if (priceCalculator) {
+  const providerSelect = priceCalculator.querySelector("[data-price-provider]");
+  const productSelect = priceCalculator.querySelector("[data-price-product-select]");
+  const validitySelect = priceCalculator.querySelector("[data-price-validity]");
+  const tokenSelect = priceCalculator.querySelector("[data-price-token]");
+  const quantityInput = priceCalculator.querySelector("[data-price-quantity]");
+  const totalNode = priceCalculator.querySelector("[data-price-total]");
+  const breakdown = priceCalculator.querySelector("[data-price-breakdown]");
+  const noteNode = priceCalculator.querySelector("[data-price-note]");
+  const whatsappLink = priceCalculator.querySelector("[data-price-whatsapp]");
+  const bulkDialog = document.querySelector("[data-bulk-dialog]");
+  const bulkCopy = bulkDialog?.querySelector("[data-bulk-copy]");
+  const bulkWhatsapp = bulkDialog?.querySelector("[data-bulk-whatsapp]");
+  const bulkOpeners = document.querySelectorAll("[data-bulk-open]");
+  const currency = new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  });
+  let wasBulk = false;
+
+  const selectedText = (select) =>
+    select.selectedOptions[0]?.textContent.trim().replace(/\s+—.*$/, "") ?? "";
+  const quantity = () =>
+    Math.max(1, Math.min(50, Math.trunc(Number(quantityInput.value) || 1)));
+  const certificatePrice = () => {
+    const table = document.querySelector(
+      `table[data-price-product="${productSelect.value}"]`,
+    );
+    const cell = table?.querySelector(
+      `tr[data-provider="${providerSelect.value}"] td[data-validity="${validitySelect.value}"]`,
+    );
+    return Number(cell?.dataset.price || 0);
+  };
+  const summary = () => {
+    const qty = quantity();
+    const tokenPrice = Number(tokenSelect.value) || 0;
+    const tokenLabel = selectedText(tokenSelect);
+    const precisionToken = tokenPrice > 0 && tokenLabel === "Precision";
+    const productLabel = selectedText(productSelect);
+    const validityLabel = selectedText(validitySelect);
+    const certificate = certificatePrice() * qty;
+    const tokens = tokenPrice * qty;
+    const bulk = qty >= 10;
+    const courier = bulk ? 0 : 100;
+    return {
+      qty,
+      tokenPrice,
+      tokenLabel,
+      precisionToken,
+      productLabel,
+      validityLabel,
+      certificate,
+      tokens,
+      bulk,
+      courier,
+      total: certificate + tokens + courier,
+    };
+  };
+
+  const update = () => {
+    const data = summary();
+    const totalText = data.bulk
+      ? `${currency.format(data.total)} +`
+      : currency.format(data.total);
+    totalNode.textContent = totalText;
+    breakdown.replaceChildren();
+    const rows = [
+      [
+        `${data.qty} × ${providerSelect.value} ${data.productLabel} (${data.validityLabel})`,
+        currency.format(data.certificate),
+      ],
+    ];
+    if (data.tokenPrice > 0) {
+      rows.push([
+        `${data.qty} × ${data.tokenLabel} token`,
+        currency.format(data.tokens),
+      ]);
+    } else {
+      rows.push(["Own compatible token", "₹0"]);
+    }
+    if (data.precisionToken) {
+      rows.push(["Bulk PDF signing utility (Precision)", "Included"]);
+    }
+    rows.push([
+      "Courier, all India",
+      data.bulk ? "In bulk quote" : currency.format(data.courier),
+    ]);
+    for (const [label, value] of rows) {
+      const item = document.createElement("li");
+      const name = document.createElement("span");
+      name.textContent = label;
+      const amount = document.createElement("span");
+      amount.textContent = value;
+      item.append(name, amount);
+      breakdown.append(item);
+    }
+    noteNode.textContent = data.bulk
+      ? "Indicative amount before bulk discount and courier. Send the requirement to get a bulk rate."
+      : data.precisionToken
+        ? "Prices include GST. The Precision token also includes the bulk PDF signing utility at no extra charge. Courier is charged once per order."
+        : "Prices include GST for the certificate. Courier is charged once per order and the token is charged per certificate.";
+    const tokenText = data.tokenPrice > 0
+      ? `${data.tokenLabel} token${data.precisionToken ? " with included bulk PDF signer" : ""}`
+      : "own token";
+    const message = data.bulk
+      ? `Hello, I need bulk DSC rates for ${data.qty} certificates: ${providerSelect.value}, ${data.productLabel}, ${data.validityLabel}, ${tokenText}. Please share bulk pricing and delivery.`
+      : `Hello, I would like a quote for ${data.qty} × ${providerSelect.value} ${data.productLabel}, ${data.validityLabel}, ${tokenText}, with all-India courier. Estimated total ${currency.format(data.total)}. Please confirm availability.`;
+    whatsappLink.href = `https://wa.me/917388288022?text=${encodeURIComponent(message)}`;
+    if (bulkCopy) {
+      bulkCopy.textContent = `You selected ${data.qty} × ${providerSelect.value} ${data.productLabel}, ${data.validityLabel}. Bulk rates depend on quantity, token choice and delivery location.${data.precisionToken ? " Precision tokens include the bulk PDF signing utility at no extra charge." : ""} Share the requirement and we will confirm the rate.`;
+    }
+    if (bulkWhatsapp) {
+      bulkWhatsapp.href = `https://wa.me/917388288022?text=${encodeURIComponent(
+        `Hello, I need bulk DSC rates for ${data.qty} certificates: ${providerSelect.value}, ${data.productLabel}, ${data.validityLabel}, ${tokenText}. Please share bulk pricing and delivery.`,
+      )}`;
+    }
+    if (data.bulk && !wasBulk) openBulk();
+    wasBulk = data.bulk;
+  };
+
+  function openBulk() {
+    if (!bulkDialog || bulkDialog.open) return;
+    if (typeof bulkDialog.showModal === "function") bulkDialog.showModal();
+    else bulkDialog.setAttribute("open", "");
+  }
+
+  priceCalculator.addEventListener("input", update);
+  priceCalculator.addEventListener("change", update);
+  quantityInput.addEventListener("change", () => {
+    quantityInput.value = String(quantity());
+    update();
+  });
+  bulkOpeners.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (quantity() < 10) quantityInput.value = "10";
+      update();
+      openBulk();
+    });
+  });
+  bulkDialog?.addEventListener("click", (event) => {
+    if (event.target === bulkDialog) bulkDialog.close();
+  });
+  update();
+}
+
 document.getElementById("year").textContent = new Date().getFullYear();

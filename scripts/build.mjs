@@ -77,6 +77,29 @@ const gorakhpurService = {
   },
 };
 
+const priceProducts = [
+  ["SpeedSign", 850, 3000],
+  ["PantaSign", 850, 3000],
+  ["Care4Sign", 885, 2974],
+  ["ProDigiSign", 790, 2670],
+].map(([brand, low, high]) => ({
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: `${brand} Class 3 Digital Signature Certificate`,
+  brand: { "@type": "Brand", name: brand },
+  description: `Class 3 signing, combo and DGFT Digital Signature Certificate options from ${brand}. Prices include GST for the certificate and exclude the USB token.`,
+  image: `${origin}/og-image.png`,
+  offers: {
+    "@type": "AggregateOffer",
+    priceCurrency: "INR",
+    lowPrice: String(low),
+    highPrice: String(high),
+    offerCount: 9,
+    availability: "https://schema.org/InStock",
+    url: `${origin}/dsc-price-in-india.html`,
+  },
+}));
+
 const faq = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -163,7 +186,8 @@ const pages = [
   {
     name: "dsc-price-in-india.html",
     route: "/dsc-price-in-india.html",
-    title: "Digital Signature Certificate price in India | DSC India",
+    title: "DSC price list: provider-wise rates including GST | DSC India",
+    extraRecords: priceProducts,
   },
   {
     name: "dsc-renewal.html",
@@ -219,6 +243,37 @@ function seoTags(canonicalUrl, structuredData, openGraphUrl = false) {
     )
     .join("\n");
   return `    <link rel="canonical" href="${canonicalUrl}">${graphUrl}\n${jsonLd}`;
+}
+
+/** Add social-share tags once, using each page's own title and description. */
+function socialTags(contents, fallbackTitle, fallbackDescription) {
+  const ogTitle = decodeAttribute(
+    contents.match(/<meta property="og:title" content="([^"]*)"/i)?.[1] ??
+      fallbackTitle,
+  );
+  const ogDescription = decodeAttribute(
+    contents.match(/<meta property="og:description" content="([^"]*)"/i)?.[1] ??
+      fallbackDescription,
+  );
+  const image = `${origin}/og-image.png`;
+  const tags = [];
+  if (!contents.includes('property="og:image"')) {
+    tags.push(
+      `<meta property="og:image" content="${image}">`,
+      '<meta property="og:image:alt" content="DSC India — Digital Signature Certificate guidance you can verify">',
+      '<meta property="og:image:width" content="1200">',
+      '<meta property="og:image:height" content="630">',
+    );
+  }
+  if (!contents.includes('name="twitter:card"')) {
+    tags.push(
+      '<meta name="twitter:card" content="summary_large_image">',
+      `<meta name="twitter:title" content="${ogTitle}">`,
+      `<meta name="twitter:description" content="${ogDescription}">`,
+      `<meta name="twitter:image" content="${image}">`,
+    );
+  }
+  return tags.length ? `${tags.join("\n    ")}\n    ` : "";
 }
 
 const decodeAttribute = (value) =>
@@ -322,6 +377,10 @@ for (const page of pages) {
   if (!contents.includes(token)) {
     throw new Error(`Missing ${token} marker in ${name}.`);
   }
+  contents = contents.replace(
+    token,
+    `${socialTags(contents, page.title ?? "DSC India", description)}${token}`,
+  );
   contents = contents.replace(token, seoTags(canonicalUrl, records, true));
   if (name === "index.html") {
     contents = contents.replace("<!-- SEO:FAQ -->", "");
@@ -353,6 +412,8 @@ for (const name of [
   "app.js",
   "chatbot.js",
   "favicon.svg",
+  "og-image.png",
+  "404.html",
   "indexnow-key.txt",
   "googled0ad9d32fd69c840.html",
   "BingSiteAuth.xml",

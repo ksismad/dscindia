@@ -463,7 +463,50 @@ h1 em { color: var(--green); font-style: normal; }
 .dsc-chat-actions a { display: block; padding: 8px; border-radius: 7px; text-align: center; font-size: 11px; font-weight: 700; }
 .dsc-chat-whatsapp { color: white; background: #16875f; }
 .dsc-chat-review { color: #193b68; background: #edf2f8; }
+.dsc-chat-results { margin-top: 10px; padding-top: 9px; border-top: 1px solid #dbe3ed; }
+.dsc-chat-results-heading { margin: 0 0 6px; color: #5b6d82; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.dsc-chat-result-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+.dsc-chat-result { padding: 7px 8px; border: 1px solid #e1e8f1; border-radius: 8px; background: white; }
+.dsc-chat-result-title { display: block; color: #164b88; font-size: 11px; font-weight: 700; line-height: 1.4; }
+.dsc-chat-result-title:hover { text-decoration: underline; }
+.dsc-chat-official { display: inline-block; margin-top: 3px; padding: 1px 5px; border-radius: 3px; color: #0f5c43; background: #e4f3ec; font-size: 8px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+.dsc-chat-result-snippet { margin: 4px 0 0; color: #5b6d82; font-size: 10px; line-height: 1.45; }
+.dsc-chat-answer-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.dsc-chat-answer-whatsapp, .dsc-chat-answer-google { flex: 1 1 130px; padding: 8px 9px; border-radius: 7px; text-align: center; font-size: 10px; font-weight: 800; }
+.dsc-chat-answer-whatsapp { color: white; background: #16875f; }
+.dsc-chat-answer-google { color: #193b68; background: #edf2f8; }
+.dsc-chat-answer-note { margin: 7px 0 0; color: #6a7a8e; font-size: 9px; line-height: 1.45; }
 @media (max-width: 680px) {
   .dsc-chat-widget { right: 14px; bottom: 72px; }
   .dsc-chat-panel { right: 0; bottom: 58px; width: min(360px, calc(100vw - 28px)); height: min(500px, calc(100vh - 160px)); }
+}
+
+/* Price list and quote calculator */
+.price-table td:not(:first-child), .price-table th:not(:first-child) { text-align: right; white-space: nowrap; }
+.price-table tbody th { font-size: 12px; }
+.price-calculator { margin: 22px 0 8px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcfb; }
+.price-calculator-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.price-calculator-grid label { display: grid; gap: 6px; color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.price-calculator-grid select, .price-calculator-grid input { width: 100%; min-height: 42px; padding: 9px 10px; color: var(--navy); background: #fff; border: 1px solid #cfd8e3; border-radius: 7px; font: 600 13px system-ui, sans-serif; }
+.price-summary { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.price-total { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0; color: var(--muted); font-size: 12px; font-weight: 700; }
+.price-total strong { color: var(--navy); font: 800 26px system-ui, sans-serif; letter-spacing: -.5px; }
+.price-breakdown { margin: 12px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 12px; }
+.price-breakdown li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+.price-breakdown li span:last-child { color: var(--navy); font-weight: 650; }
+.price-calculator-note { margin: 12px 0 0; color: var(--muted); font-size: 11px; }
+.price-calculator-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 16px; }
+.bulk-dialog { width: min(440px, calc(100% - 32px)); padding: 26px; border: 0; border-radius: 14px; color: var(--ink); background: #fff; box-shadow: 0 24px 70px #0a1a3155; }
+.bulk-dialog::backdrop { background: #0a1a31aa; backdrop-filter: blur(2px); }
+.bulk-dialog h2 { margin: 6px 0 10px; color: var(--navy); font-size: 22px; letter-spacing: -.5px; }
+.bulk-dialog p { margin: 0 0 14px; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.bulk-dialog .button { width: 100%; justify-content: center; }
+.bulk-dialog-close { position: absolute; top: 10px; right: 12px; }
+.bulk-dialog-close button { width: 34px; height: 34px; color: var(--muted); background: transparent; border: 0; border-radius: 50%; font-size: 22px; line-height: 1; cursor: pointer; }
+.bulk-dialog-close button:hover { background: var(--soft); color: var(--navy); }
+.bulk-dialog-note { margin: 14px 0 0 !important; font-size: 10px !important; }
+@media (max-width: 640px) {
+  .price-calculator { padding: 16px; }
+  .price-total strong { font-size: 22px; }
+  .price-table th, .price-table td { padding: 9px 8px; font-size: 11px; }
 }

@@ -1,5 +1,5 @@
 [build]
-  command = "node scripts/build.mjs && node --test scripts/test-site.mjs"
+  command = "node scripts/build.mjs && node --test scripts/test-site.mjs scripts/test-chatbot.mjs"
   publish = "dist"
 
 [functions]

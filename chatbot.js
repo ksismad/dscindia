@@ -1,12 +1,14 @@
 (() => {
 const reviewUrl = "https://g.page/r/Cd1IFJTvW_XIEB0/review";
-const whatsappUrl =
-  "https://wa.me/917388288022?text=Hello%2C%20I%20have%20a%20question%20about%20a%20Digital%20Signature%20Certificate.";
+const whatsappNumber = "917388288022";
+const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+  "Hello, I have a question about a Digital Signature Certificate.",
+)}`;
 
 const translations = {
   en: {
     welcome:
-      "Hi! I can help with general DSC questions using our guides and linked official sources. Requirements and prices can change, so confirm them with the portal or issuer. Please don’t share PAN, OTP, KYC PIN, passwords, private keys, or document images.",
+      "Hi! Ask a DSC question. I check our guides and trusted official sources, show matching pages, and then you can continue on WhatsApp. Requirements and prices change, so confirm them with the portal or issuer. Please don’t share PAN, OTP, KYC PIN, passwords, private keys, or document images.",
     ask: "Ask a question",
     title: "DSC India assistant",
     close: "Close chat",
@@ -14,14 +16,19 @@ const translations = {
     send: "Send",
     checking: "Checking the available sources…",
     failure:
-      "I couldn’t retrieve a verified answer just now. Please ask us on WhatsApp.",
+      "I couldn’t reach the assistant just now. You can still open these pages, search Google, or ask us on WhatsApp.",
     whatsapp: "Ask us on WhatsApp",
     review: "Used our service? Leave an honest Google review",
     sourceHeading: "Sources:",
+    suggestionHeading: "Matching pages",
+    google: "Search this on Google",
+    official: "Official",
+    answerWhatsapp: "Continue on WhatsApp",
+    answerNote: "For a specific answer, tell us the portal and the exact task on WhatsApp.",
   },
   hi: {
     welcome:
-      "नमस्ते! मैं हमारी गाइड और जुड़े आधिकारिक स्रोतों के आधार पर सामान्य DSC सवालों में मदद कर सकता/सकती हूँ। नियम और कीमतें बदल सकती हैं, इसलिए पोर्टल या जारीकर्ता से पुष्टि करें। कृपया PAN, OTP, KYC PIN, पासवर्ड, private key या दस्तावेज़ की तस्वीर साझा न करें।",
+      "नमस्ते! DSC से जुड़ा सवाल पूछें। मैं हमारी गाइड और भरोसेमंद आधिकारिक स्रोत देखकर मिलते पेज दिखाता/दिखाती हूँ, फिर आप WhatsApp पर आगे बढ़ सकते हैं। नियम और कीमतें बदलती हैं, इसलिए पोर्टल या जारीकर्ता से पुष्टि करें। कृपया PAN, OTP, KYC PIN, पासवर्ड, private key या दस्तावेज़ की तस्वीर साझा न करें।",
     ask: "सवाल पूछें",
     title: "DSC India सहायक",
     close: "चैट बंद करें",
@@ -29,10 +36,15 @@ const translations = {
     send: "भेजें",
     checking: "उपलब्ध स्रोत देख रहे हैं…",
     failure:
-      "अभी सत्यापित उत्तर नहीं मिल पाया। कृपया WhatsApp पर पूछें।",
+      "अभी सहायक से संपर्क नहीं हो पाया। आप ये पेज खोल सकते हैं, Google पर खोज सकते हैं, या WhatsApp पर पूछ सकते हैं।",
     whatsapp: "WhatsApp पर पूछें",
     review: "हमारी सेवा ली है? Google पर निष्पक्ष समीक्षा दें",
     sourceHeading: "स्रोत:",
+    suggestionHeading: "मिलते-जुलते पेज",
+    google: "Google पर खोजें",
+    official: "आधिकारिक",
+    answerWhatsapp: "WhatsApp पर आगे बढ़ें",
+    answerNote: "सटीक उत्तर के लिए WhatsApp पर पोर्टल और सही काम बताएं।",
   },
 };
 
@@ -54,11 +66,11 @@ const quickQuestions = [
     },
   },
   {
-    en: "How do I compare prices?",
-    hi: "कीमत की तुलना कैसे करूँ?",
+    en: "Prices and token charges?",
+    hi: "कीमत और टोकन शुल्क?",
     question: {
-      en: "How can I compare DSC prices?",
-      hi: "मैं DSC की कीमतों की तुलना कैसे करूँ?",
+      en: "What are the DSC prices and token charges?",
+      hi: "DSC की कीमतें और टोकन शुल्क क्या हैं?",
     },
   },
   {
@@ -69,6 +81,13 @@ const quickQuestions = [
       hi: "गोरखपुर में आमने-सामने अपॉइंटमेंट कैसे लें?",
     },
   },
+];
+
+const fallbackPages = [
+  { en: "Class 3 DSC options", hi: "Class 3 DSC विकल्प", url: "./class-3-dsc.html" },
+  { en: "DSC price list", hi: "DSC कीमत सूची", url: "./dsc-price-in-india.html" },
+  { en: "Documents required", hi: "आवश्यक दस्तावेज़", url: "./documents-required-for-dsc.html" },
+  { en: "DSC for e-tendering", hi: "E-tendering के लिए DSC", url: "./dsc-for-e-tender.html" },
 ];
 
 const language = () => (document.documentElement.lang === "hi" ? "hi" : "en");
@@ -92,6 +111,32 @@ function element(tag, className, content) {
   if (className) node.className = className;
   if (content !== undefined) node.textContent = content;
   return node;
+}
+
+function externalLink(className, label, url) {
+  const link = element("a", className, label);
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
+function googleSearchUrl(question) {
+  return `https://www.google.com/search?q=${encodeURIComponent(question.slice(0, 300))}`;
+}
+
+function whatsappQuestionUrl(question) {
+  const message = `Hello, I asked on the DSC India website: ${question.slice(0, 300)}`;
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+function safeHttpsUrl(value) {
+  try {
+    const url = new URL(value, window.location?.origin ?? "https://dsc-india.netlify.app");
+    return url.protocol === "https:" ? url.href : null;
+  } catch {
+    return null;
+  }
 }
 
 const widget = element("div", "dsc-chat-widget");
@@ -161,31 +206,86 @@ panel.append(header, transcript, notice, form, actions);
 widget.append(launcher, panel);
 document.body.append(widget);
 
-function addMessage(role, content, sources = []) {
+function scrollToLatest() {
+  transcript.scrollTop = transcript.scrollHeight;
+}
+
+function addSources(message, sources) {
+  const usable = sources
+    .map((source) => ({ ...source, href: safeHttpsUrl(source.url) }))
+    .filter((source) => source.href);
+  if (!usable.length) return;
+  message.append(element("p", "dsc-chat-source-heading", text("sourceHeading")));
+  const list = element("ul", "dsc-chat-sources");
+  for (const source of usable) {
+    const item = element("li");
+    item.append(externalLink("", source.title, source.href));
+    list.append(item);
+  }
+  message.append(list);
+}
+
+function addResults(message, { suggestions = [], sources = [], searchUrl, question }) {
+  const wrap = element("div", "dsc-chat-results");
+  const seen = new Set(
+    sources.map((source) => safeHttpsUrl(source.url)).filter(Boolean),
+  );
+  const usable = suggestions
+    .map((suggestion) => ({ ...suggestion, href: safeHttpsUrl(suggestion.url) }))
+    .filter((suggestion) => suggestion.href && !seen.has(suggestion.href))
+    .slice(0, 5);
+  if (usable.length) {
+    wrap.append(
+      element("p", "dsc-chat-results-heading", text("suggestionHeading")),
+    );
+    const list = element("ul", "dsc-chat-result-list");
+    for (const suggestion of usable) {
+      const item = element("li", "dsc-chat-result");
+      const link = externalLink("dsc-chat-result-title", suggestion.title, suggestion.href);
+      item.append(link);
+      if (suggestion.official) {
+        item.append(element("span", "dsc-chat-official", text("official")));
+      }
+      if (suggestion.snippet) {
+        item.append(element("p", "dsc-chat-result-snippet", suggestion.snippet));
+      }
+      list.append(item);
+    }
+    wrap.append(list);
+  }
+  const answerActions = element("div", "dsc-chat-answer-actions");
+  answerActions.append(
+    externalLink(
+      "dsc-chat-answer-whatsapp",
+      text("answerWhatsapp"),
+      whatsappQuestionUrl(question),
+    ),
+  );
+  answerActions.append(
+    externalLink(
+      "dsc-chat-answer-google",
+      text("google"),
+      searchUrl || googleSearchUrl(question),
+    ),
+  );
+  wrap.append(answerActions);
+  wrap.append(element("p", "dsc-chat-answer-note", text("answerNote")));
+  message.append(wrap);
+}
+
+function addMessage(role, content, extras = {}) {
   const message = element(
     "div",
     `dsc-chat-message dsc-chat-message-${role}`,
   );
   message.textContent = content;
-  if (sources.length) {
-    const headingNode = element("p", "dsc-chat-source-heading", text("sourceHeading"));
-    message.append(headingNode);
-    const list = element("ul", "dsc-chat-sources");
-    for (const source of sources) {
-      const url = new URL(source.url);
-      if (url.protocol !== "https:") continue;
-      const item = element("li");
-      const link = element("a", "", source.title);
-      link.href = url.href;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      item.append(link);
-      list.append(item);
-    }
-    if (list.childElementCount) message.append(list);
+  if (role === "assistant") {
+    if (extras.sources) addSources(message, extras.sources);
+    if (extras.question) addResults(message, extras);
   }
   transcript.append(message);
-  transcript.scrollTop = transcript.scrollHeight;
+  scrollToLatest();
+  return message;
 }
 
 addMessage("assistant", text("welcome"));
@@ -236,6 +336,15 @@ document.querySelector(".language-toggle")?.addEventListener("click", () => {
   panel.setAttribute("aria-label", text("title"));
 });
 
+function fallbackSuggestions() {
+  return fallbackPages.map((page) => ({
+    title: page[language()],
+    url: page.url,
+    snippet: "",
+    official: false,
+  }));
+}
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const question = input.value.trim();
@@ -250,7 +359,7 @@ form.addEventListener("submit", async (event) => {
   send.disabled = true;
   const pending = element("div", "dsc-chat-message dsc-chat-message-pending", text("checking"));
   transcript.append(pending);
-  transcript.scrollTop = transcript.scrollHeight;
+  scrollToLatest();
 
   try {
     const response = await fetch("/.netlify/functions/chat", {
@@ -260,17 +369,24 @@ form.addEventListener("submit", async (event) => {
     });
     if (!response.ok) throw new Error("chat_unavailable");
     const result = await response.json();
-    if (typeof result.answer !== "string" || !Array.isArray(result.sources)) {
+    if (typeof result.answer !== "string" || !result.answer.trim()) {
       throw new Error("invalid_chat_response");
     }
     pending.remove();
     conversation.push({ role: "assistant", content: result.answer });
     while (conversation.length > 6) conversation.shift();
-    addMessage("assistant", result.answer, result.sources);
+    addMessage("assistant", result.answer, {
+      sources: result.sources,
+      suggestions: result.suggestions,
+      searchUrl: result.searchUrl,
+      question,
+    });
   } catch {
     pending.remove();
-    conversation.pop();
-    addMessage("assistant", text("failure"));
+    addMessage("assistant", text("failure"), {
+      suggestions: fallbackSuggestions(),
+      question,
+    });
   } finally {
     input.disabled = false;
     send.disabled = false;

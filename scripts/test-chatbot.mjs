@@ -8,18 +8,24 @@ const originalFetch = globalThis.fetch;
 const originalGeminiKey = process.env.GEMINI_API_KEY;
 const originalNumesKey = process.env.NUMES_API_KEY;
 const originalSiteUrl = process.env.SITE_URL;
+const originalCseKey = process.env.GOOGLE_CSE_KEY;
+const originalCseId = process.env.GOOGLE_CSE_ID;
 const origin = "https://dsc-india.netlify.app";
 
 process.env.SITE_URL = origin;
 
 after(() => {
   globalThis.fetch = originalFetch;
-  if (originalGeminiKey === undefined) delete process.env.GEMINI_API_KEY;
-  else process.env.GEMINI_API_KEY = originalGeminiKey;
-  if (originalNumesKey === undefined) delete process.env.NUMES_API_KEY;
-  else process.env.NUMES_API_KEY = originalNumesKey;
-  if (originalSiteUrl === undefined) delete process.env.SITE_URL;
-  else process.env.SITE_URL = originalSiteUrl;
+  for (const [name, value] of [
+    ["GEMINI_API_KEY", originalGeminiKey],
+    ["NUMES_API_KEY", originalNumesKey],
+    ["SITE_URL", originalSiteUrl],
+    ["GOOGLE_CSE_KEY", originalCseKey],
+    ["GOOGLE_CSE_ID", originalCseId],
+  ]) {
+    if (value === undefined) delete process.env[name];
+    else process.env[name] = value;
+  }
 });
 
 function request(body, options = {}) {
@@ -33,11 +39,18 @@ function request(body, options = {}) {
   });
 }
 
-test("rejects a foreign origin before calling an AI provider", async () => {
+function clearAiKeys() {
+  delete process.env.NUMES_API_KEY;
+  delete process.env.GEMINI_API_KEY;
+  delete process.env.GOOGLE_CSE_KEY;
+  delete process.env.GOOGLE_CSE_ID;
+}
+
+test("rejects a foreign origin before calling any provider", async () => {
   let called = false;
   globalThis.fetch = async () => {
     called = true;
-    throw new Error("must not call Gemini");
+    throw new Error("must not call an upstream provider");
   };
   const result = await handler(
     request({ messages: [{ role: "user", content: "What is a DSC?" }] }, {
@@ -48,21 +61,69 @@ test("rejects a foreign origin before calling an AI provider", async () => {
   assert.equal(called, false);
 });
 
-test("rejects malformed messages and reports missing server configuration", async () => {
-  delete process.env.NUMES_API_KEY;
-  process.env.GEMINI_API_KEY = "test-key";
-  const invalid = await handler(request({ messages: [{ role: "system", content: "x" }] }));
-  assert.equal(invalid.status, 400);
+test("answers CORS preflight only for the site origin", async () => {
+  const allowed = await handler(request(null, { method: "OPTIONS" }));
+  assert.equal(allowed.status, 204);
+  assert.equal(allowed.headers.get("access-control-allow-origin"), origin);
+  assert.match(allowed.headers.get("access-control-allow-methods"), /POST/);
 
-  delete process.env.GEMINI_API_KEY;
-  const unconfigured = await handler(
-    request({ messages: [{ role: "user", content: "What is a DSC?" }] }),
+  const blocked = await handler(
+    request(null, { method: "OPTIONS", origin: "https://other.example" }),
   );
-  assert.equal(unconfigured.status, 503);
-  assert.equal(unconfigured.headers.get("x-dsc-ai-numes-status"), "not_configured");
+  assert.equal(blocked.status, 403);
+});
+
+test("rejects malformed, oversized and non-JSON requests", async () => {
+  const badRole = await handler(
+    request({ messages: [{ role: "system", content: "x" }] }),
+  );
+  assert.equal(badRole.status, 400);
+
+  const wrongType = await handler(
+    request({ messages: [{ role: "user", content: "hello" }] }, {
+      contentType: "text/plain",
+    }),
+  );
+  assert.equal(wrongType.status, 415);
+
+  const tooLarge = await handler(
+    request({ messages: [{ role: "user", content: "x".repeat(8000) }] }),
+  );
+  assert.equal(tooLarge.status, 413);
+
+  const invalidJson = await handler(request("{"));
+  assert.equal(invalidJson.status, 400);
+});
+
+test("works without AI keys and never dead-ends on a 502", async () => {
+  clearAiKeys();
+  globalThis.fetch = async () => {
+    throw new Error("no upstream should be called");
+  };
+  const result = await handler(
+    request({
+      language: "en",
+      messages: [{ role: "user", content: "What documents do I need?" }],
+    }),
+  );
+  assert.equal(result.status, 200);
+  assert.equal(result.headers.get("x-dsc-ai-provider"), "local");
+  assert.equal(result.headers.get("cache-control"), "no-store");
+  const body = await result.json();
+  assert.equal(typeof body.answer, "string");
+  assert.ok(body.answer.length > 20);
+  assert.ok(Array.isArray(body.sources));
+  assert.ok(Array.isArray(body.suggestions));
+  assert.equal(new URL(body.searchUrl).hostname, "www.google.com");
+  assert.match(body.whatsappUrl, /^https:\/\/wa\.me\/917388288022\?text=/);
+  assert.match(
+    new URL(body.whatsappUrl).searchParams.get("text"),
+    /What documents do I need\?/,
+  );
 });
 
 test("uses Numes first and returns only allowlisted sources", async () => {
+  clearAiKeys();
   process.env.NUMES_API_KEY = "numes-test-key";
   process.env.GEMINI_API_KEY = "gemini-test-key";
   let callCount = 0;
@@ -99,31 +160,26 @@ test("uses Numes first and returns only allowlisted sources", async () => {
   assert.equal(result.headers.get("x-dsc-ai-upstream-provider"), "Numes Test Endpoint");
   assert.equal(sentApiKey, "Bearer numes-test-key");
   assert.equal(callCount, 1);
-  assert.deepEqual(await result.json(), {
-    answer: "Check the portal instructions and issuer before choosing.",
-    sources: [
-      {
-        id: "tender",
-        title: "DSC for e-tendering",
-        url: `${origin}/dsc-for-e-tender.html`,
-      },
-      {
-        id: "cca",
-        title: "CCA licensed-CA directory",
-        url: "https://cca.gov.in/licensed_ca.html",
-      },
-      {
-        id: "price",
-        title: "DSC price in India",
-        url: `${origin}/dsc-price-in-india.html`,
-      },
-    ],
+  const body = await result.json();
+  assert.equal(
+    body.answer,
+    "Check the portal instructions and issuer before choosing.",
+  );
+  assert.deepEqual(
+    body.sources.map((source) => source.id),
+    ["tender", "cca", "price"],
+  );
+  assert.deepEqual(body.sources[0], {
+    id: "tender",
+    title: "DSC for e-tendering",
+    url: `${origin}/dsc-for-e-tender.html`,
   });
+  assert.equal(typeof body.suggestions, "object");
 });
 
-test("class guidance follows CCA categories and links to portal-specific checks", async () => {
+test("class guidance forbids a universal class claim and exposes CCA references", async () => {
+  clearAiKeys();
   process.env.NUMES_API_KEY = "numes-test-key";
-  delete process.env.GEMINI_API_KEY;
   globalThis.fetch = async (url, options) => {
     assert.equal(url, "https://api.numes.ai/api/v1/chat/completions");
     const body = JSON.parse(options.body);
@@ -131,7 +187,6 @@ test("class guidance follows CCA categories and links to portal-specific checks"
     assert.match(instruction, /do not guess a universal class/i);
     assert.match(instruction, /categories offered differ by licensed CA/i);
     assert.match(instruction, /not a portal-specific guarantee/i);
-    assert.match(instruction, /public requirement wording through the site's WhatsApp button/i);
     assert.match(instruction, /ccaClasses/);
     assert.match(instruction, /https:\/\/cca\.gov\.in\/digital_signature\.html/);
     return new Response(
@@ -160,30 +215,15 @@ test("class guidance follows CCA categories and links to portal-specific checks"
     }),
   );
   assert.equal(result.status, 200);
-  assert.deepEqual(await result.json(), {
-    answer:
-      "Check the active tender’s stated class and confirm the signer and capability with the portal and issuer.",
-    sources: [
-      {
-        id: "ccaClasses",
-        title: "CCA guidance on DSC categories",
-        url: "https://cca.gov.in/digital_signature.html",
-      },
-      {
-        id: "tender",
-        title: "DSC for e-tendering",
-        url: `${origin}/dsc-for-e-tender.html`,
-      },
-      {
-        id: "signing",
-        title: "Class 3 Signing vs Combo DSC",
-        url: `${origin}/class-3-signing-vs-combo-dsc.html`,
-      },
-    ],
-  });
+  const body = await result.json();
+  assert.deepEqual(
+    body.sources.map((source) => source.id),
+    ["ccaClasses", "tender", "signing"],
+  );
 });
 
 test("falls back to Gemini when Numes is unavailable", async () => {
+  clearAiKeys();
   process.env.NUMES_API_KEY = "numes-test-key";
   process.env.GEMINI_API_KEY = "gemini-test-key";
   const calls = [];
@@ -226,19 +266,18 @@ test("falls back to Gemini when Numes is unavailable", async () => {
     "https://api.numes.ai/api/v1/chat/completions",
     "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
   ]);
-  assert.deepEqual(await result.json(), {
-    answer: "Ask the issuer for the current requirements.",
-    sources: [
-      {
-        id: "documents",
-        title: "Documents required for a DSC",
-        url: `${origin}/documents-required-for-dsc.html`,
-      },
-    ],
-  });
+  const body = await result.json();
+  assert.deepEqual(body.sources, [
+    {
+      id: "documents",
+      title: "Documents required for a DSC",
+      url: `${origin}/documents-required-for-dsc.html`,
+    },
+  ]);
 });
 
 test("falls back to Gemini when Numes returns invalid or unapproved citations", async () => {
+  clearAiKeys();
   process.env.NUMES_API_KEY = "numes-test-key";
   process.env.GEMINI_API_KEY = "gemini-test-key";
   let callCount = 0;
@@ -292,117 +331,378 @@ test("falls back to Gemini when Numes returns invalid or unapproved citations", 
   assert.equal((await result.json()).answer, "Check the official issuer information.");
 });
 
-test("chat client initializes and auto-opens only once per tab session", async () => {
-  class MockElement {
-    constructor() {
-      this.children = [];
-      this.dataset = {};
-      this.attributes = {};
-      this.textContent = "";
-      this.value = "";
-    }
-
-    append(...nodes) {
-      this.children.push(...nodes);
-    }
-
-    setAttribute(name, value) {
-      this.attributes[name] = value;
-    }
-
-    addEventListener() {}
-
-    focus() {}
-
-    remove() {}
-
-    get childElementCount() {
-      return this.children.length;
-    }
-  }
-
-  const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
-  const client = await readFile(new URL("../chatbot.js", import.meta.url), "utf8");
-
-  function makePage(sessionValues) {
-    class PageElement extends MockElement {}
-    const body = new PageElement();
-    const timers = [];
-    const languageButton = new PageElement();
-    const document = {
-      body,
-      documentElement: { lang: "en" },
-      createElement: () => new PageElement(),
-      getElementById: (id) => (id === "year" ? new PageElement() : null),
-      querySelectorAll: () => [],
-      querySelector: (selector) => (selector === ".language-toggle" ? languageButton : null),
-    };
-    const window = {
-      sessionStorage: {
-        getItem: (key) => sessionValues.get(key) ?? null,
-        setItem: (key, value) => sessionValues.set(key, value),
-      },
-      setTimeout: (callback, delay) => timers.push({ callback, delay }),
-    };
-    const context = vm.createContext({ document, URL, window });
-    vm.runInContext(app, context);
-    vm.runInContext(client, context);
-    return { body, timers };
-  }
-
-  const sessionValues = new Map();
-  const firstPage = makePage(sessionValues);
-  assert.equal(firstPage.body.children.length, 1);
-  const panel = firstPage.body.children[0].children[1];
-  assert.equal(panel.hidden, true);
-  assert.equal(firstPage.timers.length, 1);
-  assert.equal(firstPage.timers[0].delay, 8000);
-  firstPage.timers[0].callback();
-  assert.equal(panel.hidden, false);
-  assert.equal(sessionValues.get("dsc-chat-welcomed"), "1");
-
-  const nextPage = makePage(sessionValues);
-  assert.equal(nextPage.timers.length, 0);
+test("answers a price question locally with the published token and courier rates", async () => {
+  clearAiKeys();
+  const result = await handler(
+    request({
+      language: "en",
+      messages: [{ role: "user", content: "What is the DSC price?" }],
+    }),
+  );
+  assert.equal(result.status, 200);
+  const body = await result.json();
+  assert.match(body.answer, /₹350/);
+  assert.match(body.answer, /₹100/);
+  assert.match(body.answer, /GST/);
+  assert.match(body.answer, /bulk PDF signing utility/i);
+  assert.deepEqual(
+    body.sources.map((source) => source.id),
+    ["price", "token"],
+  );
+  assert.ok(
+    body.suggestions.every((suggestion) =>
+      ["price", "token"].every(
+        (id) => !body.sources.some((source) => source.url === suggestion.url),
+      ),
+    ),
+  );
 });
 
-test("uses a safe fallback when the model cannot cite an approved source", async () => {
+test("answers a bulk PDF question with the Precision token inclusion", async () => {
+  clearAiKeys();
+  const result = await handler(
+    request({
+      language: "en",
+      messages: [
+        { role: "user", content: "I need to sign many PDF files. What about bulk PDF signing?" },
+      ],
+    }),
+  );
+  assert.equal(result.status, 200);
+  const body = await result.json();
+  assert.match(body.answer, /Precision/);
+  assert.match(body.answer, /₹350/);
+  assert.match(body.answer, /no extra charge/i);
+  assert.match(body.answer, /do not need to buy separate bulk PDF signing software/i);
+  assert.deepEqual(
+    body.sources.map((source) => source.id),
+    ["price", "token"],
+  );
+});
+
+test("filters Google results to trusted official domains and excludes cited pages", async () => {
+  clearAiKeys();
   process.env.NUMES_API_KEY = "numes-test-key";
-  process.env.GEMINI_API_KEY = "test-key";
-  let callCount = 0;
-  globalThis.fetch = async () => {
-    callCount += 1;
+  process.env.GOOGLE_CSE_KEY = "cse-key";
+  process.env.GOOGLE_CSE_ID = "cse-id";
+  globalThis.fetch = async (url, options) => {
+    if (url === "https://api.numes.ai/api/v1/chat/completions") {
+      return new Response(
+        JSON.stringify({
+          choices: [
+            {
+              message: {
+                content: JSON.stringify({
+                  answer: "Check the portal’s current instructions.",
+                  sourceIds: ["tender"],
+                }),
+              },
+            },
+          ],
+        }),
+        { status: 200 },
+      );
+    }
+    const parsed = new URL(url);
+    assert.equal(parsed.origin, "https://www.googleapis.com");
+    assert.equal(parsed.searchParams.get("key"), "cse-key");
+    assert.equal(parsed.searchParams.get("cx"), "cse-id");
+    assert.equal(parsed.searchParams.get("safe"), "high");
+    assert.equal(parsed.searchParams.get("q"), "GeM bid signing");
     return new Response(
       JSON.stringify({
-        choices: [
+        items: [
           {
-            message: {
-              content: JSON.stringify({
-                answer: "Unsupported content must not be shown.",
-                sourceIds: [],
-              }),
-            },
+            title: "GeM help",
+            link: "https://gem.gov.in/help",
+            snippet: "<b>Official</b> GeM seller help.",
+          },
+          {
+            title: "Untrusted",
+            link: "https://untrusted.example/dsc",
+            snippet: "Ignore me",
+          },
+          {
+            title: "Insecure CCA",
+            link: "http://cca.gov.in/licensed_ca.html",
+            snippet: "Insecure copy",
+          },
+          {
+            title: "Cited tender page",
+            link: `${origin}/dsc-for-e-tender.html`,
+            snippet: "Already a source",
+          },
+          {
+            title: "MCA21",
+            link: "https://www.mca.gov.in/content/mca/global/en/home.html",
+            snippet: "MCA portal",
           },
         ],
       }),
       { status: 200 },
     );
   };
+
   const result = await handler(
-    request({
-      language: "en",
-      messages: [{ role: "user", content: "What is today's exact price?" }],
-    }),
+    request({ messages: [{ role: "user", content: "GeM bid signing" }] }),
   );
   assert.equal(result.status, 200);
-  assert.equal(result.headers.get("x-dsc-ai-provider"), "numes");
-  assert.deepEqual(await result.json(), {
-    answer:
-      "I can’t verify this from the available trusted sources. Please check with the relevant portal or issuer, or ask us on WhatsApp.",
-    sources: [],
-  });
-  assert.equal(callCount, 1);
+  const body = await result.json();
+  assert.deepEqual(
+    body.suggestions.map((suggestion) => suggestion.url),
+    [
+      "https://gem.gov.in/help",
+      "https://www.mca.gov.in/content/mca/global/en/home.html",
+      `${origin}/dsc-for-gem.html`,
+      `${origin}/class-3-signing-vs-combo-dsc.html`,
+      `${origin}/class-3-dsc.html`,
+    ],
+  );
+  assert.equal(body.suggestions[0].official, true);
+  assert.equal(body.suggestions[0].snippet, "Official GeM seller help.");
+  assert.equal(body.suggestions[2].official, false);
 });
 
+test("returns an empty suggestion list but keeps the WhatsApp and Google actions", async () => {
+  clearAiKeys();
+  const result = await handler(
+    request({ messages: [{ role: "user", content: "zzz qqq" }] }),
+  );
+  assert.equal(result.status, 200);
+  const body = await result.json();
+  assert.deepEqual(body.suggestions, []);
+  assert.ok(body.searchUrl.includes("zzz%20qqq"));
+  assert.ok(body.whatsappUrl.startsWith("https://wa.me/917388288022?text="));
+});
+
+class MockElement {
+  constructor() {
+    this.children = [];
+    this.dataset = {};
+    this.attributes = {};
+    this.listeners = {};
+    this.textContent = "";
+    this.value = "";
+    this.hidden = false;
+    this.disabled = false;
+    this.scrollTop = 0;
+    this.scrollHeight = 0;
+  }
+
+  append(...nodes) {
+    this.children.push(...nodes);
+  }
+
+  replaceChildren(...nodes) {
+    this.children = nodes;
+  }
+
+  remove() {
+    this.removed = true;
+  }
+
+  setAttribute(name, value) {
+    this.attributes[name] = value;
+  }
+
+  addEventListener(name, callback) {
+    this.listeners[name] = callback;
+  }
+
+  focus() {}
+
+  requestSubmit() {
+    this.listeners.submit({ preventDefault() {} });
+  }
+
+  querySelector() {
+    return null;
+  }
+
+  querySelectorAll() {
+    return [];
+  }
+
+  get childElementCount() {
+    return this.children.length;
+  }
+}
+
+function makePage(sessionValues, fetchImpl) {
+  const body = new MockElement();
+  const timers = [];
+  const languageButton = new MockElement();
+  const document = {
+    body,
+    documentElement: { lang: "en" },
+    createElement: () => new MockElement(),
+    getElementById: (id) => (id === "year" ? new MockElement() : null),
+    querySelectorAll: () => [],
+    querySelector: (selector) => (selector === ".language-toggle" ? languageButton : null),
+  };
+  const window = {
+    location: { origin },
+    sessionStorage: {
+      getItem: (key) => sessionValues.get(key) ?? null,
+      setItem: (key, value) => sessionValues.set(key, value),
+    },
+    setTimeout: (callback, delay) => timers.push({ callback, delay }),
+  };
+  const context = vm.createContext({
+    document,
+    URL,
+    window,
+    fetch: fetchImpl ?? (async () => {
+      throw new Error("unexpected fetch");
+    }),
+    encodeURIComponent,
+  });
+  return {
+    document,
+    window,
+    documentBody: body,
+    timers,
+    run: (source) => vm.runInContext(source, context),
+  };
+}
+
+test("chat client initializes, auto-opens once and renders answer suggestions and actions", async () => {
+  const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  const client = await readFile(new URL("../chatbot.js", import.meta.url), "utf8");
+
+  const requests = [];
+  const sessionValues = new Map();
+  const page = makePage(sessionValues, async (url, options) => {
+    requests.push({ url, body: JSON.parse(options.body) });
+    return {
+      ok: true,
+      async json() {
+        return {
+          answer: "Check the portal and confirm the signer with the issuer.",
+          sources: [
+            {
+              id: "tender",
+              title: "DSC for e-tendering",
+              url: `${origin}/dsc-for-e-tender.html`,
+            },
+          ],
+          suggestions: [
+            {
+              title: "GeM help",
+              url: "https://gem.gov.in/help",
+              snippet: "Official GeM seller help.",
+              official: true,
+            },
+            {
+              title: "Unsafe",
+              url: "javascript:alert(1)",
+              snippet: "Dropped",
+              official: false,
+            },
+          ],
+          searchUrl: "https://www.google.com/search?q=GeM+bid+signing",
+          whatsappUrl:
+            "https://wa.me/917388288022?text=Hello%2C%20I%20asked%20on%20the%20DSC%20India%20website%3A%20GeM%20bid%20signing",
+        };
+      },
+    };
+  });
+  page.run(app);
+  page.run(client);
+
+  const widget = page.documentBody.children[0];
+  const panel = widget.children[1];
+  const transcript = panel.children[1];
+  const form = panel.children[3];
+  const input = form.children[0];
+  assert.equal(panel.hidden, true);
+  assert.equal(page.timers.length, 1);
+  assert.equal(page.timers[0].delay, 8000);
+  page.timers[0].callback();
+  assert.equal(panel.hidden, false);
+  assert.equal(sessionValues.get("dsc-chat-welcomed"), "1");
+
+  const suggestions = transcript.children.at(-1);
+  assert.equal(suggestions.className, "dsc-chat-suggestions");
+  assert.equal(suggestions.children.length, 4);
+  assert.equal(suggestions.children[0].dataset.en, "DSC for e-tender or GeM?");
+  input.value = "GeM bid signing";
+  await form.listeners.submit({ preventDefault() {} });
+
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].url, "/.netlify/functions/chat");
+  assert.equal(requests[0].body.language, "en");
+  assert.deepEqual(requests[0].body.messages, [
+    { role: "user", content: "GeM bid signing" },
+  ]);
+
+  const answer = transcript.children.at(-1);
+  assert.equal(answer.textContent, "Check the portal and confirm the signer with the issuer.");
+  const sourceLink = answer.children.find((child) => child.className === "dsc-chat-sources")
+    .children[0].children[0];
+  assert.equal(sourceLink.href, `${origin}/dsc-for-e-tender.html`);
+
+  const results = answer.children.find((child) => child.className === "dsc-chat-results");
+  const resultList = results.children.find((child) => child.className === "dsc-chat-result-list");
+  assert.equal(resultList.children.length, 1);
+  assert.equal(resultList.children[0].children[0].href, "https://gem.gov.in/help");
+  assert.equal(
+    resultList.children[0].children[1].textContent,
+    "Official",
+  );
+  assert.equal(
+    resultList.children[0].children[2].textContent,
+    "Official GeM seller help.",
+  );
+
+  const answerActions = results.children.find(
+    (child) => child.className === "dsc-chat-answer-actions",
+  );
+  assert.match(answerActions.children[0].href, /^https:\/\/wa\.me\/917388288022\?text=/);
+  assert.equal(
+    answerActions.children[1].href,
+    "https://www.google.com/search?q=GeM+bid+signing",
+  );
+
+  const nextPage = makePage(sessionValues);
+  nextPage.run(app);
+  nextPage.run(client);
+  assert.equal(nextPage.timers.length, 0);
+});
+
+test("chat client shows guide and WhatsApp fallbacks when the endpoint fails", async () => {
+  const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  const client = await readFile(new URL("../chatbot.js", import.meta.url), "utf8");
+  const page = makePage(new Map(), async () => {
+    throw new Error("network down");
+  });
+  page.run(app);
+  page.run(client);
+
+  const transcript = page.documentBody.children[0].children[1].children[1];
+  const form = page.documentBody.children[0].children[1].children[3];
+  const input = form.children[0];
+  input.value = "DSC price";
+  await form.listeners.submit({ preventDefault() {} });
+
+  const answer = transcript.children.at(-1);
+  assert.match(answer.textContent, /couldn’t reach the assistant/i);
+  const results = answer.children.find((child) => child.className === "dsc-chat-results");
+  const resultList = results.children.find((child) => child.className === "dsc-chat-result-list");
+  assert.ok(resultList.children.length >= 4);
+  assert.equal(
+    new URL(resultList.children[0].children[0].href).hostname,
+    "dsc-india.netlify.app",
+  );
+  const answerActions = results.children.find(
+    (child) => child.className === "dsc-chat-answer-actions",
+  );
+  assert.match(
+    new URL(answerActions.children[0].href).searchParams.get("text"),
+    /DSC price/,
+  );
+  assert.ok(answerActions.children[1].href.includes("google.com/search"));
+});
 test("quick guide links renewal and quote paths to the matching guides", async () => {
   class MockElement {
     constructor() {
