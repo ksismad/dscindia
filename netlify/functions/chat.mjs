@@ -3,7 +3,9 @@ const siteOrigin = () => {
     process.env.SITE_URL || process.env.URL || "https://dsc-india.netlify.app";
   return new URL(configuredOrigin).origin;
 };
-const modelId = "gemini-3.5-flash-lite";
+const geminiModelId = "gemini-3.5-flash-lite";
+const numesModelId = "deepseek/deepseek-v4.1-flash:free";
+const numesEndpoint = "https://api.numes.ai/api/v1/chat/completions";
 
 const sources = {
   overview: {
@@ -133,6 +135,116 @@ function unverifiedAnswer(language) {
     : "I can’t verify this from the available trusted sources. Please check with the relevant portal or issuer, or ask us on WhatsApp.";
 }
 
+function parseGeneratedText(text) {
+  if (typeof text !== "string") return null;
+
+  let generated;
+  try {
+    generated = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  if (
+    typeof generated.answer !== "string" ||
+    !generated.answer.trim() ||
+    generated.answer.length > 1000 ||
+    !Array.isArray(generated.sourceIds) ||
+    !generated.sourceIds.every((id) => typeof id === "string")
+  ) {
+    return null;
+  }
+
+  const citedIds = [
+    ...new Set(generated.sourceIds.filter((id) => sourceIds.includes(id))),
+  ].slice(0, 3);
+  if (generated.sourceIds.length > 0 && citedIds.length === 0) return null;
+  return { answer: generated.answer.trim(), sourceIds: citedIds };
+}
+
+async function fetchWithinDeadline(url, options, deadline) {
+  const remainingMs = deadline - Date.now();
+  if (remainingMs <= 0) return null;
+  try {
+    return await fetch(url, {
+      ...options,
+      signal: AbortSignal.timeout(remainingMs),
+    });
+  } catch {
+    return null;
+  }
+}
+
+async function requestNumes(apiKey, messages, deadline) {
+  const upstream = await fetchWithinDeadline(
+    numesEndpoint,
+    {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        authorization: `Bearer ${apiKey}`,
+        "http-referer": siteOrigin(),
+        "x-title": "DSC India",
+      },
+      body: JSON.stringify({
+        model: numesModelId,
+        messages: [
+          { role: "system", content: systemInstruction },
+          ...messages,
+        ],
+        temperature: 0.2,
+        max_tokens: 512,
+      }),
+    },
+    deadline,
+  );
+  if (!upstream?.ok) return null;
+
+  try {
+    const body = await upstream.json();
+    return parseGeneratedText(body?.choices?.[0]?.message?.content);
+  } catch {
+    return null;
+  }
+}
+
+async function requestGemini(apiKey, messages, deadline) {
+  const upstream = await fetchWithinDeadline(
+    `https://generativelanguage.googleapis.com/v1beta/models/${geminiModelId}:generateContent`,
+    {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-goog-api-key": apiKey,
+      },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: systemInstruction }] },
+        contents: messages.map((message) => ({
+          role: message.role === "assistant" ? "model" : "user",
+          parts: [{ text: message.content }],
+        })),
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema,
+          temperature: 0.2,
+          maxOutputTokens: 512,
+        },
+      }),
+    },
+    deadline,
+  );
+  if (!upstream?.ok) return null;
+
+  try {
+    const body = await upstream.json();
+    const text = body?.candidates?.[0]?.content?.parts
+      ?.map((part) => part.text)
+      .find((part) => typeof part === "string");
+    return parseGeneratedText(text);
+  } catch {
+    return null;
+  }
+}
+
 export default async function handler(request) {
   const origin = request.headers.get("origin");
   if (request.method === "OPTIONS") {
@@ -178,76 +290,23 @@ export default async function handler(request) {
     return response(request, 400, { error: "invalid_messages" });
   }
   const language = body.language === "hi" ? "hi" : "en";
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
+  const numesApiKey = process.env.NUMES_API_KEY;
+  const geminiApiKey = process.env.GEMINI_API_KEY;
+  if (!numesApiKey && !geminiApiKey) {
     return response(request, 503, { error: "chat_not_configured" });
   }
 
-  let upstream;
-  try {
-    upstream = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent`,
-      {
-        method: "POST",
-        headers: {
-          "content-type": "application/json",
-          "x-goog-api-key": apiKey,
-        },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemInstruction }] },
-          contents: messages.map((message) => ({
-            role: message.role === "assistant" ? "model" : "user",
-            parts: [{ text: message.content }],
-          })),
-          generationConfig: {
-            responseMimeType: "application/json",
-            responseSchema,
-            temperature: 0.2,
-            maxOutputTokens: 512,
-          },
-        }),
-      },
-    );
-  } catch {
+  const deadline = Date.now() + 8500;
+  let generated = numesApiKey
+    ? await requestNumes(numesApiKey, messages, deadline)
+    : null;
+  if (!generated && geminiApiKey) {
+    generated = await requestGemini(geminiApiKey, messages, deadline);
+  }
+  if (!generated) {
     return response(request, 502, { error: "ai_service_unavailable" });
   }
-  if (!upstream.ok) {
-    return response(request, 502, { error: "ai_service_unavailable" });
-  }
-
-  let upstreamBody;
-  try {
-    upstreamBody = await upstream.json();
-  } catch {
-    return response(request, 502, { error: "invalid_ai_response" });
-  }
-  const generatedText = upstreamBody?.candidates?.[0]?.content?.parts
-    ?.map((part) => part.text)
-    .find((text) => typeof text === "string");
-  if (!generatedText) {
-    return response(request, 502, { error: "invalid_ai_response" });
-  }
-
-  let generated;
-  try {
-    generated = JSON.parse(generatedText);
-  } catch {
-    return response(request, 502, { error: "invalid_ai_response" });
-  }
-  if (
-    typeof generated.answer !== "string" ||
-    !generated.answer.trim() ||
-    generated.answer.length > 1000 ||
-    !Array.isArray(generated.sourceIds) ||
-    !generated.sourceIds.every((id) => typeof id === "string")
-  ) {
-    return response(request, 502, { error: "invalid_ai_response" });
-  }
-
-  const citedIds = [
-    ...new Set(generated.sourceIds.filter((id) => sourceIds.includes(id))),
-  ].slice(0, 3);
-  if (citedIds.length === 0) {
+  if (generated.sourceIds.length === 0) {
     return response(request, 200, {
       answer: unverifiedAnswer(language),
       sources: [],
@@ -255,6 +314,6 @@ export default async function handler(request) {
   }
   return response(request, 200, {
     answer: generated.answer,
-    sources: citedIds.map((id) => ({ id, ...sources[id] })),
+    sources: generated.sourceIds.map((id) => ({ id, ...sources[id] })),
   });
 }

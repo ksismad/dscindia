@@ -5,7 +5,8 @@ import vm from "node:vm";
 import handler from "../netlify/functions/chat.mjs";
 
 const originalFetch = globalThis.fetch;
-const originalKey = process.env.GEMINI_API_KEY;
+const originalGeminiKey = process.env.GEMINI_API_KEY;
+const originalNumesKey = process.env.NUMES_API_KEY;
 const originalSiteUrl = process.env.SITE_URL;
 const origin = "https://dsc-india.netlify.app";
 
@@ -13,8 +14,10 @@ process.env.SITE_URL = origin;
 
 after(() => {
   globalThis.fetch = originalFetch;
-  if (originalKey === undefined) delete process.env.GEMINI_API_KEY;
-  else process.env.GEMINI_API_KEY = originalKey;
+  if (originalGeminiKey === undefined) delete process.env.GEMINI_API_KEY;
+  else process.env.GEMINI_API_KEY = originalGeminiKey;
+  if (originalNumesKey === undefined) delete process.env.NUMES_API_KEY;
+  else process.env.NUMES_API_KEY = originalNumesKey;
   if (originalSiteUrl === undefined) delete process.env.SITE_URL;
   else process.env.SITE_URL = originalSiteUrl;
 });
@@ -30,7 +33,7 @@ function request(body, options = {}) {
   });
 }
 
-test("rejects a foreign origin before calling Gemini", async () => {
+test("rejects a foreign origin before calling an AI provider", async () => {
   let called = false;
   globalThis.fetch = async () => {
     called = true;
@@ -46,6 +49,7 @@ test("rejects a foreign origin before calling Gemini", async () => {
 });
 
 test("rejects malformed messages and reports missing server configuration", async () => {
+  delete process.env.NUMES_API_KEY;
   process.env.GEMINI_API_KEY = "test-key";
   const invalid = await handler(request({ messages: [{ role: "system", content: "x" }] }));
   assert.equal(invalid.status, 400);
@@ -57,20 +61,24 @@ test("rejects malformed messages and reports missing server configuration", asyn
   assert.equal(unconfigured.status, 503);
 });
 
-test("returns only allowlisted sources from a structured Gemini response", async () => {
-  process.env.GEMINI_API_KEY = "test-key";
+test("uses Numes first and returns only allowlisted sources", async () => {
+  process.env.NUMES_API_KEY = "numes-test-key";
+  process.env.GEMINI_API_KEY = "gemini-test-key";
+  let callCount = 0;
   let sentApiKey;
   globalThis.fetch = async (url, options) => {
-    assert.match(url, /models\/gemini-3\.5-flash-lite:generateContent$/);
-    sentApiKey = options.headers["x-goog-api-key"];
+    callCount += 1;
+    assert.equal(url, "https://api.numes.ai/api/v1/chat/completions");
+    sentApiKey = options.headers.authorization;
+    const body = JSON.parse(options.body);
+    assert.equal(body.model, "deepseek/deepseek-v4.1-flash:free");
+    assert.equal(body.messages[0].role, "system");
     const generated = {
       answer: "Check the portal instructions and issuer before choosing.",
       sourceIds: ["tender", "https://untrusted.example", "cca", "price", "filing"],
     };
     return new Response(
-      JSON.stringify({
-        candidates: [{ content: { parts: [{ text: JSON.stringify(generated) }] } }],
-      }),
+      JSON.stringify({ choices: [{ message: { content: JSON.stringify(generated) } }] }),
       { status: 200, headers: { "content-type": "application/json" } },
     );
   };
@@ -78,7 +86,8 @@ test("returns only allowlisted sources from a structured Gemini response", async
     request({ messages: [{ role: "user", content: "What DSC do I need for a tender?" }] }),
   );
   assert.equal(result.status, 200);
-  assert.equal(sentApiKey, "test-key");
+  assert.equal(sentApiKey, "Bearer numes-test-key");
+  assert.equal(callCount, 1);
   assert.deepEqual(await result.json(), {
     answer: "Check the portal instructions and issuer before choosing.",
     sources: [
@@ -99,6 +108,110 @@ test("returns only allowlisted sources from a structured Gemini response", async
       },
     ],
   });
+});
+
+test("falls back to Gemini when Numes is unavailable", async () => {
+  process.env.NUMES_API_KEY = "numes-test-key";
+  process.env.GEMINI_API_KEY = "gemini-test-key";
+  const calls = [];
+  globalThis.fetch = async (url, options) => {
+    calls.push(url);
+    if (url === "https://api.numes.ai/api/v1/chat/completions") {
+      return new Response("{}", { status: 503 });
+    }
+    assert.match(url, /models\/gemini-3\.5-flash-lite:generateContent$/);
+    assert.equal(options.headers["x-goog-api-key"], "gemini-test-key");
+    return new Response(
+      JSON.stringify({
+        candidates: [
+          {
+            content: {
+              parts: [
+                {
+                  text: JSON.stringify({
+                    answer: "Ask the issuer for the current requirements.",
+                    sourceIds: ["documents"],
+                  }),
+                },
+              ],
+            },
+          },
+        ],
+      }),
+      { status: 200 },
+    );
+  };
+
+  const result = await handler(
+    request({ messages: [{ role: "user", content: "Which documents do I need?" }] }),
+  );
+  assert.equal(result.status, 200);
+  assert.deepEqual(calls, [
+    "https://api.numes.ai/api/v1/chat/completions",
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  ]);
+  assert.deepEqual(await result.json(), {
+    answer: "Ask the issuer for the current requirements.",
+    sources: [
+      {
+        id: "documents",
+        title: "Documents required for a DSC",
+        url: `${origin}/documents-required-for-dsc.html`,
+      },
+    ],
+  });
+});
+
+test("falls back to Gemini when Numes returns invalid or unapproved citations", async () => {
+  process.env.NUMES_API_KEY = "numes-test-key";
+  process.env.GEMINI_API_KEY = "gemini-test-key";
+  let callCount = 0;
+  globalThis.fetch = async (url) => {
+    callCount += 1;
+    if (url === "https://api.numes.ai/api/v1/chat/completions") {
+      return new Response(
+        JSON.stringify({
+          choices: [
+            {
+              message: {
+                content: JSON.stringify({
+                  answer: "Unverified answer.",
+                  sourceIds: ["https://untrusted.example"],
+                }),
+              },
+            },
+          ],
+        }),
+        { status: 200 },
+      );
+    }
+    return new Response(
+      JSON.stringify({
+        candidates: [
+          {
+            content: {
+              parts: [
+                {
+                  text: JSON.stringify({
+                    answer: "Check the official issuer information.",
+                    sourceIds: ["cca"],
+                  }),
+                },
+              ],
+            },
+          },
+        ],
+      }),
+      { status: 200 },
+    );
+  };
+
+  const result = await handler(
+    request({ messages: [{ role: "user", content: "Who issues a DSC?" }] }),
+  );
+  assert.equal(result.status, 200);
+  assert.equal(callCount, 2);
+  assert.equal((await result.json()).answer, "Check the official issuer information.");
 });
 
 test("chat client initializes and auto-opens only once per tab session", async () => {
@@ -175,27 +288,27 @@ test("chat client initializes and auto-opens only once per tab session", async (
 });
 
 test("uses a safe fallback when the model cannot cite an approved source", async () => {
+  process.env.NUMES_API_KEY = "numes-test-key";
   process.env.GEMINI_API_KEY = "test-key";
-  globalThis.fetch = async () =>
-    new Response(
+  let callCount = 0;
+  globalThis.fetch = async () => {
+    callCount += 1;
+    return new Response(
       JSON.stringify({
-        candidates: [
+        choices: [
           {
-            content: {
-              parts: [
-                {
-                  text: JSON.stringify({
-                    answer: "Unsupported content must not be shown.",
-                    sourceIds: [],
-                  }),
-                },
-              ],
+            message: {
+              content: JSON.stringify({
+                answer: "Unsupported content must not be shown.",
+                sourceIds: [],
+              }),
             },
           },
         ],
       }),
       { status: 200 },
     );
+  };
   const result = await handler(
     request({
       language: "en",
@@ -208,4 +321,5 @@ test("uses a safe fallback when the model cannot cite an approved source", async
       "I can’t verify this from the available trusted sources. Please check with the relevant portal or issuer, or ask us on WhatsApp.",
     sources: [],
   });
+  assert.equal(callCount, 1);
 });
