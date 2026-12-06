@@ -15,9 +15,15 @@ official records for current status and details.
 From this directory, run `SITE_URL=https://dscindia.example node scripts/build.mjs`
 to generate the static site in `dist/`; replace the example URL for a local
 preview. Then serve `dist/` with `python3 -m http.server 8000 --directory dist`.
-There are no third-party runtime or build dependencies. Run
-`node --test scripts/test-site.mjs` after a build to check canonical URLs,
-unique metadata, structured data, sitemap coverage and internal links.
+There are no third-party runtime or build dependencies. The quick order page at
+`order.html` is a static, deterministic price builder in plain JavaScript: the
+total updates from the selected product, provider, validity, token and quantity,
+then hands the exact selection to WhatsApp. `prices.js` is the canonical price
+catalog for that builder; the published tables on `dsc-price-in-india.html` must
+match it, and `scripts/test-site.mjs` fails if they drift. Run
+`node --test scripts/test-site.mjs scripts/test-chatbot.mjs` after a build to
+check canonical URLs, unique metadata, structured data, sitemap coverage,
+internal links, prices and chatbot behaviour.
 
 ## Deploy on Netlify
 
@@ -49,9 +55,12 @@ To suggest official pages with a question, add `GOOGLE_CSE_KEY` and `GOOGLE_CSE_
   unverified pricing, issuance, eligibility, turnaround or ranking claims.
 - The price page lists four providers' published GST-inclusive certificate rates
   checked on 6 December 2026, plus a ₹350 Precision or mToken and ₹100 all-India
-  courier. Re-check the linked provider pages and update the "checked on" date
-  before changing any figure. Bulk orders are quoted manually; do not invent a
-  bulk slab or discount.
+  courier. Re-check the linked provider pages and update `prices.js`, the price
+  table and the "checked on" date before changing any figure. Bulk orders are
+  quoted manually; do not invent a bulk slab or discount.
+- The order page does not take payment and does not collect identity data. It
+  only prepares a WhatsApp message. Keep it that way unless a properly reviewed
+  payment and privacy flow is added.
 - Publish only after reviewing the copy, Hindi translation and provider terms.
 
 ## Free discovery and updates

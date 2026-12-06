@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10233f">
+    <meta name="description" content="Build a DSC order: choose Class 3 signing, combo or DGFT, provider, validity, Precision or mToken, and quantity. See the GST-inclusive total instantly.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Build your DSC order and see the total | DSC India">
+    <meta property="og:description" content="Choose certificate, provider, validity and token. The GST-inclusive total updates instantly, then send the exact requirement on WhatsApp.">
+    <!-- SEO:PAGE -->
+    <title>Build your DSC order and see the total | DSC India</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./prices.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="DSC India home">
+        <span class="brand-mark" aria-hidden="true">DSC</span>
+        <span class="brand-name">DSC<span>India</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="./index.html#solutions">Choose by task</a>
+        <a href="./dsc-price-in-india.html">Price list</a>
+        <a href="./order.html" aria-current="page">Build order</a>
+        <a href="./index.html#guides">Guides</a>
+      </nav>
+      <div class="header-actions">
+        <button class="language-toggle" type="button" aria-label="Switch language to Hindi">हिन्दी</button>
+        <a class="button button-small button-outline" href="./index.html">Home</a>
+      </div>
+      <details class="mobile-menu">
+        <summary><span class="mobile-menu-icon" aria-hidden="true"></span><span>Menu</span></summary>
+        <nav aria-label="Mobile navigation">
+          <a href="./index.html#solutions">Choose by task</a>
+          <a href="./dsc-price-in-india.html">Price list</a>
+          <a href="./order.html" aria-current="page">Build order</a>
+          <a href="./index.html#guides">Guides</a>
+          <a href="./index.html#faq">FAQs</a>
+        </nav>
+      </details>
+    </header>
+
+    <main class="order-main" id="main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="./index.html">Home</a><span aria-hidden="true">/</span><span>Build order</span>
+      </nav>
+
+      <header class="order-hero">
+        <p class="eyebrow"><span class="eyebrow-dot"></span><span>Quick order · Prices include GST</span></p>
+        <h1>Build your DSC order and see the total</h1>
+        <p class="article-lede">Choose the certificate, provider, validity, token and quantity. The total updates immediately. We confirm availability and the final amount on WhatsApp before any payment.</p>
+        <p class="article-note">Published certificate prices were checked on 6 December 2026. Token ₹350. All-India courier ₹100 per order. DSC India is an enquiry and facilitation site, not a Certifying Authority.</p>
+      </header>
+
+      <form class="order-builder" data-price-calculator data-order-builder>
+        <div class="order-layout">
+          <div class="order-steps">
+            <fieldset class="order-step">
+              <legend class="order-step-legend"><span class="order-step-number">1</span>What do you need?</legend>
+              <div class="order-option-grid">
+                <label class="order-option">
+                  <input type="radio" name="order-product" value="signing" data-order-product checked>
+                  <span class="order-option-body">
+                    <strong>Class 3 signing</strong>
+                    <small>For portals that ask only for signing.</small>
+                    <b data-order-product-from="signing">from ₹890</b>
+                  </span>
+                </label>
+                <label class="order-option">
+                  <input type="radio" name="order-product" value="combo" data-order-product>
+                  <span class="order-option-body">
+                    <strong>Class 3 combo</strong>
+                    <small>Signing and encryption, where the portal asks for both.</small>
+                    <b data-order-product-from="combo">from ₹1,780</b>
+                  </span>
+                </label>
+                <label class="order-option">
+                  <input type="radio" name="order-product" value="dgft" data-order-product>
+                  <span class="order-option-body">
+                    <strong>DGFT certificate</strong>
+                    <small>For an IEC holder's import-export filings.</small>
+                    <b data-order-product-from="dgft">from ₹1,780</b>
+                  </span>
+                </label>
+              </div>
+              <p class="order-help">Not sure? <a class="inline-link" href="./index.html#choice-guide">Check the portal and signer first</a> or read <a class="inline-link" href="./class-3-signing-vs-combo-dsc.html">signing vs combo</a>.</p>
+            </fieldset>
+
+            <fieldset class="order-step">
+              <legend class="order-step-legend"><span class="order-step-number">2</span>Choose a provider</legend>
+              <div class="order-option-grid order-option-grid-compact">
+                <label class="order-option">
+                  <input type="radio" name="order-provider" value="SpeedSign" data-order-provider checked>
+                  <span class="order-option-body">
+                    <strong>SpeedSign</strong>
+                    <b data-order-provider-price="SpeedSign">₹990</b>
+                  </span>
+                </label>
+                <label class="order-option">
+                  <input type="radio" name="order-provider" value="PantaSign" data-order-provider>
+                  <span class="order-option-body">
+                    <strong>PantaSign</strong>
+                    <b data-order-provider-price="PantaSign">₹990</b>
+                  </span>
+                </label>
+                <label class="order-option">
+                  <input type="radio" name="order-provider" value="Care4Sign" data-order-provider>
+                  <span class="order-option-body">
+                    <strong>Care4Sign</strong>
+                    <b data-order-provider-price="Care4Sign">₹991</b>
+                  </span>
+                </label>
+                <label class="order-option">
+                  <input type="radio" name="order-provider" value="ProDigiSign" data-order-provider>
+                  <span class="order-option-body">
+                    <strong>ProDigiSign</strong>
+                    <b data-order-provider-price="ProDigiSign">₹890</b>
+                  </span>
+                </label>
+              </div>
+              <p class="order-help">All four are licensed Certifying Authorities or operate under one. <a class="inline-link" href="https://cca.gov.in/licensed_ca.html" target="_blank" rel="noopener noreferrer">Verify in the CCA directory ↗</a></p>
+            </fieldset>
+
+            <fieldset class="order-step">
+              <legend class="order-step-legend"><span class="order-step-number">3</span>Choose validity</legend>
+              <div class="order-option-grid order-option-grid-compact">
+                <label class="order-option">
+                  <input type="radio" name="order-validity" value="1" data-order-validity>
+                  <span class="order-option-body"><strong>1 year</strong><b data-order-validity-price="1">₹850</b></span>
+                </label>
+                <label class="order-option">
+                  <input type="radio" name="order-validity" value="2" data-order-validity checked>
+                  <span class="order-option-body"><strong>2 years</strong><b data-order-validity-price="2">₹990</b></span>
+                </label>
+                <label class="order-option">
+                  <input type="radio" name="order-validity" value="3" data-order-validity>
+                  <span class="order-option-body"><strong>3 years</strong><b data-order-validity-price="3">₹1,500</b></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="order-step">
+              <legend class="order-step-legend"><span class="order-step-number">4</span>Choose a token</legend>
+              <div class="order-option-grid">
+                <label class="order-option">
+                  <input type="radio" name="order-token" value="precision" data-order-token checked>
+                  <span class="order-option-body">
+                    <strong>Precision — ₹350</strong>
+                    <small>Includes the bulk PDF signing utility at no extra charge.</small>
+                  </span>
+                </label>
+                <label class="order-option">
+                  <input type="radio" name="order-token" value="mtoken" data-order-token>
+                  <span class="order-option-body">
+                    <strong>mToken — ₹350</strong>
+                    <small>Standard token and driver.</small>
+                  </span>
+                </label>
+                <label class="order-option">
+                  <input type="radio" name="order-token" value="own" data-order-token>
+                  <span class="order-option-body">
+                    <strong>I have my own token</strong>
+                    <small>No token charge. Confirm it is compatible first.</small>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="order-quantity">
+              <div>
+                <span class="order-quantity-label">5 · Quantity</span>
+                <p class="order-help">10 or more certificates need a bulk rate. The dialog opens automatically.</p>
+              </div>
+              <div class="order-stepper">
+                <button type="button" data-order-quantity-step="-1" aria-label="Decrease quantity">−</button>
+                <input type="number" inputmode="numeric" min="1" max="50" value="1" data-price-quantity aria-label="Certificate quantity">
+                <button type="button" data-order-quantity-step="1" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+
+            <div class="order-native" hidden>
+              <select data-price-provider aria-hidden="true" tabindex="-1">
+                <option value="SpeedSign">SpeedSign</option>
+                <option value="PantaSign">PantaSign</option>
+                <option value="Care4Sign">Care4Sign</option>
+                <option value="ProDigiSign">ProDigiSign</option>
+              </select>
+              <select data-price-product-select aria-hidden="true" tabindex="-1">
+                <option value="signing">Class 3 signing</option>
+                <option value="combo">Class 3 combo</option>
+                <option value="dgft">DGFT certificate</option>
+              </select>
+              <select data-price-validity aria-hidden="true" tabindex="-1">
+                <option value="1">1 year</option>
+                <option value="2" selected>2 years</option>
+                <option value="3">3 years</option>
+              </select>
+              <select data-price-token aria-hidden="true" tabindex="-1">
+                <option value="precision" data-price="350">Precision</option>
+                <option value="mtoken" data-price="350">mToken</option>
+                <option value="own" data-price="0">I have my own token</option>
+              </select>
+            </div>
+          </div>
+
+          <aside class="order-summary" aria-label="Order summary">
+            <p class="eyebrow"><span class="eyebrow-dot"></span><span>Your selection</span></p>
+            <h2 data-order-summary-title>1 × SpeedSign Class 3 signing, 2 years</h2>
+            <p class="order-summary-meta">Certificate price includes GST. Token is charged per certificate; courier is charged once per order.</p>
+            <p class="price-total"><span>Estimated total</span><strong data-price-total>₹0</strong></p>
+            <ul class="price-breakdown" data-price-breakdown></ul>
+            <p class="price-calculator-note" data-price-note></p>
+            <div class="price-calculator-actions">
+              <a class="button button-primary" href="#" data-price-whatsapp target="_blank" rel="noopener noreferrer">Order on WhatsApp <span aria-hidden="true">↗</span></a>
+              <button type="button" class="text-link" data-order-copy>Copy quote</button>
+            </div>
+            <p class="order-summary-foot">No payment is taken on this page. We confirm availability, the token model and the final amount first.</p>
+          </aside>
+        </div>
+      </form>
+
+      <section class="order-next">
+        <div class="section-heading">
+          <div class="section-kicker"><span>01</span><span>What happens next</span></div>
+          <h2>From selection to the issuer's own application.</h2>
+        </div>
+        <ol class="order-steps-list">
+          <li><strong>Send the selection.</strong> WhatsApp opens with the provider, product, validity, token, quantity and estimated total already written.</li>
+          <li><strong>We confirm the details.</strong> Availability, the current amount, the token model and delivery are checked before you pay.</li>
+          <li><strong>Complete the issuer's process.</strong> Identity verification, documents and certificate download happen through the selected Certifying Authority's official process.</li>
+        </ol>
+      </section>
+
+      <section class="order-notes">
+        <h2>What this total does not include</h2>
+        <ul>
+          <li>Foreign-national and document-signer certificates. Ask for a separate quote.</li>
+          <li>Personal assistance, video-KYC help or portal setup, if you ask for it.</li>
+          <li>Any fee charged by a portal, consultant or third party.</li>
+          <li>Replacement tokens, out-of-India delivery or urgent dispatch.</li>
+        </ul>
+        <p>For 10 or more certificates, the final rate depends on quantity, token choice and delivery location. The displayed bulk figure is indicative until we confirm it.</p>
+        <p><a class="inline-link" href="./dsc-price-in-india.html">See the full provider-wise price list and the notes on how each price was checked</a>.</p>
+      </section>
+
+      <aside class="article-callout">
+        <h2>Need a written quote for the exact requirement?</h2>
+        <p>Tell us the portal, signer, provider and validity. Do not send PAN, Aadhaar numbers, OTPs, KYC PINs, passwords, private keys or document images in chat.</p>
+        <a class="button button-primary" href="https://wa.me/917388288022?text=Hello%2C%20please%20share%20a%20DSC%20quote.%20My%20portal%2C%20provider%20and%20validity%20are%3A%20" target="_blank" rel="noopener noreferrer">Ask on WhatsApp <span aria-hidden="true">↗</span></a>
+      </aside>
+
+      <nav class="related-guides" aria-label="Related guides">
+        <h2>Related guides</h2>
+        <ul>
+          <li><a href="./dsc-price-in-india.html">Full DSC price list</a></li>
+          <li><a href="./class-3-signing-vs-combo-dsc.html">Signing vs combo</a></li>
+          <li><a href="./usb-token-for-dsc.html">USB token compatibility</a></li>
+          <li><a href="./documents-required-for-dsc.html">Documents required</a></li>
+          <li><a href="./dsc-renewal.html">Renewal checklist</a></li>
+        </ul>
+      </nav>
+
+      <dialog class="bulk-dialog" data-bulk-dialog aria-labelledby="bulk-title">
+        <form method="dialog" class="bulk-dialog-close"><button type="submit" aria-label="Close bulk enquiry">×</button></form>
+        <p class="eyebrow"><span class="eyebrow-dot"></span><span>Bulk DSC</span></p>
+        <h2 id="bulk-title">Get bulk certificate rates</h2>
+        <p data-bulk-copy>Tell us how many certificates you need, the provider, product and validity. We will confirm a bulk rate and delivery plan. Precision tokens include the bulk PDF signing utility at no extra charge.</p>
+        <a class="button button-primary" href="#" data-bulk-whatsapp target="_blank" rel="noopener noreferrer">Ask for bulk rates on WhatsApp <span aria-hidden="true">↗</span></a>
+        <p class="bulk-dialog-note">Do not send PAN, Aadhaar numbers, OTPs, KYC PINs, passwords or document images in chat.</p>
+      </dialog>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="brand brand-footer" href="./index.html"><span class="brand-mark" aria-hidden="true">DSC</span><span class="brand-name">DSC<span>India</span></span></a>
+        <p>OFA Business Solutions</p>
+        <a class="footer-whatsapp" href="https://wa.me/917388288022?text=Hello%2C%20I%20have%20a%20question%20about%20a%20Digital%20Signature%20Certificate." target="_blank" rel="noopener noreferrer">+91 73882 88022 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> DSC India · OFA Business Solutions</span><a href="./about.html">About</a><a href="./contact.html">Contact</a><a href="./index.html">Home</a></div>
+    </footer>
+  </body>
+</html>

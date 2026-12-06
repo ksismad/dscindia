@@ -190,6 +190,12 @@ const pages = [
     extraRecords: priceProducts,
   },
   {
+    name: "order.html",
+    route: "/order.html",
+    title: "Build your DSC order and see the total | DSC India",
+    schemaType: "WebPage",
+  },
+  {
     name: "dsc-renewal.html",
     route: "/dsc-renewal.html",
     title: "DSC renewal in India: a safe checklist | DSC India",
@@ -410,6 +416,7 @@ for (const page of pages) {
 for (const name of [
   "styles.css",
   "app.js",
+  "prices.js",
   "chatbot.js",
   "favicon.svg",
   "og-image.png",

@@ -513,23 +513,41 @@ if (priceCalculator) {
     maximumFractionDigits: 0,
   });
   let wasBulk = false;
+  let lastQuote = "";
+  const orderBuilder = priceCalculator.hasAttribute("data-order-builder")
+    ? priceCalculator
+    : null;
+  const courierRate = Number(globalThis.DSC_PRICES?.courier ?? 100);
 
   const selectedText = (select) =>
     select.selectedOptions[0]?.textContent.trim().replace(/\s+—.*$/, "") ?? "";
   const quantity = () =>
     Math.max(1, Math.min(50, Math.trunc(Number(quantityInput.value) || 1)));
-  const certificatePrice = () => {
+  const priceFor = (
+    provider = providerSelect.value,
+    product = productSelect.value,
+    validity = validitySelect.value,
+  ) => {
+    const catalog = globalThis.DSC_PRICES;
+    if (catalog?.products) {
+      const productData = catalog.products.find((item) => item.id === product);
+      const row = productData?.prices?.[provider];
+      return Number(row?.[Number(validity) - 1] || 0);
+    }
     const table = document.querySelector(
-      `table[data-price-product="${productSelect.value}"]`,
+      `table[data-price-product="${product}"]`,
     );
     const cell = table?.querySelector(
-      `tr[data-provider="${providerSelect.value}"] td[data-validity="${validitySelect.value}"]`,
+      `tr[data-provider="${provider}"] td[data-validity="${validity}"]`,
     );
     return Number(cell?.dataset.price || 0);
   };
+  const certificatePrice = () => priceFor();
   const summary = () => {
     const qty = quantity();
-    const tokenPrice = Number(tokenSelect.value) || 0;
+    const tokenPrice =
+      Number(tokenSelect.selectedOptions[0]?.dataset.price ?? tokenSelect.value) ||
+      0;
     const tokenLabel = selectedText(tokenSelect);
     const precisionToken = tokenPrice > 0 && tokenLabel === "Precision";
     const productLabel = selectedText(productSelect);
@@ -537,7 +555,7 @@ if (priceCalculator) {
     const certificate = certificatePrice() * qty;
     const tokens = tokenPrice * qty;
     const bulk = qty >= 10;
-    const courier = bulk ? 0 : 100;
+    const courier = bulk ? 0 : courierRate;
     return {
       qty,
       tokenPrice,
@@ -601,6 +619,7 @@ if (priceCalculator) {
     const message = data.bulk
       ? `Hello, I need bulk DSC rates for ${data.qty} certificates: ${providerSelect.value}, ${data.productLabel}, ${data.validityLabel}, ${tokenText}. Please share bulk pricing and delivery.`
       : `Hello, I would like a quote for ${data.qty} × ${providerSelect.value} ${data.productLabel}, ${data.validityLabel}, ${tokenText}, with all-India courier. Estimated total ${currency.format(data.total)}. Please confirm availability.`;
+    lastQuote = message;
     whatsappLink.href = `https://wa.me/917388288022?text=${encodeURIComponent(message)}`;
     if (bulkCopy) {
       bulkCopy.textContent = `You selected ${data.qty} × ${providerSelect.value} ${data.productLabel}, ${data.validityLabel}. Bulk rates depend on quantity, token choice and delivery location.${data.precisionToken ? " Precision tokens include the bulk PDF signing utility at no extra charge." : ""} Share the requirement and we will confirm the rate.`;
@@ -610,9 +629,80 @@ if (priceCalculator) {
         `Hello, I need bulk DSC rates for ${data.qty} certificates: ${providerSelect.value}, ${data.productLabel}, ${data.validityLabel}, ${tokenText}. Please share bulk pricing and delivery.`,
       )}`;
     }
+    if (orderBuilder) updateOrderCards();
     if (data.bulk && !wasBulk) openBulk();
     wasBulk = data.bulk;
   };
+
+  function updateOrderCards() {
+    orderBuilder.querySelectorAll("[data-order-provider-price]").forEach((node) => {
+      node.textContent = currency.format(priceFor(node.dataset.orderProviderPrice));
+    });
+    orderBuilder.querySelectorAll("[data-order-validity-price]").forEach((node) => {
+      node.textContent = currency.format(
+        priceFor(
+          providerSelect.value,
+          productSelect.value,
+          node.dataset.orderValidityPrice,
+        ),
+      );
+    });
+    const providerIds = [...providerSelect.options].map((option) => option.value);
+    orderBuilder.querySelectorAll("[data-order-product-from]").forEach((node) => {
+      const prices = providerIds
+        .map((provider) =>
+          priceFor(provider, node.dataset.orderProductFrom, validitySelect.value),
+        )
+        .filter((value) => value > 0);
+      node.textContent = prices.length
+        ? `from ${currency.format(Math.min(...prices))}`
+        : "";
+    });
+    const summaryTitle = orderBuilder.querySelector("[data-order-summary-title]");
+    if (summaryTitle) {
+      summaryTitle.textContent = `${quantity()} × ${providerSelect.value} ${selectedText(productSelect)}, ${selectedText(validitySelect)}`;
+    }
+  }
+
+  if (orderBuilder) {
+    const groups = [
+      ["[data-order-product]", productSelect],
+      ["[data-order-provider]", providerSelect],
+      ["[data-order-validity]", validitySelect],
+      ["[data-order-token]", tokenSelect],
+    ];
+    for (const [selector, select] of groups) {
+      const checked = orderBuilder.querySelector(`${selector}:checked`);
+      if (checked) select.value = checked.value;
+      orderBuilder.querySelectorAll(selector).forEach((radio) => {
+        radio.addEventListener("change", () => {
+          if (!radio.checked) return;
+          select.value = radio.value;
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+      });
+    }
+    orderBuilder.querySelectorAll("[data-order-quantity-step]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const next = quantity() + Number(button.dataset.orderQuantityStep || 0);
+        quantityInput.value = String(Math.max(1, Math.min(50, next)));
+        quantityInput.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    });
+    const copyButton = orderBuilder.querySelector("[data-order-copy]");
+    copyButton?.addEventListener("click", async () => {
+      if (!navigator.clipboard?.writeText || !lastQuote) return;
+      try {
+        await navigator.clipboard.writeText(lastQuote);
+        copyButton.textContent = "Quote copied";
+        window.setTimeout(() => {
+          copyButton.textContent = "Copy quote";
+        }, 2000);
+      } catch {
+        copyButton.textContent = "Copy unavailable";
+      }
+    });
+  }
 
   function openBulk() {
     if (!bulkDialog || bulkDialog.open) return;
@@ -622,6 +712,7 @@ if (priceCalculator) {
 
   priceCalculator.addEventListener("input", update);
   priceCalculator.addEventListener("change", update);
+  priceCalculator.addEventListener("submit", (event) => event.preventDefault());
   quantityInput.addEventListener("change", () => {
     quantityInput.value = String(quantity());
     update();

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
+import { createRequire } from "node:module";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -23,6 +24,7 @@ const documents = new Map(
   ),
 );
 const sitemap = await readFile(path.join(output, "sitemap.xml"), "utf8");
+const priceData = createRequire(import.meta.url)("../prices.js");
 
 const pageUrl = (name) =>
   name === "index.html" ? `${origin}/` : `${origin}/${name}`;
@@ -47,6 +49,7 @@ test("the branded 404 page stays out of search and links to useful pages", () =>
   assert.match(html, /<meta name="robots" content="noindex,follow">/);
   assert.match(html, /<h1[^>]*>That page is not here<\/h1>/);
   for (const href of [
+    "order.html",
     "dsc-price-in-india.html",
     "class-3-dsc.html",
     "dsc-for-e-tender.html",
@@ -185,5 +188,89 @@ test("every page carries a social share image and Twitter card", () => {
     [...documents.values()].filter((html) => html.match(/property="og:image"/g)?.length > 1).length,
     0,
     "no duplicate og:image tags",
+  );
+});
+
+
+test("the quick order page builds a deterministic total from visible choices", async () => {
+  const page = documents.get("order.html");
+  assert.match(page, /data-order-builder/);
+  assert.match(page, /data-price-calculator/);
+  assert.match(page, /data-price-total/);
+  assert.match(page, /data-price-whatsapp/);
+  assert.match(page, /data-order-copy/);
+  for (const value of ["signing", "combo", "dgft"]) {
+    assert.match(page, new RegExp(`name="order-product" value="${value}"`));
+  }
+  for (const provider of ["SpeedSign", "PantaSign", "Care4Sign", "ProDigiSign"]) {
+    assert.match(page, new RegExp(`name="order-provider" value="${provider}"`));
+  }
+  for (const value of ["1", "2", "3"]) {
+    assert.match(page, new RegExp(`name="order-validity" value="${value}"`));
+  }
+  for (const value of ["precision", "mtoken", "own"]) {
+    assert.match(page, new RegExp(`name="order-token" value="${value}"`));
+  }
+  assert.match(page, /data-order-quantity-step="-1"/);
+  assert.match(page, /data-order-quantity-step="1"/);
+  assert.match(page, /Bulk PDF signing utility at no extra charge/i);
+  assert.match(page, /No payment is taken on this page/i);
+  assert.ok(assets.has("prices.js"), "price catalog is copied");
+  const app = await readFile(path.join(root, "app.js"), "utf8");
+  assert.match(app, /\[data-order-product\]/);
+  assert.match(app, /globalThis\.DSC_PRICES/);
+  assert.match(app, /bulkDialog\.open/);
+});
+
+test("the price catalog matches every published table and the token charges", () => {
+  const page = documents.get("dsc-price-in-india.html");
+  for (const product of priceData.products) {
+    const table = page.match(
+      new RegExp(`<table[^>]*data-price-product="${product.id}"[\\s\\S]*?</table>`),
+    )?.[0];
+    assert.ok(table, `${product.id}: table`);
+    for (const provider of priceData.providers) {
+      const row = table.match(
+        new RegExp(`<tr data-provider="${provider.id}"[\\s\\S]*?</tr>`),
+      )?.[0];
+      assert.ok(row, `${product.id}/${provider.id}: row`);
+      const published = [...row.matchAll(/data-validity="(\d)" data-price="(\d+)"/g)].map(
+        ([, validity, price]) => [Number(validity), Number(price)],
+      );
+      assert.deepEqual(
+        published,
+        product.prices[provider.id].map((price, index) => [index + 1, price]),
+        `${product.id}/${provider.id}: three prices match prices.js`,
+      );
+    }
+  }
+  const pageText = documents.get("dsc-price-in-india.html");
+  for (const token of priceData.tokens) {
+    if (token.price > 0) assert.match(pageText, new RegExp(`₹${token.price}`));
+  }
+  assert.equal(priceData.courier, 100);
+  assert.match(pageText, /₹100/);
+  assert.match(documents.get("order.html"), /₹350/);
+});
+
+test("the homepage shows a quick price check wired to the shared catalog", () => {
+  const page = documents.get("index.html");
+  assert.match(page, /class="quick-price-section"/);
+  assert.match(page, /data-price-calculator/);
+  assert.match(page, /data-price-product-select/);
+  assert.match(page, /data-price-provider/);
+  assert.match(page, /data-price-validity/);
+  assert.match(page, /data-price-token/);
+  assert.match(page, /data-price-quantity/);
+  assert.match(page, /data-price-total/);
+  assert.match(page, /data-price-whatsapp/);
+  assert.match(page, /Precision token includes the bulk PDF signing utility/);
+  const pricesAt = page.indexOf('<script src="./prices.js"');
+  const appAt = page.indexOf('<script src="./app.js"');
+  assert.ok(pricesAt > -1 && appAt > pricesAt, "prices.js loads before app.js");
+  const defaultTotal = priceData.products[0].prices.ProDigiSign[1] + 350 + priceData.courier;
+  assert.ok(
+    page.includes(`>₹${defaultTotal.toLocaleString("en-IN")}<`),
+    `initial total should be ₹${defaultTotal}`,
   );
 });

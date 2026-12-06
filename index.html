@@ -14,6 +14,7 @@
     <title>Digital Signature Certificate (DSC) in India | DSC India</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./styles.css">
+    <script src="./prices.js" defer></script>
     <script src="./app.js" defer></script>
   </head>
   <body>
@@ -25,18 +26,20 @@
       </a>
       <nav class="main-nav" aria-label="Main navigation">
       <a href="#solutions" data-en="Choose by task" data-hi="काम के अनुसार चुनें">Choose by task</a>
+      <a href="./order.html" data-en="Build order" data-hi="ऑर्डर बनाएँ">Build order</a>
       <a href="#quote-checklist" data-en="Compare a quote" data-hi="कोटेशन की तुलना">Compare a quote</a>
       <a href="#providers" data-en="Providers" data-hi="प्रदाता">Providers</a>
       <a href="#guides" data-en="Guides" data-hi="गाइड">Guides</a>
       </nav>
       <div class="header-actions">
         <button class="language-toggle" type="button" aria-label="Switch language to Hindi">हिन्दी</button>
-      <a class="button button-small button-primary" href="#choice-guide" data-en="Find my next step" data-hi="अगला कदम चुनें">Find my next step</a>
+      <a class="button button-small button-primary" href="./order.html" data-en="Build order" data-hi="ऑर्डर बनाएँ">Build order</a>
       </div>
       <details class="mobile-menu">
       <summary><span class="mobile-menu-icon" aria-hidden="true"></span><span data-en="Menu" data-hi="मेन्यू">Menu</span></summary>
       <nav aria-label="Mobile navigation">
         <a href="#solutions" data-en="Choose by task" data-hi="काम के अनुसार चुनें">Choose by task</a>
+        <a href="./order.html" data-en="Build order" data-hi="ऑर्डर बनाएँ">Build order</a>
         <a href="#choice-guide" data-en="Find my next step" data-hi="अगला कदम चुनें">Find my next step</a>
         <a href="#quote-checklist" data-en="Compare a quote" data-hi="कोटेशन की तुलना">Compare a quote</a>
         <a href="#providers" data-en="Providers" data-hi="प्रदाता">Providers</a>
@@ -53,10 +56,11 @@
           <h1 data-en="A DSC for your task. <em>Clear checks before you apply.</em>" data-hi="आपके काम के लिए DSC. <em>आवेदन से पहले साफ़ जांच।</em>">A DSC for your task. <em>Clear checks before you apply.</em></h1>
           <p class="hero-intro" data-en="Start with the portal and the person who will sign—not a product guess. We’ll help you compare current options from four listed providers and understand what to confirm next." data-hi="उत्पाद का अनुमान लगाने के बजाय portal और हस्ताक्षर करने वाले व्यक्ति से शुरुआत करें। हम चार सूचीबद्ध प्रदाताओं के मौजूदा विकल्पों की तुलना और अगले कदम समझने में मदद करेंगे।">Start with the portal and the person who will sign—not a product guess. We’ll help you compare current options from four listed providers and understand what to confirm next.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#choice-guide">
-              <span data-en="Find my next step" data-hi="अगला कदम चुनें">Find my next step</span><span aria-hidden="true">↓</span>
+            <a class="button button-primary" href="./order.html">
+              <span data-en="Build your order" data-hi="अपना ऑर्डर बनाएँ">Build your order</span><span aria-hidden="true">↗</span>
             </a>
-            <a class="text-link" href="./dsc-price-in-india.html"><span data-en="See provider-wise prices" data-hi="प्रदाता-वार कीमतें देखें">See provider-wise prices</span><span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#choice-guide"><span data-en="Not sure? Find my next step" data-hi="तय नहीं? अगला कदम चुनें">Not sure? Find my next step</span><span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="./dsc-price-in-india.html"><span data-en="See all provider prices" data-hi="सभी प्रदाता कीमतें देखें">See all provider prices</span><span aria-hidden="true">↗</span></a>
           </div>
           <div class="hero-trust" aria-label="Enquiry details">
             <span><i aria-hidden="true">✓</i><span data-en="No PAN, PIN or OTP in chat" data-hi="चैट में PAN, PIN या OTP नहीं">No PAN, PIN or OTP in chat</span></span>
@@ -80,6 +84,72 @@
         <div class="hero-bottom">
           <a class="hero-provider-link" href="#providers" data-en="Enquire about options from" data-hi="इनके विकल्पों के बारे में पूछें">Enquire about options from</a>
           <div class="provider-ribbon" aria-label="Our providers"><span>SpeedSign</span><span>PantaSign</span><span>Care4Sign</span><span>ProDigiSign</span></div>
+        </div>
+      </section>
+
+      <section class="quick-price-section" aria-labelledby="quick-price-title">
+        <div class="quick-price-card">
+          <div class="quick-price-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span><span data-en="Quick price check · GST included" data-hi="तुरंत कीमत · GST सहित">Quick price check · GST included</span></p>
+            <h2 id="quick-price-title" data-en="Pick the certificate. See the total." data-hi="प्रमाणपत्र चुनें। कुल देखें।">Pick the certificate. See the total.</h2>
+            <p data-en="Choose the product, provider, validity and token. The estimate updates immediately, then WhatsApp opens with the exact selection. We confirm availability and the final amount before you pay." data-hi="उत्पाद, प्रदाता, वैधता और टोकन चुनें। अनुमान तुरंत बदलता है, फिर WhatsApp में पूरी जानकारी भर जाती है। भुगतान से पहले हम उपलब्धता और अंतिम राशि की पुष्टि करते हैं।">Choose the product, provider, validity and token. The estimate updates immediately, then WhatsApp opens with the exact selection. We confirm availability and the final amount before you pay.</p>
+            <ul class="quick-price-points">
+              <li data-en="Certificate rates include GST" data-hi="प्रमाणपत्र दरें GST सहित">Certificate rates include GST</li>
+              <li data-en="Precision token includes the bulk PDF signing utility" data-hi="Precision टोकन में बल्क PDF साइनिंग utility शामिल">Precision token includes the bulk PDF signing utility</li>
+              <li data-en="No payment and no identity documents on this site" data-hi="इस साइट पर भुगतान या पहचान दस्तावेज़ नहीं">No payment and no identity documents on this site</li>
+            </ul>
+            <a class="text-link" href="./order.html"><span data-en="Open the full order builder" data-hi="पूरा ऑर्डर बिल्डर खोलें">Open the full order builder</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <form class="quick-price-controls" data-price-calculator>
+            <div class="quick-price-grid">
+              <label class="quick-price-field">
+                <span data-en="Certificate" data-hi="प्रमाणपत्र">Certificate</span>
+                <select data-price-product-select>
+                  <option value="signing" data-en="Class 3 signing" data-hi="Class 3 साइनिंग">Class 3 signing</option>
+                  <option value="combo" data-en="Class 3 combo" data-hi="Class 3 कॉम्बो">Class 3 combo</option>
+                  <option value="dgft" data-en="DGFT certificate" data-hi="DGFT प्रमाणपत्र">DGFT certificate</option>
+                </select>
+              </label>
+              <label class="quick-price-field">
+                <span data-en="Provider" data-hi="प्रदाता">Provider</span>
+                <select data-price-provider>
+                  <option value="SpeedSign">SpeedSign</option>
+                  <option value="PantaSign">PantaSign</option>
+                  <option value="Care4Sign">Care4Sign</option>
+                  <option value="ProDigiSign" selected>ProDigiSign</option>
+                </select>
+              </label>
+              <label class="quick-price-field">
+                <span data-en="Validity" data-hi="वैधता">Validity</span>
+                <select data-price-validity>
+                  <option value="1">1 year</option>
+                  <option value="2" selected>2 years</option>
+                  <option value="3">3 years</option>
+                </select>
+              </label>
+              <label class="quick-price-field">
+                <span data-en="Token" data-hi="टोकन">Token</span>
+                <select data-price-token>
+                  <option value="precision" data-price="350" selected>Precision — ₹350</option>
+                  <option value="mtoken" data-price="350">mToken — ₹350</option>
+                  <option value="own" data-price="0">I have my own token</option>
+                </select>
+              </label>
+              <label class="quick-price-field">
+                <span data-en="Quantity" data-hi="संख्या">Quantity</span>
+                <input type="number" inputmode="numeric" min="1" max="50" value="1" data-price-quantity aria-label="Certificate quantity">
+              </label>
+            </div>
+            <div class="quick-price-result">
+              <div>
+                <span data-en="Estimated total" data-hi="अनुमानित कुल">Estimated total</span>
+                <strong data-price-total>₹1,340</strong>
+              </div>
+              <ul class="price-breakdown" data-price-breakdown></ul>
+            </div>
+            <p class="price-calculator-note" data-price-note></p>
+            <a class="button button-primary quick-price-cta" href="#" data-price-whatsapp target="_blank" rel="noopener noreferrer"><span data-en="Send this selection on WhatsApp" data-hi="यह चयन WhatsApp पर भेजें">Send this selection on WhatsApp</span><span aria-hidden="true">↗</span></a>
+          </form>
         </div>
       </section>
 
@@ -214,7 +284,7 @@
             <div class="section-kicker section-kicker-light"><span>05</span><span data-en="A smarter way to compare" data-hi="तुलना करने का बेहतर तरीका">A smarter way to compare</span></div>
             <h2 id="quote-title" data-en="Compare the full quote—not just the first number." data-hi="पूरे कोटेशन की तुलना करें—सिर्फ पहली कीमत नहीं।">Compare the full quote—not just the first number.</h2>
             <p data-en="Prices and availability change. Ask for the same details from each provider, then compare like for like before you decide." data-hi="कीमत और उपलब्धता बदल सकती है। निर्णय से पहले हर प्रदाता से एक जैसी जानकारी मांगें और समान विकल्पों की तुलना करें।">Prices and availability change. Ask for the same details from each provider, then compare like for like before you decide.</p>
-            <a class="button button-light" href="./dsc-price-in-india.html"><span data-en="See provider-wise prices and token charges" data-hi="प्रदाता-वार कीमतें और टोकन शुल्क देखें">See provider-wise prices and token charges</span><span aria-hidden="true">↗</span></a>
+            <a class="button button-light" href="./order.html"><span data-en="Build your order and see the total" data-hi="अपना ऑर्डर बनाएँ और कुल देखें">Build your order and see the total</span><span aria-hidden="true">↗</span></a>
           </div>
           <div class="quote-checklist">
             <h3 data-en="Ask every provider to confirm" data-hi="हर प्रदाता से पुष्टि करें">Ask every provider to confirm</h3>

@@ -21,6 +21,7 @@
     <title>DSC price list 2026: provider-wise rates incl. GST | DSC India</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./styles.css">
+    <script src="./prices.js" defer></script>
     <script src="./app.js" defer></script>
   </head>
   <body>
@@ -59,6 +60,7 @@
           <h1>DSC price list: provider-wise rates including GST</h1>
           <p class="article-lede">Certificate prices for SpeedSign, PantaSign, Care4Sign and ProDigiSign, shown without a USB token. Add a Precision or mToken at ₹350 and ₹100 all-India courier.</p>
           <p class="article-note">Certificate prices include GST. Confirm availability and the current total before paying. DSC India is an enquiry and facilitation site, not a Certifying Authority.</p>
+          <p><a class="button button-primary" href="./order.html">Build your order and see the total <span aria-hidden="true">↗</span></a></p>
         </header>
         <div class="article-content">
           <section>
@@ -169,9 +171,9 @@
                 </label>
                 <label>Token
                   <select data-price-token>
-                    <option value="350">Precision — ₹350</option>
-                    <option value="350">mToken — ₹350</option>
-                    <option value="0">I have my own token</option>
+                    <option value="precision" data-price="350">Precision — ₹350</option>
+                    <option value="mtoken" data-price="350">mToken — ₹350</option>
+                    <option value="own" data-price="0">I have my own token</option>
                   </select>
                 </label>
                 <label>Quantity
@@ -232,6 +234,7 @@
           <nav class="related-guides" aria-label="Related guides">
             <h2>Related guides</h2>
             <ul>
+              <li><a href="./order.html">Build your DSC order</a></li>
               <li><a href="./class-3-dsc.html">Class 3 DSC options</a></li>
               <li><a href="./class-3-signing-vs-combo-dsc.html">Signing vs combo</a></li>
               <li><a href="./usb-token-for-dsc.html">USB token compatibility</a></li>
