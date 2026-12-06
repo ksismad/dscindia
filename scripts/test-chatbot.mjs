@@ -73,12 +73,18 @@ test("uses Numes first and returns only allowlisted sources", async () => {
     const body = JSON.parse(options.body);
     assert.equal(body.model, "deepseek/deepseek-v4.1-flash:free");
     assert.equal(body.messages[0].role, "system");
+    assert.match(body.messages[0].content, /valid JSON object/);
+    assert.deepEqual(body.response_format, { type: "json_object" });
     const generated = {
       answer: "Check the portal instructions and issuer before choosing.",
       sourceIds: ["tender", "https://untrusted.example", "cca", "price", "filing"],
     };
     return new Response(
-      JSON.stringify({ choices: [{ message: { content: JSON.stringify(generated) } }] }),
+      JSON.stringify({
+        model: "deepseek/deepseek-v4.1-flash:free",
+        provider: "Numes Test Endpoint",
+        choices: [{ message: { content: JSON.stringify(generated) } }],
+      }),
       { status: 200, headers: { "content-type": "application/json" } },
     );
   };
@@ -87,6 +93,8 @@ test("uses Numes first and returns only allowlisted sources", async () => {
   );
   assert.equal(result.status, 200);
   assert.equal(result.headers.get("x-dsc-ai-provider"), "numes");
+  assert.equal(result.headers.get("x-dsc-ai-model"), "deepseek/deepseek-v4.1-flash:free");
+  assert.equal(result.headers.get("x-dsc-ai-upstream-provider"), "Numes Test Endpoint");
   assert.equal(sentApiKey, "Bearer numes-test-key");
   assert.equal(callCount, 1);
   assert.deepEqual(await result.json(), {
@@ -148,6 +156,7 @@ test("falls back to Gemini when Numes is unavailable", async () => {
   );
   assert.equal(result.status, 200);
   assert.equal(result.headers.get("x-dsc-ai-provider"), "gemini");
+  assert.equal(result.headers.get("x-dsc-ai-model"), null);
   assert.deepEqual(calls, [
     "https://api.numes.ai/api/v1/chat/completions",
     "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
