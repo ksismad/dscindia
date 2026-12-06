@@ -34,7 +34,9 @@ sizes, uses a fixed source catalog, and does not store conversation transcripts.
 After adding or rotating the variable, trigger a new production deploy for the
 function to receive it. Gemini usage is quota-limited; unlimited use is not
 available. Visitor messages are sent to Google Gemini, as explained in the
-privacy notice.
+privacy notice. The bilingual widget offers common DSC questions and opens
+automatically once after eight seconds per browser tab session; visitors can
+close it and reopen it from the launcher.
 
 ## Before publishing
 

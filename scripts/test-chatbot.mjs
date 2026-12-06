@@ -101,7 +101,7 @@ test("returns only allowlisted sources from a structured Gemini response", async
   });
 });
 
-test("chat client initializes alongside the existing site script", async () => {
+test("chat client initializes and auto-opens only once per tab session", async () => {
   class MockElement {
     constructor() {
       this.children = [];
@@ -123,27 +123,55 @@ test("chat client initializes alongside the existing site script", async () => {
 
     focus() {}
 
+    remove() {}
+
     get childElementCount() {
       return this.children.length;
     }
   }
 
-  const body = new MockElement();
-  const document = {
-    body,
-    documentElement: { lang: "en" },
-    createElement: () => new MockElement(),
-    getElementById: (id) => (id === "year" ? new MockElement() : null),
-    querySelectorAll: () => [],
-    querySelector: (selector) => (selector === ".language-toggle" ? new MockElement() : null),
-  };
-  const context = vm.createContext({ document, URL });
   const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
   const client = await readFile(new URL("../chatbot.js", import.meta.url), "utf8");
 
-  vm.runInContext(app, context);
-  vm.runInContext(client, context);
-  assert.equal(body.children.length, 1);
+  function makePage(sessionValues) {
+    class PageElement extends MockElement {}
+    const body = new PageElement();
+    const timers = [];
+    const languageButton = new PageElement();
+    const document = {
+      body,
+      documentElement: { lang: "en" },
+      createElement: () => new PageElement(),
+      getElementById: (id) => (id === "year" ? new PageElement() : null),
+      querySelectorAll: () => [],
+      querySelector: (selector) => (selector === ".language-toggle" ? languageButton : null),
+    };
+    const window = {
+      sessionStorage: {
+        getItem: (key) => sessionValues.get(key) ?? null,
+        setItem: (key, value) => sessionValues.set(key, value),
+      },
+      setTimeout: (callback, delay) => timers.push({ callback, delay }),
+    };
+    const context = vm.createContext({ document, URL, window });
+    vm.runInContext(app, context);
+    vm.runInContext(client, context);
+    return { body, timers };
+  }
+
+  const sessionValues = new Map();
+  const firstPage = makePage(sessionValues);
+  assert.equal(firstPage.body.children.length, 1);
+  const panel = firstPage.body.children[0].children[1];
+  assert.equal(panel.hidden, true);
+  assert.equal(firstPage.timers.length, 1);
+  assert.equal(firstPage.timers[0].delay, 8000);
+  firstPage.timers[0].callback();
+  assert.equal(panel.hidden, false);
+  assert.equal(sessionValues.get("dsc-chat-welcomed"), "1");
+
+  const nextPage = makePage(sessionValues);
+  assert.equal(nextPage.timers.length, 0);
 });
 
 test("uses a safe fallback when the model cannot cite an approved source", async () => {

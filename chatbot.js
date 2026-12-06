@@ -36,9 +36,51 @@ const translations = {
   },
 };
 
+const quickQuestions = [
+  {
+    en: "DSC for e-tender or GeM?",
+    hi: "E-tender या GeM के लिए DSC?",
+    question: {
+      en: "What should I check for a DSC for e-tendering or GeM?",
+      hi: "E-tender या GeM के लिए DSC लेते समय क्या जांचना चाहिए?",
+    },
+  },
+  {
+    en: "Documents needed?",
+    hi: "कौन से दस्तावेज़ चाहिए?",
+    question: {
+      en: "What documents may be required for a DSC application?",
+      hi: "DSC आवेदन के लिए कौन से दस्तावेज़ लग सकते हैं?",
+    },
+  },
+  {
+    en: "How do I compare prices?",
+    hi: "कीमत की तुलना कैसे करूँ?",
+    question: {
+      en: "How can I compare DSC prices?",
+      hi: "मैं DSC की कीमतों की तुलना कैसे करूँ?",
+    },
+  },
+  {
+    en: "Gorakhpur appointment?",
+    hi: "गोरखपुर अपॉइंटमेंट?",
+    question: {
+      en: "How do I arrange an in-person appointment in Gorakhpur?",
+      hi: "गोरखपुर में आमने-सामने अपॉइंटमेंट कैसे लें?",
+    },
+  },
+];
+
 const language = () => (document.documentElement.lang === "hi" ? "hi" : "en");
 const text = (key) => translations[language()][key];
 const conversation = [];
+const autoOpenKey = "dsc-chat-welcomed";
+let alreadyOpened = false;
+try {
+  alreadyOpened = window.sessionStorage.getItem(autoOpenKey) === "1";
+} catch {
+  alreadyOpened = false;
+}
 
 function addTranslations(node, key) {
   node.dataset.en = translations.en[key];
@@ -148,15 +190,41 @@ function addMessage(role, content, sources = []) {
 
 addMessage("assistant", text("welcome"));
 
-function setOpen(open) {
+const suggestions = element("div", "dsc-chat-suggestions");
+for (const suggestion of quickQuestions) {
+  const button = element("button", "dsc-chat-suggestion", suggestion.en);
+  button.type = "button";
+  button.dataset.en = suggestion.en;
+  button.dataset.hi = suggestion.hi;
+  button.addEventListener("click", () => {
+    input.value = suggestion.question[language()];
+    form.requestSubmit();
+  });
+  suggestions.append(button);
+}
+transcript.append(suggestions);
+
+function setOpen(open, focus = true) {
   panel.hidden = !open;
   launcher.setAttribute("aria-expanded", String(open));
-  if (open) input.focus();
-  else launcher.focus();
+  if (open) {
+    alreadyOpened = true;
+    try {
+      window.sessionStorage.setItem(autoOpenKey, "1");
+    } catch {
+      alreadyOpened = true;
+    }
+    if (focus) input.focus();
+  } else launcher.focus();
 }
 
 launcher.addEventListener("click", () => setOpen(panel.hidden));
 close.addEventListener("click", () => setOpen(false));
+if (!alreadyOpened) {
+  window.setTimeout(() => {
+    if (!alreadyOpened) setOpen(true, false);
+  }, 8000);
+}
 panel.addEventListener("keydown", (event) => {
   if (event.key === "Escape") setOpen(false);
 });
@@ -173,6 +241,7 @@ form.addEventListener("submit", async (event) => {
   const question = input.value.trim();
   if (!question || question.length > 800) return;
 
+  suggestions.remove();
   conversation.push({ role: "user", content: question });
   while (conversation.length > 6) conversation.shift();
   addMessage("user", question);
