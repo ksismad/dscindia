@@ -86,6 +86,7 @@ test("uses Numes first and returns only allowlisted sources", async () => {
     request({ messages: [{ role: "user", content: "What DSC do I need for a tender?" }] }),
   );
   assert.equal(result.status, 200);
+  assert.equal(result.headers.get("x-dsc-ai-provider"), "numes");
   assert.equal(sentApiKey, "Bearer numes-test-key");
   assert.equal(callCount, 1);
   assert.deepEqual(await result.json(), {
@@ -146,6 +147,7 @@ test("falls back to Gemini when Numes is unavailable", async () => {
     request({ messages: [{ role: "user", content: "Which documents do I need?" }] }),
   );
   assert.equal(result.status, 200);
+  assert.equal(result.headers.get("x-dsc-ai-provider"), "gemini");
   assert.deepEqual(calls, [
     "https://api.numes.ai/api/v1/chat/completions",
     "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
@@ -210,6 +212,7 @@ test("falls back to Gemini when Numes returns invalid or unapproved citations", 
     request({ messages: [{ role: "user", content: "Who issues a DSC?" }] }),
   );
   assert.equal(result.status, 200);
+  assert.equal(result.headers.get("x-dsc-ai-provider"), "gemini");
   assert.equal(callCount, 2);
   assert.equal((await result.json()).answer, "Check the official issuer information.");
 });
@@ -316,6 +319,7 @@ test("uses a safe fallback when the model cannot cite an approved source", async
     }),
   );
   assert.equal(result.status, 200);
+  assert.equal(result.headers.get("x-dsc-ai-provider"), "numes");
   assert.deepEqual(await result.json(), {
     answer:
       "I can’t verify this from the available trusted sources. Please check with the relevant portal or issuer, or ask us on WhatsApp.",

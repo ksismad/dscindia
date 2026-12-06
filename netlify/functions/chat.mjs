@@ -100,13 +100,14 @@ const jsonHeaders = {
   "cache-control": "no-store",
 };
 
-function response(request, status, body) {
+function response(request, status, body, provider) {
   const headers = new Headers(jsonHeaders);
   const origin = request.headers.get("origin");
   if (origin === siteOrigin()) {
     headers.set("access-control-allow-origin", origin);
     headers.set("vary", "Origin");
   }
+  if (provider) headers.set("x-dsc-ai-provider", provider);
   return new Response(JSON.stringify(body), { status, headers });
 }
 
@@ -299,11 +300,15 @@ export default async function handler(request) {
   }
 
   const deadline = Date.now() + 8500;
-  let generated = numesApiKey
-    ? await requestNumes(numesApiKey, messages, deadline)
-    : null;
+  let generated = null;
+  let provider;
+  if (numesApiKey) {
+    generated = await requestNumes(numesApiKey, messages, deadline);
+    if (generated) provider = "numes";
+  }
   if (!generated && geminiApiKey) {
     generated = await requestGemini(geminiApiKey, messages, deadline);
+    if (generated) provider = "gemini";
   }
   if (!generated) {
     return response(request, 502, { error: "ai_service_unavailable" });
@@ -312,10 +317,10 @@ export default async function handler(request) {
     return response(request, 200, {
       answer: unverifiedAnswer(language),
       sources: [],
-    });
+    }, provider);
   }
   return response(request, 200, {
     answer: generated.answer,
     sources: generated.sourceIds.map((id) => ({ id, ...sources[id] })),
-  });
+  }, provider);
 }
