@@ -50,3 +50,22 @@ Use AI to draft proposed content and technical updates for a person to review
 before publication. Do not automate third-party directory submissions, create
 fake locations/reviews, publish unsupported claims, or send customer identity
 data to AI services.
+
+## Search and competitor research notes
+
+The site structure uses common helpful patterns visible on provider websites:
+plain-language use cases, a clear application checklist, process expectations,
+and issuer verification links. Current examples reviewed include
+[eMudhra Digital](https://emudhradigital.com/),
+[Certificate.Digital](https://www.certificate.digital/),
+[DSC.net.in](https://dsc.net.in/), [SignX](https://www.signxca.com/) and
+[IDSign CA](https://www.idsignca.com/). Copy and layout are original; provider
+claims, prices, testimonials and turnaround promises have not been copied.
+Search-result pages available for this review were inconsistent, so this is not
+a verified ranking or traffic report.
+
+No city landing pages are generated. Publish a local page only for a real,
+accurately described service area with useful local contact and service details;
+do not create doorway pages or claim offices, ratings or customer reviews that
+do not exist. Use the same rule for Google Business Profiles: eligibility and
+business details must match Google's current policies and the actual operation.

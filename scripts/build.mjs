@@ -65,6 +65,21 @@ const faq = {
   ],
 };
 
+const pages = [
+  { name: "index.html", route: "/", structuredData: [organization, faq] },
+  { name: "privacy.html", route: "/privacy.html", title: "Privacy notice | DSC India" },
+  {
+    name: "dsc-application-checklist.html",
+    route: "/dsc-application-checklist.html",
+    title: "DSC application checklist | DSC India",
+  },
+  {
+    name: "dsc-for-e-tender.html",
+    route: "/dsc-for-e-tender.html",
+    title: "DSC for e-tendering: what to check first | DSC India",
+  },
+];
+
 function seoTags(canonicalUrl, structuredData, openGraphUrl = false) {
   const graphUrl = openGraphUrl
     ? `\n    <meta property="og:url" content="${canonicalUrl}">`
@@ -81,40 +96,43 @@ function seoTags(canonicalUrl, structuredData, openGraphUrl = false) {
 
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
-for (const name of ["index.html", "privacy.html", "styles.css", "app.js", "favicon.svg"]) {
+for (const page of pages) {
+  const { name, route } = page;
   const source = path.join(root, name);
   const destination = path.join(output, name);
   let contents = await readFile(source, "utf8");
-  const canonicalUrl = name === "privacy.html" ? `${origin}/privacy.html` : `${origin}/`;
+  const canonicalUrl = `${origin}${route}`;
 
-  if (name === "index.html" || name === "privacy.html") {
-    const records =
-      name === "index.html"
-        ? [organization, faq]
-        : {
-            "@context": "https://schema.org",
-            "@type": "WebPage",
-            name: "Privacy notice | DSC India",
-            url: canonicalUrl,
-            isPartOf: { "@type": "WebSite", name: "DSC India", url: origin },
-          };
-    const token = "<!-- SEO:PAGE -->";
-    if (!contents.includes(token)) {
-      throw new Error(`Missing ${token} marker in ${name}.`);
-    }
-    contents = contents.replace(token, seoTags(canonicalUrl, records, name === "index.html"));
-    if (name === "index.html") {
-      contents = contents.replace("<!-- SEO:FAQ -->", "");
-      if (process.env.CONTEXT !== "production") {
-        contents = contents.replace(
-          'content="index,follow,max-image-preview:large"',
-          'content="noindex,follow"',
-        );
-      }
-    }
+  const records = page.structuredData ?? {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: page.title,
+    url: canonicalUrl,
+    isPartOf: { "@type": "WebSite", name: "DSC India", url: origin },
+  };
+  const token = "<!-- SEO:PAGE -->";
+  if (!contents.includes(token)) {
+    throw new Error(`Missing ${token} marker in ${name}.`);
   }
-
+  contents = contents.replace(token, seoTags(canonicalUrl, records, name === "index.html"));
+  if (name === "index.html") {
+    contents = contents.replace("<!-- SEO:FAQ -->", "");
+  }
+  if (process.env.CONTEXT !== "production") {
+    contents = contents.replace(
+      'content="index,follow,max-image-preview:large"',
+      'content="noindex,follow"',
+    );
+    contents = contents.replaceAll(
+      'content="index,follow"',
+      'content="noindex,follow"',
+    );
+  }
   await writeFile(destination, contents);
+}
+
+for (const name of ["styles.css", "app.js", "favicon.svg"]) {
+  await writeFile(path.join(output, name), await readFile(path.join(root, name)));
 }
 
 await writeFile(
@@ -123,7 +141,7 @@ await writeFile(
 );
 await writeFile(
   path.join(output, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${origin}/</loc></url>\n  <url><loc>${origin}/privacy.html</loc></url>\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((page) => `  <url><loc>${origin}${page.route}</loc></url>`).join("\n")}\n</urlset>\n`,
 );
 
 console.log(`Built static site for ${origin} at ${output}`);

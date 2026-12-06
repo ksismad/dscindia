@@ -93,6 +93,17 @@ h1 em { color: var(--green); font-style: normal; }
 .use-case-grid h3 { margin: 15px 0 7px; color: var(--navy); font-size: 15px; letter-spacing: -.3px; }
 .use-case-grid p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
 
+.guides-section { padding-top: 82px; padding-bottom: 88px; }
+.guides-section .section-heading { margin-bottom: 30px; }
+.guide-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.guide-card { min-height: 205px; padding: 23px; display: flex; flex-direction: column; align-items: flex-start; border: 1px solid var(--line); border-radius: 8px; background: white; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.guide-card:hover { transform: translateY(-3px); border-color: #c9ded5; box-shadow: 0 15px 32px #17263b0d; }
+.guide-type { margin-bottom: 14px; color: var(--green); font-size: 9px; font-weight: 700; letter-spacing: .1em; }
+.guide-card h3 { margin: 0 0 9px; color: var(--navy); font-size: 19px; line-height: 1.35; letter-spacing: -.5px; }
+.guide-card h3 a:hover { color: var(--green); }
+.guide-card > p:not(.guide-type) { margin: 0 0 18px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.guide-link { margin-top: auto; color: var(--green); font-size: 11px; font-weight: 700; }
+
 .providers-section { padding-top: 82px; padding-bottom: 96px; border-top: 1px solid #edf0f3; }
 .section-heading { max-width: 600px; margin: 0 auto 43px; text-align: center; }
 .section-heading .section-kicker { justify-content: center; }
@@ -139,6 +150,22 @@ h1 em { color: var(--green); font-style: normal; }
 .policy-main section + section { margin-top: 23px; }
 .policy-main section h2 { margin: 0 0 9px; color: var(--navy); font-size: 18px; letter-spacing: -.5px; }
 .policy-main section p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
+
+.article-main { width: min(940px, 84%); margin: 0 auto; padding: 27px 0 100px; }
+.breadcrumbs { display: flex; align-items: center; gap: 10px; margin-bottom: 48px; color: #8290a1; font-size: 10px; }
+.breadcrumbs a { color: var(--green); font-weight: 700; }
+.article-header { max-width: 760px; margin: 0 auto 43px; }
+.article-header h1 { margin: 18px 0 17px; font-size: clamp(40px, 5.4vw, 61px); }
+.article-lede { margin-bottom: 15px; color: #526176; font-size: 17px; line-height: 1.75; }
+.article-note { padding-left: 13px; border-left: 2px solid var(--saffron); color: #798394; font-size: 11px; line-height: 1.7; }
+.article-content { max-width: 760px; margin: 0 auto; }
+.article-content section { padding: 24px 0; border-top: 1px solid var(--line); }
+.article-content section h2, .article-callout h2 { margin: 0 0 10px; color: var(--navy); font-size: 21px; letter-spacing: -.6px; }
+.article-content section p, .article-callout p { margin: 0 0 12px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+.article-content section p:last-child { margin-bottom: 0; }
+.article-callout { margin-top: 27px; padding: 26px; border: 1px solid #dcebe4; border-radius: 8px; background: #f5f8f6; }
+.article-callout h2 { font-size: 20px; }
+.article-callout p { margin-bottom: 17px; font-size: 12px; }
 
 .faq-section { padding-top: 75px; padding-bottom: 105px; border-top: 1px solid #edf0f3; }
 .faq-section .section-heading { margin-bottom: 30px; }
@@ -197,6 +224,9 @@ h1 em { color: var(--green); font-style: normal; }
   .use-cases-section { padding: 55px 0; }
   .use-case-grid { grid-template-columns: 1fr; gap: 10px; }
   .use-case-grid article { min-height: 0; }
+  .guides-section { padding-top: 59px; padding-bottom: 65px; }
+  .guide-grid { grid-template-columns: 1fr; gap: 10px; }
+  .guide-card { min-height: 185px; padding: 19px; }
   .providers-section { padding-top: 68px; padding-bottom: 72px; }
   .provider-grid { gap: 10px; }
   .provider-card { min-height: 235px; padding: 17px 14px 14px; }
@@ -212,6 +242,14 @@ h1 em { color: var(--green); font-style: normal; }
   .faq-section { padding-top: 62px; padding-bottom: 74px; }
   .policy-main { padding: 57px 0 68px; }
   .policy-main section p { font-size: 12px; }
+  .article-main { padding: 22px 0 70px; }
+  .breadcrumbs { margin-bottom: 34px; }
+  .article-header { margin-bottom: 32px; }
+  .article-header h1 { font-size: clamp(39px, 10vw, 52px); }
+  .article-lede { font-size: 15px; }
+  .article-content section h2 { font-size: 19px; }
+  .article-content section p { font-size: 13px; }
+  .article-callout { padding: 20px; }
   .site-footer { padding: 35px 7% 19px; }
   .footer-main { grid-template-columns: 1fr auto; gap: 20px 12px; }
   .footer-main > p { grid-column: 1 / -1; grid-row: 2; }
