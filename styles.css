@@ -277,6 +277,23 @@ h1 em { color: var(--green); font-style: normal; }
 .article-callout { margin-top: 27px; padding: 26px; border: 1px solid #dcebe4; border-radius: 8px; background: #f5f8f6; }
 .article-callout h2 { font-size: 20px; }
 .article-callout p { margin-bottom: 17px; font-size: 12px; }
+.article-table-wrap { margin: 18px 0; overflow-x: auto; }
+.article-table { width: 100%; border-collapse: collapse; font-size: 12px; line-height: 1.6; }
+.article-table caption { padding-bottom: 8px; color: var(--muted); font-size: 10px; text-align: left; }
+.article-table th, .article-table td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.article-table thead th { background: #f4f7f5; color: var(--navy); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.article-table tbody th { background: #fbfcfb; color: var(--navy); font-weight: 700; }
+.related-guides { margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line); }
+.related-guides h2 { margin: 0 0 10px; color: var(--navy); font-size: 16px; }
+.related-guides ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.related-guides a { color: var(--green); font-size: 12px; font-weight: 650; }
+.related-guides a:hover { color: #0f704f; }
+.doc-checklist { margin-top: 16px; padding: 18px; border: 1px solid var(--line); border-radius: 10px; background: #fbfcfb; }
+.doc-checklist label { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; color: var(--muted); font-size: 13px; line-height: 1.6; cursor: pointer; }
+.doc-checklist input { margin-top: 4px; accent-color: var(--green); flex: none; }
+.doc-checklist-progress { margin: 12px 0 0; color: var(--navy); font-size: 11px; font-weight: 750; }
+.doc-checklist-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+.doc-checklist-actions .button:disabled { opacity: .55; cursor: default; }
 
 .faq-section { padding-top: 75px; padding-bottom: 105px; border-top: 1px solid #edf0f3; }
 .faq-section .section-heading { margin-bottom: 30px; }

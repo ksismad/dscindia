@@ -1,4 +1,5 @@
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -24,13 +25,55 @@ const organization = {
   name: "DSC India",
   legalName: "OFA Business Solutions",
   url: origin,
+  logo: `${origin}/favicon.svg`,
   description:
     "Digital Signature Certificate enquiry and facilitation website for options from SpeedSign, PantaSign, Care4Sign and ProDigiSign.",
+  areaServed: { "@type": "Country", name: "India" },
+  knowsLanguage: ["en-IN", "hi-IN"],
+  sameAs: ["https://g.page/r/Cd1IFJTvW_XIEB0/"],
   contactPoint: {
     "@type": "ContactPoint",
     telephone: "+91-73882-88022",
     contactType: "sales enquiries",
+    areaServed: "IN",
     availableLanguage: ["English", "Hindi"],
+  },
+};
+
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "DSC India",
+  url: origin,
+  inLanguage: "en-IN",
+  publisher: { "@type": "Organization", name: "DSC India", url: origin },
+};
+
+const enquiryService = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Digital Signature Certificate enquiry and facilitation",
+  serviceType: "DSC enquiry and facilitation",
+  provider: { "@type": "Organization", name: "DSC India", legalName: "OFA Business Solutions", url: origin },
+  areaServed: { "@type": "Country", name: "India" },
+  availableChannel: {
+    "@type": "ServiceChannel",
+    serviceUrl: `${origin}/contact.html`,
+    servicePhone: { "@type": "ContactPoint", telephone: "+91-73882-88022" },
+  },
+};
+
+const gorakhpurService = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Gorakhpur DSC appointment assistance",
+  serviceType: "DSC enquiry and appointment assistance",
+  provider: { "@type": "Organization", name: "DSC India", legalName: "OFA Business Solutions", url: origin },
+  areaServed: { "@type": "City", name: "Gorakhpur" },
+  availableChannel: {
+    "@type": "ServiceChannel",
+    serviceUrl: `${origin}/dsc-in-gorakhpur.html`,
+    servicePhone: { "@type": "ContactPoint", telephone: "+91-73882-88022" },
   },
 };
 
@@ -82,8 +125,26 @@ const faq = {
 };
 
 const pages = [
-  { name: "index.html", route: "/", structuredData: [organization, faq] },
+  { name: "index.html", route: "/", structuredData: [organization, website, faq, enquiryService] },
   { name: "privacy.html", route: "/privacy.html", title: "Privacy notice | DSC India" },
+  {
+    name: "about.html",
+    route: "/about.html",
+    title: "About DSC India and how enquiries work | DSC India",
+    schemaType: "AboutPage",
+  },
+  {
+    name: "contact.html",
+    route: "/contact.html",
+    title: "Contact DSC India: WhatsApp and Gorakhpur appointments | DSC India",
+    schemaType: "ContactPage",
+  },
+  {
+    name: "dsc-in-gorakhpur.html",
+    route: "/dsc-in-gorakhpur.html",
+    title: "DSC in Gorakhpur: appointment-only help | DSC India",
+    extraRecords: [gorakhpurService],
+  },
   {
     name: "dsc-application-checklist.html",
     route: "/dsc-application-checklist.html",
@@ -119,6 +180,31 @@ const pages = [
     route: "/class-3-signing-vs-combo-dsc.html",
     title: "Class 3 Signing vs Combo DSC: what to check | DSC India",
   },
+  {
+    name: "class-3-dsc.html",
+    route: "/class-3-dsc.html",
+    title: "Class 3 DSC in India: individual, organisation and combo | DSC India",
+  },
+  {
+    name: "dsc-for-dgft.html",
+    route: "/dsc-for-dgft.html",
+    title: "DSC for DGFT and import-export: what to check | DSC India",
+  },
+  {
+    name: "dsc-for-gem.html",
+    route: "/dsc-for-gem.html",
+    title: "DSC for GeM: seller registration and bid signing | DSC India",
+  },
+  {
+    name: "dsc-for-income-tax.html",
+    route: "/dsc-for-income-tax.html",
+    title: "DSC for income tax e-filing and TRACES | DSC India",
+  },
+  {
+    name: "usb-token-for-dsc.html",
+    route: "/usb-token-for-dsc.html",
+    title: "USB token for DSC: compatibility and safety checks | DSC India",
+  },
 ];
 
 function seoTags(canonicalUrl, structuredData, openGraphUrl = false) {
@@ -135,27 +221,108 @@ function seoTags(canonicalUrl, structuredData, openGraphUrl = false) {
   return `    <link rel="canonical" href="${canonicalUrl}">${graphUrl}\n${jsonLd}`;
 }
 
+const decodeAttribute = (value) =>
+  value
+    .replaceAll("&amp;", "&")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&#39;", "'")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">");
+
+/** Article pages get page-level Article and BreadcrumbList records. */
+function pageStructuredData(page, canonicalUrl, description, modified, published) {
+  const headline = page.title.replace(/ \| DSC India$/, "");
+  const type = page.schemaType ?? (page.name === "privacy.html" ? "WebPage" : "Article");
+  const pageRecord = {
+    "@context": "https://schema.org",
+    "@type": type,
+    ...(type === "Article" ? { headline } : { name: headline }),
+    description,
+    url: canonicalUrl,
+    mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+    inLanguage: "en-IN",
+    ...(type === "Article" ? { datePublished: published } : {}),
+    dateModified: modified,
+    author: { "@type": "Organization", name: "DSC India", url: origin },
+    isPartOf: { "@type": "WebSite", name: "DSC India", url: origin },
+    publisher: {
+      "@type": "Organization",
+      name: "DSC India",
+      legalName: "OFA Business Solutions",
+      url: origin,
+    },
+  };
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
+      { "@type": "ListItem", position: 2, name: headline, item: canonicalUrl },
+    ],
+  };
+  return [pageRecord, breadcrumbs];
+}
+
+/** Sitemap and schema dates should follow the last content commit. */
+async function sourceDate(name, source) {
+  try {
+    const value = execFileSync("git", ["log", "-1", "--format=%cs", "--", name], {
+      cwd: root,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+  } catch {
+    // Fall back to the file timestamp outside a Git checkout.
+  }
+  return (await stat(source)).mtime.toISOString().slice(0, 10);
+}
+
+/** The first commit date gives Article schema a real publication date. */
+async function sourceFirstDate(name, source) {
+  try {
+    const value = execFileSync(
+      "git",
+      ["log", "--reverse", "--format=%cs", "--", name],
+      { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
+    )
+      .trim()
+      .split("\n")[0];
+    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+  } catch {
+    // Fall back to the file timestamp outside a Git checkout.
+  }
+  return sourceDate(name, source);
+}
+
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
+const lastModified = new Map();
 for (const page of pages) {
   const { name, route } = page;
   const source = path.join(root, name);
   const destination = path.join(output, name);
   let contents = await readFile(source, "utf8");
   const canonicalUrl = `${origin}${route}`;
+  const modified = await sourceDate(name, source);
+  const published = await sourceFirstDate(name, source);
+  lastModified.set(name, modified);
 
-  const records = page.structuredData ?? {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: page.title,
-    url: canonicalUrl,
-    isPartOf: { "@type": "WebSite", name: "DSC India", url: origin },
-  };
+  const description = decodeAttribute(
+    contents.match(/<meta name="description" content="([^"]*)"/i)?.[1] ?? "",
+  );
+  const baseRecords =
+    page.structuredData ??
+    pageStructuredData(page, canonicalUrl, description, modified, published);
+  const records = [
+    ...(Array.isArray(baseRecords) ? baseRecords : [baseRecords]),
+    ...(page.extraRecords ?? []),
+  ];
   const token = "<!-- SEO:PAGE -->";
   if (!contents.includes(token)) {
     throw new Error(`Missing ${token} marker in ${name}.`);
   }
-  contents = contents.replace(token, seoTags(canonicalUrl, records, name === "index.html"));
+  contents = contents.replace(token, seoTags(canonicalUrl, records, true));
   if (name === "index.html") {
     contents = contents.replace("<!-- SEO:FAQ -->", "");
   }
@@ -199,7 +366,12 @@ await writeFile(
 );
 await writeFile(
   path.join(output, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((page) => `  <url><loc>${origin}${page.route}</loc></url>`).join("\n")}\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
+    .map(
+      (page) =>
+        `  <url><loc>${origin}${page.route}</loc><lastmod>${lastModified.get(page.name)}</lastmod></url>`,
+    )
+    .join("\n")}\n</urlset>\n`,
 );
 
 console.log(`Built static site for ${origin} at ${output}`);

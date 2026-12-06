@@ -13,6 +13,11 @@ const pages = [
   "dsc-renewal.html",
   "documents-required-for-dsc.html",
   "class-3-signing-vs-combo-dsc.html",
+  "class-3-dsc.html",
+  "dsc-for-dgft.html",
+  "dsc-for-gem.html",
+  "dsc-for-income-tax.html",
+  "usb-token-for-dsc.html",
 ];
 
 const responseSchema = {

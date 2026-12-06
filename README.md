@@ -15,7 +15,9 @@ official records for current status and details.
 From this directory, run `SITE_URL=https://dscindia.example node scripts/build.mjs`
 to generate the static site in `dist/`; replace the example URL for a local
 preview. Then serve `dist/` with `python3 -m http.server 8000 --directory dist`.
-There are no third-party runtime or build dependencies.
+There are no third-party runtime or build dependencies. Run
+`node --test scripts/test-site.mjs` after a build to check canonical URLs,
+unique metadata, structured data, sitemap coverage and internal links.
 
 ## Deploy on Netlify
 
@@ -63,7 +65,7 @@ set regular hours. Review Google's current eligibility and address rules before
 making profile changes. Search visibility and ranking are not guaranteed.
 
 The weekly AI SEO workflow may automatically update only the English page
-titles and meta descriptions in the eight public content pages. It uses
+titles and meta descriptions in the public guide and content pages. It uses
 Google's Gemini API and the public text already in those pages; it does not
 read Search Console performance data, edit article body text, change prices or
 provider claims, or submit listings. The workflow rejects out-of-range text and

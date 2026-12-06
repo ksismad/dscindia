@@ -445,4 +445,50 @@ languageButton?.addEventListener("click", () => {
   }
 });
 
+const docChecklist = document.querySelector("[data-doc-checklist]");
+if (docChecklist) {
+  const boxes = Array.from(docChecklist.querySelectorAll("input[type='checkbox']"));
+  const progress = docChecklist.querySelector("[data-doc-checklist-progress]");
+  const copyButton = docChecklist.querySelector("[data-doc-checklist-copy]");
+  const resetButton = docChecklist.querySelector("[data-doc-checklist-reset]");
+  const remainingItems = () =>
+    boxes
+      .filter((box) => !box.checked)
+      .map((box) => box.closest("label")?.textContent.trim())
+      .filter(Boolean);
+  const updateChecklist = () => {
+    const checked = boxes.filter((box) => box.checked).length;
+    const remaining = boxes.length - checked;
+    if (progress) {
+      progress.textContent =
+        remaining === 0
+          ? `All ${boxes.length} items prepared. Ask the provider to confirm the current list.`
+          : `${checked} of ${boxes.length} prepared`;
+    }
+    if (copyButton) copyButton.disabled = remaining === 0;
+  };
+  boxes.forEach((box) => box.addEventListener("change", updateChecklist));
+  copyButton?.addEventListener("click", async () => {
+    const items = remainingItems();
+    if (items.length === 0) return;
+    const text = `DSC preparation checklist — remaining items:\n- ${items.join("\n- ")}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      copyButton.textContent = "Copied";
+      setTimeout(() => {
+        copyButton.textContent = "Copy remaining items";
+      }, 2000);
+    } catch {
+      copyButton.textContent = "Copy unavailable";
+    }
+  });
+  resetButton?.addEventListener("click", () => {
+    boxes.forEach((box) => {
+      box.checked = false;
+    });
+    updateChecklist();
+  });
+  updateChecklist();
+}
+
 document.getElementById("year").textContent = new Date().getFullYear();

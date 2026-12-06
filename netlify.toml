@@ -1,11 +1,12 @@
 [build]
-  command = "node scripts/build.mjs"
+  command = "node scripts/build.mjs && node --test scripts/test-site.mjs"
   publish = "dist"
 
 [functions]
   directory = "netlify/functions"
 
   [build.environment]
+    NODE_VERSION = "22"
     SITE_URL = "https://dsc-india.netlify.app"
 
 [[headers]]
