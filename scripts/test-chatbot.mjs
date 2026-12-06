@@ -62,7 +62,7 @@ test("returns only allowlisted sources from a structured Gemini response", async
     sentApiKey = options.headers["x-goog-api-key"];
     const generated = {
       answer: "Check the portal instructions and issuer before choosing.",
-      sourceIds: ["tender"],
+      sourceIds: ["tender", "https://untrusted.example", "cca", "price", "filing"],
     };
     return new Response(
       JSON.stringify({
@@ -83,6 +83,16 @@ test("returns only allowlisted sources from a structured Gemini response", async
         id: "tender",
         title: "DSC for e-tendering",
         url: `${origin}/dsc-for-e-tender.html`,
+      },
+      {
+        id: "cca",
+        title: "CCA licensed-CA directory",
+        url: "https://cca.gov.in/licensed_ca.html",
+      },
+      {
+        id: "price",
+        title: "DSC price in India",
+        url: `${origin}/dsc-price-in-india.html`,
       },
     ],
   });
