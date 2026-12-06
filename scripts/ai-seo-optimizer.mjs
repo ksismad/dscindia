@@ -20,6 +20,7 @@ const pages = [
   "usb-token-for-dsc.html",
   "order.html",
   "which-dsc-do-i-need.html",
+  "foreign-individual-dsc.html",
   "bulk-dsc-order.html",
   "dsc-token-software-download.html",
 ];
