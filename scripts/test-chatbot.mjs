@@ -323,3 +323,75 @@ test("uses a safe fallback when the model cannot cite an approved source", async
   });
   assert.equal(callCount, 1);
 });
+
+test("quick guide links renewal and quote paths to the matching guides", async () => {
+  class MockElement {
+    constructor() {
+      this.children = [];
+      this.listeners = {};
+      this.value = "";
+      this.disabled = true;
+      this.hidden = true;
+    }
+
+    addEventListener(name, callback) {
+      this.listeners[name] = callback;
+    }
+
+    append(...nodes) {
+      this.children.push(...nodes);
+    }
+
+    replaceChildren(...nodes) {
+      this.children = nodes;
+    }
+  }
+
+  const form = new MockElement();
+  const useCase = new MockElement();
+  const provider = new MockElement();
+  const result = new MockElement();
+  const submit = new MockElement();
+  const year = new MockElement();
+  const elements = new Map([
+    ["choice-guide-form", form],
+    ["choice-use-case", useCase],
+    ["choice-provider", provider],
+    ["choice-guide-result", result],
+    ["choice-guide-submit", submit],
+    ["year", year],
+  ]);
+  const document = {
+    documentElement: {},
+    createElement: () => new MockElement(),
+    getElementById: (id) => elements.get(id) ?? null,
+    querySelector: () => null,
+    querySelectorAll: () => [],
+  };
+  const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
+  vm.runInContext(app, vm.createContext({ document }));
+
+  for (const [value, guidePath, expectedTask] of [
+    ["renewal", "./dsc-renewal.html", "Renew or replace"],
+    ["quote", "./dsc-price-in-india.html", "Compare a quote"],
+    ["troubleshooting", null, "Troubleshoot a DSC or token issue"],
+  ]) {
+    useCase.value = value;
+    useCase.listeners.change();
+    assert.equal(submit.disabled, false);
+    form.listeners.submit({ preventDefault() {} });
+
+    const links = result.children.flatMap((child) =>
+      child.children.map((nested) => nested.href).filter(Boolean),
+    );
+    if (guidePath) assert.ok(links.includes(guidePath));
+    else assert.equal(links.includes("./dsc-renewal.html"), false);
+
+    const enquiry = result.children.find((child) =>
+      child.href?.startsWith("https://wa.me/"),
+    );
+    assert.ok(enquiry);
+    assert.match(new URL(enquiry.href).searchParams.get("text"), new RegExp(expectedTask));
+    assert.equal(result.hidden, false);
+  }
+});
