@@ -30,8 +30,10 @@ Netlify site environment variable before enabling it; the GitHub Actions secret
 used by the metadata workflow is not automatically available to Netlify. Never
 put the key in site files or browser code. The function limits request and reply
 sizes, uses a fixed source catalog, and does not store conversation transcripts.
-Set an appropriate Gemini API quota for the key to control usage. Visitor
-messages are sent to Google Gemini, as explained in the privacy notice.
+After adding or rotating the variable, trigger a new production deploy for the
+function to receive it. Set an appropriate Gemini API quota for the key to
+control usage. Visitor messages are sent to Google Gemini, as explained in the
+privacy notice.
 
 ## Before publishing
 
