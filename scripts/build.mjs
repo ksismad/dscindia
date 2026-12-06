@@ -164,7 +164,7 @@ for (const page of pages) {
   await writeFile(destination, contents);
 }
 
-for (const name of ["styles.css", "app.js", "favicon.svg"]) {
+for (const name of ["styles.css", "app.js", "favicon.svg", "indexnow-key.txt"]) {
   await writeFile(path.join(output, name), await readFile(path.join(root, name)));
 }
 
