@@ -17,18 +17,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check whether Gemini is configured
+        id: gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -n "$GEMINI_API_KEY" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Skip until Gemini is configured
+        if: steps.gemini.outputs.configured != 'true'
+        run: echo "Add the GEMINI_API_KEY repository secret to enable the optimizer."
       - uses: actions/setup-node@v4
+        if: steps.gemini.outputs.configured == 'true'
         with:
           node-version: 24
       - name: Validate optimizer
+        if: steps.gemini.outputs.configured == 'true'
         run: |
           node --check scripts/ai-seo-optimizer.mjs
           node scripts/test-ai-seo-optimizer.mjs
       - name: Generate and apply bounded metadata updates
+        if: steps.gemini.outputs.configured == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/ai-seo-optimizer.mjs
       - name: Publish metadata update
+        if: steps.gemini.outputs.configured == 'true'
         run: |
           if git diff --quiet -- '*.html'; then
             echo "No metadata changes to publish."
