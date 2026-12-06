@@ -1,0 +1,41 @@
+name: AI SEO metadata optimizer
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 6 * * 1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-seo-metadata
+  cancel-in-progress: false
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Validate optimizer
+        run: |
+          node --check scripts/ai-seo-optimizer.mjs
+          node scripts/test-ai-seo-optimizer.mjs
+      - name: Generate and apply bounded metadata updates
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/ai-seo-optimizer.mjs
+      - name: Publish metadata update
+        run: |
+          if git diff --quiet -- '*.html'; then
+            echo "No metadata changes to publish."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.html'
+          git commit -m "chore: optimize search metadata"
+          git push

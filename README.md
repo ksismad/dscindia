@@ -53,10 +53,23 @@ Online-only WhatsApp service does not establish that eligibility. Do not promote
 the supplied Maps review link or claim a city profile until the operator verifies
 the real-world listing and the business meets Google's current rules.
 
-Use AI to draft proposed content and technical updates for a person to review
-before publication. Do not automate third-party directory submissions, create
-fake locations/reviews, publish unsupported claims, or send customer identity
-data to AI services.
+The weekly AI SEO workflow may automatically update only the English page
+titles and meta descriptions in the eight public content pages. It uses
+Google's Gemini API and the public text already in those pages; it does not
+read Search Console performance data, edit article body text, change prices or
+provider claims, or submit listings. The workflow rejects out-of-range text and
+obvious unsupported promotional claims before committing changes. Search
+rankings and indexing are not guaranteed. Add `GEMINI_API_KEY` as a GitHub
+Actions repository secret to enable it; never put the key in site files or
+browser code. Google's current Gemini free tier has usage limits and may use
+submitted content to improve its products, so this workflow must never send
+customer data. Review the current [Gemini API pricing and data terms](https://ai.google.dev/gemini-api/docs/pricing)
+before enabling the key.
+
+Do not automate third-party directory submissions, create fake
+locations/reviews, publish unsupported claims, or send customer identity data
+to AI services. AI-generated page copy beyond the limited metadata update
+continues to require human review before publication.
 
 ## Search and competitor research notes
 
