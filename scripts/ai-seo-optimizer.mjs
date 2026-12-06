@@ -155,7 +155,7 @@ async function requestProposals(facts, apiKey) {
         "content-type": "application/json",
         "x-goog-api-key": apiKey,
       },
-      signal: AbortSignal.timeout(45_000),
+      signal: AbortSignal.timeout(120_000),
       body: JSON.stringify({
         systemInstruction: {
           parts: [
