@@ -16,7 +16,7 @@ jobs:
   optimize:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Check whether Gemini is configured
         id: gemini
         env:
@@ -30,7 +30,7 @@ jobs:
       - name: Skip until Gemini is configured
         if: steps.gemini.outputs.configured != 'true'
         run: echo "Add the GEMINI_API_KEY repository secret to enable the optimizer."
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.gemini.outputs.configured == 'true'
         with:
           node-version: 24
