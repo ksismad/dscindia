@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="./styles.css">
     <script src="./prices.js" defer></script>
     <script src="./app.js" defer></script>
+    <script src="./reviews.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-en="Skip to content" data-hi="मुख्य सामग्री पर जाएँ">Skip to content</a>
@@ -469,6 +470,20 @@
         </div>
       </section>
 
+      <section class="section reviews-section" id="reviews" aria-labelledby="reviews-title" data-google-reviews hidden>
+        <div class="section-heading">
+          <div class="section-kicker"><span>09</span><span data-en="Customer feedback on Google" data-hi="Google पर ग्राहक प्रतिक्रिया">Customer feedback on Google</span></div>
+          <h2 id="reviews-title" data-en="What customers say on Google" data-hi="ग्राहक Google पर क्या कहते हैं">What customers say on Google</h2>
+          <p data-en="These reviews come from our Google Business Profile and appear in the order Google returns them. We do not write, edit or hand-pick them." data-hi="ये समीक्षाएँ हमारी Google Business Profile से आती हैं और Google जिस क्रम में लौटाता है उसी में दिखती हैं। हम उन्हें लिखते, बदलते या चुनकर नहीं लगाते।">These reviews come from our Google Business Profile and appear in the order Google returns them. We do not write, edit or hand-pick them.</p>
+        </div>
+        <div class="reviews-summary" data-reviews-summary hidden></div>
+        <div class="reviews-grid" data-reviews-list></div>
+        <div class="reviews-actions">
+          <a class="button button-outline" data-reviews-all href="https://g.page/r/Cd1IFJTvW_XIEB0/" target="_blank" rel="noopener noreferrer" data-en="Read every review on Google ↗" data-hi="Google पर सभी समीक्षाएँ पढ़ें ↗">Read every review on Google ↗</a>
+          <p class="reviews-note" data-en="Google chooses which reviews appear here and may change them at any time. A rating describes individual customer experience, not a promise that a certificate will be issued or accepted by a portal." data-hi="यहाँ कौन-सी समीक्षाएँ दिखेंगी, यह Google तय करता है और वह कभी भी बदल सकता है। रेटिंग व्यक्तिगत ग्राहक अनुभव बताती है; यह वादा नहीं है कि प्रमाणपत्र जारी होगा या किसी portal पर स्वीकार होगा।">Google chooses which reviews appear here and may change them at any time. A rating describes individual customer experience, not a promise that a certificate will be issued or accepted by a portal.</p>
+        </div>
+      </section>
+
       <section class="section safety-section">
         <div class="safety-icon" aria-hidden="true">!</div>
         <div><h2 data-en="Keep your identity details private." data-hi="अपनी पहचान संबंधी जानकारी सुरक्षित रखें।">Keep your identity details private.</h2><p data-en="Never send an OTP, KYC PIN, password or private key in a WhatsApp chat. Share application documents only after we confirm the process. Share identity documents only through the official provider’s secure application process when required." data-hi="WhatsApp चैट में OTP, KYC PIN, पासवर्ड या private key कभी न भेजें। प्रक्रिया की पुष्टि के बाद आवेदन के दस्तावेज़ WhatsApp पर साझा कर सकते हैं।">Never send an OTP, KYC PIN, password or private key in a WhatsApp chat. Share application documents only after we confirm the process. Share identity documents only through the official provider’s secure application process when required.</p></div>
@@ -476,7 +491,7 @@
 
       <section class="section faq-section" id="faq">
         <div class="section-heading">
-          <div class="section-kicker"><span>09</span><span data-en="Good to know" data-hi="ज़रूरी जानकारी">Good to know</span></div>
+          <div class="section-kicker"><span>10</span><span data-en="Good to know" data-hi="ज़रूरी जानकारी">Good to know</span></div>
           <h2 data-en="Frequently asked questions" data-hi="अक्सर पूछे जाने वाले सवाल">Frequently asked questions</h2>
         </div>
         <div class="faq-list">

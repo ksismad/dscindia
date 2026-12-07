@@ -678,6 +678,7 @@ for (const name of [
   "app.js",
   "prices.js",
   "chatbot.js",
+  "reviews.js",
   "favicon.svg",
   "og-image.png",
   "404.html",

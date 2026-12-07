@@ -345,3 +345,35 @@ test("bulk discount applies only to certificates, with separate token quantity",
   assert.match(app, /tokens and courier are not discounted/i);
   assert.match(app, /suggestedTokenQuantity/);
 });
+
+test("Google reviews are fetched from the profile, never hand-written", async () => {
+  const page = documents.get("index.html");
+  assert.match(page, /data-google-reviews hidden/, "reviews stay hidden until real data arrives");
+  assert.match(page, /data-reviews-summary/);
+  assert.match(page, /data-reviews-list/);
+  assert.match(page, /data-reviews-all/);
+  assert.match(page, /<script src="\.\/reviews\.js" defer><\/script>/);
+  assert.ok(assets.has("reviews.js"), "review renderer is copied to dist");
+
+  // Review/AggregateRating markup for a business's own reviews is ineligible
+  // for rich results and can put the site at risk, so it must stay absent.
+  for (const [name, html] of documents) {
+    assert.doesNotMatch(html, /"@type":\s*"(Review|AggregateRating)"/, `${name}: review schema`);
+    assert.doesNotMatch(html, /aggregateRating/i, `${name}: aggregateRating`);
+  }
+
+  const client = await readFile(path.join(root, "reviews.js"), "utf8");
+  assert.match(client, /\.netlify\/functions\/reviews/);
+  assert.match(client, /body\.textContent = review\.text/, "review text is rendered as text");
+  assert.match(client, /if \(!reviews\.length\) return/, "an empty answer leaves the block hidden");
+  assert.doesNotMatch(client, /innerHTML/, "remote review text must never be parsed as HTML");
+
+  const fn = await readFile(path.join(root, "netlify/functions/reviews.mjs"), "utf8");
+  assert.match(fn, /GOOGLE_PLACES_API_KEY/);
+  assert.match(fn, /X-Goog-FieldMask/);
+  assert.match(fn, /userRatingCount/);
+  assert.match(fn, /slice\(0, 5\)/, "Places returns five reviews and the page must keep them all");
+  assert.match(fn, /configured: false/, "an unconfigured deployment hides the block");
+  assert.match(fn, /method !== "GET"/);
+  assert.doesNotMatch(fn, /console\.(log|error|warn)/, "the API key must never be logged");
+});
