@@ -23,6 +23,9 @@ const pages = [
   "foreign-individual-dsc.html",
   "bulk-dsc-order.html",
   "dsc-token-software-download.html",
+  "dsc-processing-time.html",
+  "dsc-not-detected.html",
+  "esign-vs-dsc.html",
 ];
 
 const responseSchema = {

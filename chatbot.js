@@ -116,6 +116,11 @@ const fallbackPages = [
 
 const language = () => (document.documentElement.lang === "hi" ? "hi" : "en");
 const text = (key) => translations[language()][key];
+const compactScreen = () =>
+  window.matchMedia("(pointer: coarse)").matches || window.innerWidth <= 720;
+const appMode = () =>
+  window.matchMedia("(display-mode: standalone)").matches ||
+  window.navigator.standalone === true;
 const conversation = [];
 const autoOpenKey = "dsc-chat-welcomed";
 let alreadyOpened = false;
@@ -164,8 +169,13 @@ function safeHttpsUrl(value) {
 }
 
 const widget = element("div", "dsc-chat-widget");
-const launcher = element("button", "dsc-chat-launcher", text("ask"));
-addTranslations(launcher, "ask");
+const launcher = element("button", "dsc-chat-launcher");
+const launcherIcon = element("span", "dsc-chat-launcher-icon", "💬");
+launcherIcon.setAttribute("aria-hidden", "true");
+const launcherLabel = element("span", "dsc-chat-launcher-label", text("ask"));
+addTranslations(launcherLabel, "ask");
+launcher.append(launcherIcon, launcherLabel);
+launcher.setAttribute("aria-label", text("ask"));
 launcher.type = "button";
 launcher.setAttribute("aria-expanded", "false");
 launcher.setAttribute("aria-controls", "dsc-chat-panel");
@@ -232,6 +242,10 @@ document.body.append(widget);
 
 function scrollToLatest() {
   transcript.scrollTop = transcript.scrollHeight;
+}
+
+function scrollToMessage(message) {
+  transcript.scrollTop = Math.max(0, message.offsetTop - 10);
 }
 
 function addSources(message, sources) {
@@ -308,7 +322,13 @@ function addMessage(role, content, extras = {}) {
     if (extras.question) addResults(message, extras);
   }
   transcript.append(message);
-  scrollToLatest();
+  if (role === "assistant" && (extras.sources || extras.question)) {
+    // Keep the answer and its cards in view. Jumping to the last link used to
+    // push the answer itself off-screen on short phone viewports.
+    scrollToMessage(message);
+  } else {
+    scrollToLatest();
+  }
   return message;
 }
 
@@ -350,7 +370,9 @@ function setOpen(open, focus = true) {
     } catch {
       alreadyOpened = true;
     }
-    if (focus) {
+    // A phone keyboard would cover the answer and the result cards, so only
+    // desktop visitors get the caret placed in the input automatically.
+    if (focus && !compactScreen()) {
       input.focus();
       window.setTimeout(() => input.scrollIntoView({ block: "nearest" }), 50);
     }
@@ -359,7 +381,15 @@ function setOpen(open, focus = true) {
 
 launcher.addEventListener("click", () => setOpen(panel.hidden));
 close.addEventListener("click", () => setOpen(false));
-if (!alreadyOpened) {
+for (const trigger of document.querySelectorAll("[data-chat-open]")) {
+  trigger.addEventListener("click", (event) => {
+    event.preventDefault();
+    setOpen(true);
+  });
+}
+// Keep mobile browser and installed-app visits quiet: the launcher stays
+// visible, but the sheet opens only when the visitor taps it.
+if (!alreadyOpened && !compactScreen() && !appMode()) {
   window.setTimeout(() => {
     if (!alreadyOpened) setOpen(true, false);
   }, 8000);
@@ -373,6 +403,8 @@ document.querySelector(".language-toggle")?.addEventListener("click", () => {
   input.setAttribute("aria-label", text("placeholder"));
   close.setAttribute("aria-label", text("close"));
   panel.setAttribute("aria-label", text("title"));
+  launcherLabel.textContent = text("ask");
+  launcher.setAttribute("aria-label", text("ask"));
 });
 
 function fallbackSuggestions() {
@@ -429,7 +461,7 @@ form.addEventListener("submit", async (event) => {
   } finally {
     input.disabled = false;
     send.disabled = false;
-    input.focus();
+    if (!compactScreen()) input.focus();
   }
 });
 })();

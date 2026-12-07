@@ -126,6 +126,12 @@
     isFreeToken(productId) {
       return this.productById(productId)?.freeToken === true;
     },
+    // A token is what gets dispatched, so the courier charge follows the token
+    // quantity: no token or an existing compatible token means nothing to ship.
+    courierCharge(tokenId, tokenQuantity) {
+      const quantity = Math.max(0, Math.trunc(Number(tokenQuantity) || 0));
+      return tokenId === "own" || quantity === 0 ? 0 : this.courier;
+    },
     tokens: [
       {
         id: "precision",

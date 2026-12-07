@@ -166,6 +166,24 @@ const sources = {
     summary: "Official driver download links, install order and token troubleshooting for Precision InnaIT and mToken.",
     keywords: ["driver", "download", "install", "software", "setup", "detected"],
   },
+  tokenHelp: {
+    title: "DSC token not detected: step-by-step fix",
+    url: `${site}/dsc-not-detected.html`,
+    summary: "A safe order of checks for a token a computer or portal cannot see: port, driver, browser, portal agent and certificate registration.",
+    keywords: ["not detected", "not working", "token error", "driver", "portal", "troubleshooting"],
+  },
+  timeline: {
+    title: "How long a DSC takes in India",
+    url: `${site}/dsc-processing-time.html`,
+    summary: "Typical verification, issuance, token delivery and portal setup time, and the details that most often delay an application.",
+    keywords: ["how long", "processing time", "days", "delivery", "same day", "delay"],
+  },
+  esign: {
+    title: "eSign vs DSC",
+    url: `${site}/esign-vs-dsc.html`,
+    summary: "When Aadhaar eSign is enough and when a portal requires a token-based DSC, including signing and encryption.",
+    keywords: ["esign", "e-sign", "aadhaar", "electronic signature", "otp"],
+  },
   bulkOrder: {
     title: "Bulk DSC orders",
     url: `${site}/bulk-dsc-order.html`,
@@ -586,8 +604,8 @@ const intents = [
     phrases: ["price", "cost", "rate", "quote", "fees", "charges", "how much"],
     sources: ["price", "token"],
     answer: {
-      en: "Our price list shows certificate prices including GST for SpeedSign, PantaSign, Care4Sign and ProDigiSign. Add ₹350 per Precision or mToken and ₹100 for all-India courier. The Precision token also includes a bulk PDF signing utility at no extra charge. A foreign individual DSC is available with SpeedSign or Care4Sign: signing starts at ₹3,540 and combo at ₹7,080, and the USB token is free. Bulk discounts apply to the certificate price only: 10% for 2–5 certificates, 15% for 6–10 and 20% for 11 or more. Tokens and courier are not discounted.",
-      hi: "हमारी कीमत सूची में SpeedSign, PantaSign, Care4Sign और ProDigiSign के प्रमाणपत्र शुल्क GST सहित दिए हैं। प्रत्येक Precision या mToken के लिए ₹350 और पूरे भारत में कूरियर के लिए ₹100 जोड़ें। Precision टोकन के साथ बल्क PDF साइनिंग utility बिना अतिरिक्त शुल्क मिलती है। विदेशी व्यक्ति DSC SpeedSign या Care4Sign के साथ उपलब्ध है: साइनिंग ₹3,540 से और कॉम्बो ₹7,080 से, और USB टोकन मुफ़्त है। बल्क छूट केवल प्रमाणपत्र मूल्य पर है: 2–5 पर 10%, 6–10 पर 15% और 11 या अधिक पर 20%। टोकन और कूरियर पर छूट नहीं है।",
+      en: "Our price list shows certificate prices including GST for SpeedSign, PantaSign, Care4Sign and ProDigiSign. Add ₹350 per Precision or mToken and ₹100 for all-India courier. If you use your own compatible token, there is no token or courier charge. The Precision token also includes a bulk PDF signing utility at no extra charge. A foreign individual DSC is available with SpeedSign or Care4Sign: signing starts at ₹3,540 and combo at ₹7,080, and the USB token is free. Bulk discounts apply to the certificate price only: 10% for 2–5 certificates, 15% for 6–10 and 20% for 11 or more. Tokens and courier are not discounted.",
+      hi: "हमारी कीमत सूची में SpeedSign, PantaSign, Care4Sign और ProDigiSign के प्रमाणपत्र शुल्क GST सहित दिए हैं। प्रत्येक Precision या mToken के लिए ₹350 और पूरे भारत में कूरियर के लिए ₹100 जोड़ें। अपने compatible टोकन का उपयोग करने पर टोकन या कूरियर का शुल्क नहीं है। Precision टोकन के साथ बल्क PDF साइनिंग utility बिना अतिरिक्त शुल्क मिलती है। विदेशी व्यक्ति DSC SpeedSign या Care4Sign के साथ उपलब्ध है: साइनिंग ₹3,540 से और कॉम्बो ₹7,080 से, और USB टोकन मुफ़्त है। बल्क छूट केवल प्रमाणपत्र मूल्य पर है: 2–5 पर 10%, 6–10 पर 15% और 11 या अधिक पर 20%। टोकन और कूरियर पर छूट नहीं है।",
     },
   },
   {
@@ -656,10 +674,10 @@ const intents = [
   {
     id: "software",
     phrases: ["driver", "download", "install", "software", "setup", "not detected", "not working", "token not detected"],
-    sources: ["software", "precisionDriver", "mtokenDriver"],
+    sources: ["software", "tokenHelp", "precisionDriver", "mtokenDriver"],
     answer: {
-      en: "For a Precision token, use the official InnaITKey DSC download page. For mToken, use the mToken driver listed on PantaSign’s downloads page; mToken CryptoID may also install through Windows smart-card support. Close browsers, install the driver, restart the browser, plug the token in and check the certificate. Download only from an official CA, issuer or manufacturer page, and never share the token PIN or let a remote caller install software.",
-      hi: "Precision टोकन के लिए आधिकारिक InnaITKey DSC डाउनलोड पेज इस्तेमाल करें। mToken के लिए PantaSign के डाउनलोड पेज पर दिया mToken ड्राइवर लें; mToken CryptoID Windows smart-card support से भी इंस्टॉल हो सकता है। ब्राउज़र बंद करें, ड्राइवर इंस्टॉल करें, ब्राउज़र फिर खोलें, टोकन लगाएं और certificate जांचें। केवल आधिकारिक CA, जारीकर्ता या निर्माता के पेज से डाउनलोड करें, और टोकन PIN कभी साझा न करें या किसी remote कॉलर को सॉफ़्टवेयर न इंस्टॉल करने दें।",
+      en: "For a Precision token, use the official InnaITKey DSC download page. For mToken, use the mToken driver listed on PantaSign’s downloads page; mToken CryptoID may also install through Windows smart-card support. Close browsers, install the driver, restart the browser, plug the token in and check the certificate. Download only from an official CA, issuer or manufacturer page. If the token is still not detected, work through our step-by-step token detection checklist. Never share the token PIN or let a remote caller install software.",
+      hi: "Precision टोकन के लिए आधिकारिक InnaITKey DSC डाउनलोड पेज इस्तेमाल करें। mToken के लिए PantaSign के डाउनलोड पेज पर दिया mToken ड्राइवर लें; mToken CryptoID Windows smart-card support से भी इंस्टॉल हो सकता है। ब्राउज़र बंद करें, ड्राइवर इंस्टॉल करें, ब्राउज़र फिर खोलें, टोकन लगाएं और certificate जांचें। केवल आधिकारिक CA, जारीकर्ता या निर्माता के पेज से डाउनलोड करें। अगर टोकन फिर भी न दिखे, तो हमारी step-by-step token detection checklist देखें। टोकन PIN कभी साझा न करें या किसी remote कॉलर को सॉफ़्टवेयर न इंस्टॉल करने दें।",
     },
   },
   {
@@ -667,8 +685,8 @@ const intents = [
     phrases: ["token", "usb", "precision", "mtoken", "proxkey", "epass", "fips", "pin"],
     sources: ["token", "price"],
     answer: {
-      en: "Precision and mToken are the two token options here, at ₹350 each, with ₹100 all-India courier. One token can store up to 5 certificates where the issuer and portal allow it, so enter certificate and token quantities separately; different signers or entities may still need separate tokens. The Precision token includes a bulk PDF signing utility at no extra charge. Check driver and browser support and whether your organisation allows installing the driver. Never share the token PIN.",
-      hi: "यहाँ Precision और mToken दो टोकन विकल्प हैं, प्रत्येक ₹350, और पूरे भारत में कूरियर ₹100। जहाँ जारीकर्ता और पोर्टल अनुमति दें, एक टोकन में 5 तक प्रमाणपत्र रखे जा सकते हैं, इसलिए प्रमाणपत्र और टोकन संख्या अलग-अलग भरें; अलग हस्ताक्षरकर्ता या संस्थाओं के लिए अलग टोकन चाहिए हो सकते हैं। Precision टोकन के साथ बल्क PDF साइनिंग utility बिना अतिरिक्त शुल्क मिलती है। ड्राइवर और ब्राउज़र समर्थन तथा संस्था की इंस्टॉल अनुमति जांचें। टोकन PIN कभी साझा न करें।",
+      en: "Precision and mToken are the two token options here, at ₹350 each, with ₹100 all-India courier. One token can store up to 5 certificates where the issuer and portal allow it, so enter certificate and token quantities separately; different signers or entities may still need separate tokens. The Precision token includes a bulk PDF signing utility at no extra charge. Check driver and browser support and whether your organisation allows installing the driver. If you use your own compatible token, there is no token or courier charge. Never share the token PIN.",
+      hi: "यहाँ Precision और mToken दो टोकन विकल्प हैं, प्रत्येक ₹350, और पूरे भारत में कूरियर ₹100। जहाँ जारीकर्ता और पोर्टल अनुमति दें, एक टोकन में 5 तक प्रमाणपत्र रखे जा सकते हैं, इसलिए प्रमाणपत्र और टोकन संख्या अलग-अलग भरें; अलग हस्ताक्षरकर्ता या संस्थाओं के लिए अलग टोकन चाहिए हो सकते हैं। Precision टोकन के साथ बल्क PDF साइनिंग utility बिना अतिरिक्त शुल्क मिलती है। ड्राइवर और ब्राउज़र समर्थन तथा संस्था की इंस्टॉल अनुमति जांचें। अपने compatible टोकन पर टोकन या कूरियर का शुल्क नहीं है। टोकन PIN कभी साझा न करें।",
     },
   },
   {
@@ -759,6 +777,24 @@ const intents = [
     answer: {
       en: "Bulk discounts apply to the certificate price only: 10% for 2–5 certificates, 15% for 6–10 and 20% for 11 or more. Tokens and courier are not discounted. One token can store up to 5 certificates where the issuer and portal allow it, so enter certificate and token quantities separately. Open the bulk order page or send both quantities, provider, product, validity and delivery state on WhatsApp.",
       hi: "बल्क छूट केवल प्रमाणपत्र मूल्य पर है: 2–5 पर 10%, 6–10 पर 15% और 11 या अधिक पर 20%। टोकन और कूरियर पर छूट नहीं है। जहाँ जारीकर्ता और पोर्टल अनुमति दें, एक टोकन में 5 तक प्रमाणपत्र रखे जा सकते हैं, इसलिए प्रमाणपत्र और टोकन संख्या अलग-अलग भरें। बल्क ऑर्डर पेज खोलें या WhatsApp पर दोनों संख्याएं, प्रदाता, उत्पाद, वैधता और डिलीवरी राज्य भेजें।",
+    },
+  },
+  {
+    id: "processing",
+    phrases: ["how long does dsc take", "how long does a dsc take", "how long dsc take", "dsc kitne din", "processing time", "dsc processing", "how many days", "same day dsc", "delivery time"],
+    sources: ["timeline", "checklist"],
+    answer: {
+      en: "Most of the wait is identity verification, then issuance, and token delivery if you ordered one. A straightforward individual application is often issued the same working day after verification, while some take one to two working days; organisation and foreign applications can take longer. Nothing is guaranteed, and the Certifying Authority controls issuance. Keep names matching across documents, finish video verification promptly, and test portal registration before a deadline.",
+      hi: "अधिकतर इंतज़ार पहचान सत्यापन, फिर जारी होने, और टोकन ऑर्डर होने पर उसकी डिलीवरी का होता है। सीधा व्यक्तिगत आवेदन अक्सर सत्यापन के बाद उसी कार्यदिवस में जारी हो जाता है, कुछ में एक से दो कार्यदिवस लगते हैं; संस्था और विदेशी आवेदन अधिक समय ले सकते हैं। कोई गारंटी नहीं है और जारी करने का नियंत्रण Certifying Authority के पास है। दस्तावेज़ों में नाम एक जैसा रखें, वीडियो सत्यापन समय पर पूरा करें, और समय सीमा से पहले पोर्टल पंजीकरण जांचें।",
+    },
+  },
+  {
+    id: "esignHelp",
+    phrases: ["esign", "e-sign", "aadhaar esign", "aadhaar e-sign", "esign enough", "esign for tender", "esign or dsc", "electronic signature"],
+    sources: ["esign", "whichDsc"],
+    answer: {
+      en: "They are not interchangeable. Aadhaar eSign is an online signature service for an individual and needs an Aadhaar-linked mobile. A DSC on a USB token is what most business and government portals ask for login, bidding, filing and encryption. Use eSign only where the receiving service offers it; if a tender or portal names a DSC, confirm that an eSign signature is accepted before you rely on it.",
+      hi: "ये एक-दूसरे की जगह नहीं ले सकते। Aadhaar eSign व्यक्ति के लिए ऑनलाइन हस्ताक्षर सेवा है और इसके लिए Aadhaar से जुड़ा मोबाइल चाहिए। USB टोकन वाला DSC वही है जो अधिकतर बिज़नेस और सरकारी पोर्टल लॉगिन, बिड, फाइलिंग और encryption के लिए मांगते हैं। eSign केवल वहीं उपयोग करें जहाँ सेवा इसे स्वीकार करती हो; अगर टेंडर या पोर्टल DSC मांगता है, तो भरोसा करने से पहले पुष्टि करें कि eSign स्वीकार है।",
     },
   },
 ];

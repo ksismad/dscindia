@@ -377,3 +377,30 @@ test("Google reviews are fetched from the profile, never hand-written", async ()
   assert.match(fn, /method !== "GET"/);
   assert.doesNotMatch(fn, /console\.(log|error|warn)/, "the API key must never be logged");
 });
+
+test("courier is charged only when a token is shipped", () => {
+  assert.equal(priceData.courierCharge("own", 0), 0, "own token has nothing to ship");
+  assert.equal(priceData.courierCharge("precision", 0), 0, "no token means no dispatch");
+  assert.equal(priceData.courierCharge("precision", 1), priceData.courier);
+  assert.equal(priceData.courierCharge("mtoken", 3), priceData.courier);
+
+  const pricePage = documents.get("dsc-price-in-india.html");
+  assert.match(pricePage, /No charge with your own token/);
+  assert.match(documents.get("order.html"), /no courier charge with your own token/i);
+});
+
+test("the chat opens on request, stays quiet on mobile and keeps results visible", async () => {
+  const client = await readFile(path.join(root, "chatbot.js"), "utf8");
+  const styles = await readFile(path.join(root, "styles.css"), "utf8");
+
+  assert.match(client, /pointer: coarse/, "touch screens are treated as compact");
+  assert.match(client, /display-mode: standalone/, "installed app visits are detected");
+  assert.match(client, /if \(!alreadyOpened && !compactScreen\(\) && !appMode\(\)\)/, "no mobile auto-popup");
+  assert.match(client, /if \(focus && !compactScreen\(\)\)/, "no keyboard on open");
+  assert.match(client, /if \(!compactScreen\(\)\) input\.focus\(\)/, "no keyboard after an answer");
+  assert.match(client, /scrollToMessage\(message\)/, "the answer stays in view with its results");
+  assert.match(client, /\[data-chat-open\]/, "page buttons can open the chat");
+  assert.match(documents.get("index.html"), /data-chat-open/);
+  assert.match(styles, /\.dsc-chat-transcript \{ position: relative/);
+  assert.match(styles, /dsc-chat-launcher::after/);
+});

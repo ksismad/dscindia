@@ -347,6 +347,123 @@ const softwareFaq = {
   ],
 };
 
+const processingTimeFaq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Can I get a DSC the same day in India?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Sometimes, when the provider has a verification slot, the documents match and no manual review is needed. The Certifying Authority controls issuance, so a same-day DSC cannot be guaranteed for every applicant.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Does a 2-year or 3-year DSC take longer to issue?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Usually not. Validity changes the price and expiry date, not the identity verification process.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can I use the DSC before the USB token is delivered?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "It depends on the provider’s delivery method. Some certificates are bound to a token and cannot be used until the token arrives. Confirm the method before relying on a deadline.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What delays a DSC application most often?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Name or address mismatches, unclear documents, incomplete video verification, organisation documents, foreign applicant review, payment issues and token delivery problems are the usual causes.",
+      },
+    },
+  ],
+};
+
+const tokenDetectionFaq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Why does the portal say my DSC is not detected?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Common causes are a missing or wrong token driver, a missing portal signing component, an unsupported browser, a certificate that is not registered on the portal, or a signing versus encryption mismatch. A failed token is less common than a setup problem.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Do I need to reinstall Windows to fix DSC detection?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Practically never. Check the USB port, the exact token driver, the portal’s signing component and the certificate list first.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Should I share my token PIN so someone can fix it remotely?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No. Never share the token PIN, an OTP, a password or a private key. Use the provider’s official support process instead.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can I use the same DSC token on another computer?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Usually yes, after installing the correct driver on that computer. A managed laptop may block driver installation as a security policy.",
+      },
+    },
+  ],
+};
+
+const esignVsDscFaq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Is Aadhaar eSign legally valid?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Aadhaar eSign is an accepted electronic signature method where the receiving service supports it. Validity for a specific transaction still depends on the applicable law and the accepting portal’s rules.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can I use eSign for a government tender?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Only if the tender or portal explicitly accepts it. Many procurement portals require a registered DSC, and some require signing plus encryption.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can a foreign applicant use Aadhaar eSign?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Generally not, because Aadhaar eSign depends on Aadhaar and an Aadhaar-linked mobile number. Foreign applicants usually need a DSC from a provider that supports foreign documents.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Do I need both eSign and a DSC?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Only if different services require them. A DSC is normally needed for portal logins, bids and filings; eSign is used where a separate service offers it.",
+      },
+    },
+  ],
+};
+
 const pages = [
   { name: "index.html", route: "/", structuredData: [organization, website, faq, enquiryService] },
   { name: "privacy.html", route: "/privacy.html", title: "Privacy notice: what DSC India collects and avoids | DSC India" },
@@ -462,6 +579,24 @@ const pages = [
     name: "usb-token-for-dsc.html",
     route: "/usb-token-for-dsc.html",
     title: "USB token for DSC: compatibility and safety checks | DSC India",
+  },
+  {
+    name: "dsc-processing-time.html",
+    route: "/dsc-processing-time.html",
+    title: "How long does a DSC take? Realistic timeline | DSC India",
+    extraRecords: [processingTimeFaq],
+  },
+  {
+    name: "dsc-not-detected.html",
+    route: "/dsc-not-detected.html",
+    title: "DSC token not detected? Step-by-step fix | DSC India",
+    extraRecords: [tokenDetectionFaq],
+  },
+  {
+    name: "esign-vs-dsc.html",
+    route: "/esign-vs-dsc.html",
+    title: "eSign vs DSC: which one does your portal need? | DSC India",
+    extraRecords: [esignVsDscFaq],
   },
 ];
 

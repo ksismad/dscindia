@@ -523,6 +523,9 @@ if (priceCalculator) {
     : null;
   const catalog = globalThis.DSC_PRICES;
   const courierRate = Number(catalog?.courier ?? 100);
+  const courierFor = (tokenId, tokenQty) =>
+    catalog?.courierCharge?.(tokenId, tokenQty) ??
+    (tokenId === "own" || tokenQty < 1 ? 0 : courierRate);
   const tokenCapacity = Number(catalog?.tokenCapacity ?? 5);
 
   const selectedText = (select) =>
@@ -650,7 +653,7 @@ if (priceCalculator) {
     const certificateAfterDiscount = certificate - discount;
     const tokens = tokenPrice * tokenQty;
     const bulk = discountPercentValue > 0;
-    const courier = courierRate;
+    const courier = courierFor(tokenId, tokenQty);
     return {
       qty,
       tokenQty,
@@ -717,7 +720,14 @@ if (priceCalculator) {
     if (data.precisionToken) {
       rows.push(["Bulk PDF signing utility (Precision)", "Included"]);
     }
-    rows.push(["Courier, all India", currency.format(data.courier)]);
+    rows.push([
+      data.courier > 0
+        ? "Courier, all India"
+        : data.tokenId === "own"
+          ? "Courier (own token)"
+          : "Courier (no token)",
+      currency.format(data.courier),
+    ]);
     for (const [label, value] of rows) {
       const item = document.createElement("li");
       const name = document.createElement("span");
@@ -728,14 +738,20 @@ if (priceCalculator) {
       breakdown.append(item);
     }
     const tokenCapacityNote = `One token can store up to ${tokenCapacity} certificates where the issuer and portal allow it.`;
+    const courierNote =
+      data.courier > 0
+        ? "Courier is charged once per order."
+        : data.tokenId === "own"
+          ? "No courier charge when you use your own compatible token."
+          : "No courier charge because no token is included in this quote.";
     if (data.freeToken && data.tokenId !== "own") {
-      noteNode.textContent = `The USB token is free with your foreign individual DSC. Prices include GST; courier is ₹100 across India and international delivery is quoted separately. ${data.bulk ? `The ${data.discountPercent}% bulk discount applies to the certificate subtotal only. ` : ""}${tokenCapacityNote}`;
+      noteNode.textContent = `The USB token is free with your foreign individual DSC. Prices include GST; international delivery is quoted separately. ${courierNote} ${data.bulk ? `The ${data.discountPercent}% bulk discount applies to the certificate subtotal only. ` : ""}${tokenCapacityNote}`;
     } else if (data.bulk) {
-      noteNode.textContent = `Certificate prices include GST. A ${data.discountPercent}% bulk discount is applied to the certificate subtotal only; tokens and courier are not discounted. ${tokenCapacityNote} Confirm before sharing a token between different signers.`;
+      noteNode.textContent = `Certificate prices include GST. A ${data.discountPercent}% bulk discount is applied to the certificate subtotal only; tokens and courier are not discounted. ${courierNote} ${tokenCapacityNote} Confirm before sharing a token between different signers.`;
     } else if (data.precisionToken) {
-      noteNode.textContent = `Prices include GST. The Precision token includes the bulk PDF signing utility at no extra charge. Courier is charged once per order. ${tokenCapacityNote}`;
+      noteNode.textContent = `Prices include GST. The Precision token includes the bulk PDF signing utility at no extra charge. ${courierNote} ${tokenCapacityNote}`;
     } else {
-      noteNode.textContent = `Prices include GST for the certificate. Courier is charged once per order. ${tokenCapacityNote}`;
+      noteNode.textContent = `Prices include GST for the certificate. ${courierNote} ${tokenCapacityNote}`;
     }
     const tokenText = data.tokenId === "own"
       ? "own token"
@@ -743,9 +759,10 @@ if (priceCalculator) {
     const discountText = data.discount > 0
       ? `, ${data.discountPercent}% certificate discount`
       : "";
+    const courierText = data.courier > 0 ? "all-India courier" : "no courier needed";
     const message = data.bulk
-      ? `Hello, I would like a quote for ${data.qty} certificates${discountText}: ${providerSelect.value}, ${data.productLabel}, ${data.validityLabel}, ${tokenText}, all-India courier. Estimated total ${currency.format(data.total)}. Please confirm availability and delivery.`
-      : `Hello, I would like a quote for ${data.qty} × ${providerSelect.value} ${data.productLabel}, ${data.validityLabel}, ${tokenText}, with all-India courier. Estimated total ${currency.format(data.total)}. Please confirm availability.`;
+      ? `Hello, I would like a quote for ${data.qty} certificates${discountText}: ${providerSelect.value}, ${data.productLabel}, ${data.validityLabel}, ${tokenText}, ${courierText}. Estimated total ${currency.format(data.total)}. Please confirm availability and delivery.`
+      : `Hello, I would like a quote for ${data.qty} × ${providerSelect.value} ${data.productLabel}, ${data.validityLabel}, ${tokenText}, with ${courierText}. Estimated total ${currency.format(data.total)}. Please confirm availability.`;
     lastQuote = message;
     whatsappLink.href = `https://wa.me/917388288022?text=${encodeURIComponent(message)}`;
     if (bulkCopy) {
@@ -1095,7 +1112,9 @@ if (bulkBuilder) {
     const tokenData = catalog?.tokens?.find((item) => item.id === token.value);
     const tokenUnit = freeToken ? 0 : Number(tokenData?.price ?? 0);
     const tokenTotal = tokenUnit * tokenQty;
-    const courier = Number(catalog?.courier ?? 100);
+    const courier =
+      catalog?.courierCharge?.(token.value, tokenQty) ??
+      (ownToken || tokenQty < 1 ? 0 : Number(catalog?.courier ?? 100));
     const total = certificateTotal - discount + tokenTotal + courier;
     const productLabel = product.selectedOptions[0]?.textContent.trim() ?? product.value;
     const tokenLabel = token.selectedOptions[0]?.textContent.trim().replace(/\s+—.*$/, "") ?? token.value;
@@ -1119,7 +1138,12 @@ if (bulkBuilder) {
       const freeText = freeToken && !ownToken
         ? "The USB token is free with the foreign individual DSC. "
         : "";
-      note.textContent = `${freeText}${discountPercent ? `${discountPercent}% discount on the certificate subtotal: −${currency.format(discount)}. ` : "No certificate discount at this quantity. "}Tokens: ${currency.format(tokenTotal)}. Courier: ${currency.format(courier)}. Estimated total: ${currency.format(total)}. Token and courier charges are not discounted.`;
+      const courierText = courier > 0
+        ? `Courier: ${currency.format(courier)}. `
+        : ownToken
+          ? "No courier charge with your own token. "
+          : "No courier charge because no token is included. ";
+      note.textContent = `${freeText}${discountPercent ? `${discountPercent}% discount on the certificate subtotal: −${currency.format(discount)}. ` : "No certificate discount at this quantity. "}Tokens: ${currency.format(tokenTotal)}. ${courierText}Estimated total: ${currency.format(total)}. Token and courier charges are not discounted.`;
     }
   };
   tokenQuantityInput?.addEventListener("input", () => {

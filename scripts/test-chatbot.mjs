@@ -346,6 +346,7 @@ test("answers a price question locally with the published token and courier rate
   assert.match(body.answer, /₹100/);
   assert.match(body.answer, /GST/);
   assert.match(body.answer, /bulk PDF signing utility/i);
+  assert.match(body.answer, /own compatible token/i);
   assert.deepEqual(
     body.sources.map((source) => source.id),
     ["price", "token"],
@@ -401,6 +402,21 @@ test("stored answers cover portal choice, token software and bulk orders with a 
       "Can I get a bulk rate for 50 certificates?",
       "bulk-dsc-order.html",
       /20% for 11 or more/i,
+    ],
+    [
+      "How long does a DSC take?",
+      "dsc-processing-time.html",
+      /Certifying Authority controls issuance/i,
+    ],
+    [
+      "My DSC token is not detected by the portal",
+      "dsc-not-detected.html",
+      /token detection checklist/i,
+    ],
+    [
+      "Is eSign enough for a tender?",
+      "esign-vs-dsc.html",
+      /not interchangeable/i,
     ],
   ]) {
     const result = await handler(
@@ -532,6 +548,7 @@ class MockElement {
     this.disabled = false;
     this.scrollTop = 0;
     this.scrollHeight = 0;
+    this.offsetTop = 0;
   }
 
   append(...nodes) {
@@ -573,7 +590,8 @@ class MockElement {
   }
 }
 
-function makePage(sessionValues, fetchImpl) {
+function makePage(sessionValues, fetchImpl, options = {}) {
+  const { coarse = false, standalone = false, width = 1280 } = options;
   const body = new MockElement();
   body.classList = { toggle() {} };
   const timers = [];
@@ -588,6 +606,15 @@ function makePage(sessionValues, fetchImpl) {
   };
   const window = {
     location: { origin },
+    navigator: { standalone },
+    innerWidth: width,
+    matchMedia: (query) => ({
+      matches: query.includes("pointer: coarse")
+        ? coarse
+        : query.includes("display-mode: standalone")
+          ? standalone
+          : false,
+    }),
     sessionStorage: {
       getItem: (key) => sessionValues.get(key) ?? null,
       setItem: (key, value) => sessionValues.set(key, value),
@@ -1062,4 +1089,14 @@ test("homepage class guidance is sourced and state portraits are disclosed as il
   assert.match(homepage, /state is prefilled in WhatsApp only if you choose the button/);
   assert.match(homepage, /state-portrait-female/);
   assert.match(homepage, /state-portrait-male/);
+});
+
+test("compact and installed-app visits keep the chat closed until asked", async () => {
+  const client = await readFile(new URL("../chatbot.js", import.meta.url), "utf8");
+  for (const options of [{ coarse: true }, { standalone: true }, { width: 390 }]) {
+    const page = makePage(new Map(), undefined, options);
+    page.run(client);
+    assert.equal(page.timers.length, 0, `no auto-open for ${JSON.stringify(options)}`);
+    assert.equal(page.documentBody.children[0].children[1].hidden, true);
+  }
 });

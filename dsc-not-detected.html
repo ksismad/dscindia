@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10233f">
+    <meta name="description" content="Portal says DSC not detected? Check the token, driver, browser and certificate in a safe order, and learn when the problem is the portal rather than your certificate.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DSC token not detected? Step-by-step fix | DSC India">
+    <meta property="og:description" content="A safe diagnostic order for a USB DSC token that a portal or computer cannot see.">
+    <!-- SEO:PAGE -->
+    <title>DSC token not detected? Step-by-step fix | DSC India</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="DSC India home">
+        <span class="brand-mark" aria-hidden="true">DSC</span>
+        <span class="brand-name">DSC<span>India</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="./index.html#solutions">Choose by task</a>
+        <a href="./index.html#quote-checklist">Compare a quote</a>
+        <a href="./index.html#providers">Providers</a>
+        <a href="./index.html#guides">Guides</a>
+        <a href="./index.html#faq">FAQs</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-small button-outline" href="https://wa.me/917388288022?text=Hello%2C%20my%20DSC%20token%20is%20not%20being%20detected." target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+      </div>
+      <details class="mobile-menu">
+        <summary><span class="mobile-menu-icon" aria-hidden="true"></span><span>Menu</span></summary>
+        <nav aria-label="Mobile navigation">
+          <a href="./index.html#solutions">Choose by task</a>
+          <a href="./index.html#choice-guide">Find my next step</a>
+          <a href="./index.html#quote-checklist">Compare a quote</a>
+          <a href="./index.html#providers">Providers</a>
+          <a href="./index.html#guides">Guides</a>
+          <a href="./index.html#faq">FAQs</a>
+        </nav>
+      </details>
+    </header>
+    <main class="article-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./index.html">Home</a><span aria-hidden="true">/</span><span>Token not detected</span></nav>
+      <article>
+        <header class="article-header">
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span>Troubleshooting · USB token</span></p>
+          <h1>DSC token not detected? Work through these checks in order</h1>
+          <p class="article-lede">Most “DSC not detected” messages come from a driver, browser or portal problem rather than a failed certificate. Work from the simplest check to the most disruptive one, so you do not reinstall or reset things you did not need to touch.</p>
+          <p class="article-note">This is general technical guidance. Follow the portal’s own instructions and install software only from the token vendor’s official site.</p>
+        </header>
+        <div class="article-content">
+          <section>
+            <h2>First, identify where the certificate is missing</h2>
+            <p>The same error can mean different things. Before changing anything, note which of these is true:</p>
+            <ul>
+              <li>The computer does not show the token at all, even outside the portal.</li>
+              <li>Windows sees the token, but the portal says no certificate was found.</li>
+              <li>The certificate appears, but signing fails at the PIN or confirmation step.</li>
+              <li>The portal sees a certificate but rejects the capability, for example when it expects encryption as well as signing.</li>
+            </ul>
+            <p>That answer decides whether you are fixing hardware, drivers, the browser, portal registration or the certificate itself.</p>
+          </section>
+          <section>
+            <h2>The checks, from safest to most disruptive</h2>
+            <ol>
+              <li><strong>Reconnect the token properly.</strong> Use a direct USB port rather than a hub or a monitor port. If the token has an indicator light, confirm it is on. Try one other port before moving on.</li>
+              <li><strong>Confirm the exact model.</strong> Precision (InnaITKey), mToken, ePass and ProxKey tokens use different middleware. Install the driver for the model printed on the token, not a similarly named product.</li>
+              <li><strong>Close other signing tools.</strong> Two certificate utilities can compete for the same device. Close other token managers, signing agents and old portal windows, then reconnect.</li>
+              <li><strong>Install the driver as an administrator.</strong> Use the vendor’s official download, match the 32-bit or 64-bit build to Windows, and restart the computer after installation.</li>
+              <li><strong>Check the certificate in Windows.</strong> Open the Windows certificate manager and look under Personal certificates. If the certificate is not there, the token middleware is not exposing it yet, so the portal cannot see it either.</li>
+              <li><strong>Use a supported browser and the portal’s signing component.</strong> Current Chrome, Edge or Firefox usually work, but some portals require their own signing extension or agent. Install only what the portal itself links to.</li>
+              <li><strong>Confirm the portal expects your certificate type.</strong> A signing-only certificate may be rejected where the portal asks for signing and encryption. This is a product mismatch, not a driver fault.</li>
+              <li><strong>Try another computer.</strong> If the token works elsewhere, the problem is on the original machine. If it fails everywhere, the token or certificate needs provider support.</li>
+              <li><strong>Check expiry and registration.</strong> An expired certificate, or one not yet registered and approved on the portal, can look like a detection failure.</li>
+            </ol>
+            <p>Official download pages for the two tokens this site supplies are on the <a class="inline-link" href="./dsc-token-software-download.html">Precision and mToken software guide</a>.</p>
+          </section>
+          <section>
+            <h2>Match the symptom to the likely cause</h2>
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <caption>Start with the matching row. Do not reinstall everything at once.</caption>
+                <thead><tr><th scope="col">What you see</th><th scope="col">Likely cause</th><th scope="col">Next step</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">No light, no device sound, nothing in Windows</th><td>Port, cable or token hardware</td><td>Try another port and computer; if it stays dead, ask the provider about the token</td></tr>
+                  <tr><th scope="row">Token appears in Windows but not in the portal</th><td>Browser signing component or portal agent</td><td>Install the portal’s own component, restart the browser, retry</td></tr>
+                  <tr><th scope="row">Certificate missing from the Windows certificate list</th><td>Wrong or missing middleware</td><td>Install the exact vendor driver as administrator and restart</td></tr>
+                  <tr><th scope="row">Portal finds the certificate but rejects it</th><td>Signing versus encryption mismatch, or registration missing</td><td>Check the portal requirement and the certificate’s registration status</td></tr>
+                  <tr><th scope="row">Signing fails after the PIN prompt</th><td>Wrong PIN, locked token or blocked signing tool</td><td>Use the vendor tool to check the remaining attempts; do not keep guessing</td></tr>
+                  <tr><th scope="row">Works on one computer, fails on another</th><td>Managed laptop, missing driver or security policy</td><td>Ask that machine’s administrator before changing system settings</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section>
+            <h2>What not to do</h2>
+            <ul>
+              <li>Do not share your token PIN, OTP, password or private key with anyone who offers to “fix it” in a chat.</li>
+              <li>Do not install a driver sent over WhatsApp or downloaded from an unofficial mirror. Use the vendor’s official page.</li>
+              <li>Do not keep guessing the PIN. Repeated wrong attempts can lock the token, and unlocking may need the provider.</li>
+              <li>Do not disable antivirus or security software permanently. On a managed laptop, involve IT instead.</li>
+              <li>Do not assume a new certificate is needed. A detection problem is usually fixed without buying another DSC.</li>
+            </ul>
+          </section>
+          <section>
+            <h2>When it is time to contact the provider</h2>
+            <p>Ask the provider when the token is not recognised on two different computers, the correct driver installs but the device still does not appear, the token is physically damaged, or the PIN is locked and the vendor tool cannot reset it. Tell them the token model, the operating system, the browser and the exact error message. That is more useful than “it is not working”.</p>
+            <p>If the certificate is simply close to expiry, check the <a class="inline-link" href="./dsc-renewal.html">renewal checklist</a> before ordering a replacement.</p>
+          </section>
+          <section>
+            <h2>Common questions</h2>
+            <details>
+              <summary>Do I need to reinstall Windows to fix this?</summary>
+              <p>Practically never. Start with the port, the correct driver and the portal’s signing component. A full reinstall is a last resort and usually unnecessary.</p>
+            </details>
+            <details>
+              <summary>Will the portal work in any browser?</summary>
+              <p>Not necessarily. Some portals support only certain browsers or require their own agent. Check the portal’s help page rather than installing several browsers at random.</p>
+            </details>
+            <details>
+              <summary>Can I use the same token on a different computer?</summary>
+              <p>Usually yes, after installing the correct driver there. A locked-down office laptop may block driver installation, which is a policy issue rather than a certificate issue.</p>
+            </details>
+            <details>
+              <summary>The certificate is valid. Why does the portal still reject it?</summary>
+              <p>Common reasons are a missing portal registration or approval, a signer that is not mapped to the right role, or a certificate capability the portal does not accept for that action. Check the portal’s specific requirement.</p>
+            </details>
+          </section>
+          <aside class="article-callout">
+            <h2>Tell us the token model and the exact error</h2>
+            <p>We can narrow down whether the issue is the driver, the browser, the portal or the token itself. Never send the token PIN, an OTP, a password or a private key.</p>
+            <a class="button button-primary" href="https://wa.me/917388288022?text=Hello%2C%20my%20DSC%20token%20is%20not%20detected.%20Token%20model%3A%20%20Error%3A%20" target="_blank" rel="noopener noreferrer">Ask about my token on WhatsApp <span aria-hidden="true">↗</span></a>
+          </aside>
+          <nav class="related-guides" aria-label="Related guides">
+            <h2>Related guides</h2>
+            <ul>
+              <li><a href="./dsc-token-software-download.html">Precision and mToken driver downloads</a></li>
+              <li><a href="./usb-token-for-dsc.html">USB token compatibility and safety</a></li>
+              <li><a href="./dsc-renewal.html">Renewing an expiring DSC</a></li>
+              <li><a href="./which-dsc-do-i-need.html">Which DSC does my portal need?</a></li>
+            </ul>
+          </nav>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="brand brand-footer" href="./index.html"><span class="brand-mark" aria-hidden="true">DSC</span><span class="brand-name">DSC<span>India</span></span></a>
+        <p>Authorised DSC dealer and reseller operated by OFA Business Solutions. Certificates are issued by the relevant licensed Certifying Authority.</p>
+        <a class="footer-whatsapp" href="https://wa.me/917388288022?text=Hello%2C%20I%20have%20a%20question%20about%20a%20Digital%20Signature%20Certificate." target="_blank" rel="noopener noreferrer">+91 73882 88022 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> DSC India · OFA Business Solutions</span><a href="./about.html">About</a><a href="./contact.html">Contact</a><a href="./dsc-in-gorakhpur.html">Gorakhpur appointments</a><a href="./privacy.html">Privacy notice</a></div>
+    </footer>
+  </body>
+</html>
