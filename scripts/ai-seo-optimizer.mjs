@@ -26,6 +26,8 @@ const pages = [
   "dsc-processing-time.html",
   "dsc-not-detected.html",
   "esign-vs-dsc.html",
+  "fips-140-3-dsc-token.html",
+  "emsigner-3-3-gst.html",
 ];
 
 const responseSchema = {

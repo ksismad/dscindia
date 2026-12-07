@@ -184,6 +184,18 @@ const sources = {
     summary: "When Aadhaar eSign is enough and when a portal requires a token-based DSC, including signing and encryption.",
     keywords: ["esign", "e-sign", "aadhaar", "electronic signature", "otp"],
   },
+  fipsToken: {
+    title: "FIPS 140-3 DSC tokens: what changed in 2026",
+    url: `${site}/fips-140-3-dsc-token.html`,
+    summary: "What the CCA token migration of 21 September 2026 means for an existing DSC, a renewal and a new token.",
+    keywords: ["fips", "fips 140-3", "fips 140-2", "token migration", "old token", "renewal token"],
+  },
+  emsigner: {
+    title: "emSigner 3.3 for GST: DSC signing errors explained",
+    url: `${site}/emsigner-3-3-gst.html`,
+    summary: "Why a new token will not sign on the GST portal, and the safe order of version, driver and browser checks.",
+    keywords: ["emsigner", "em signer", "gst signing", "signing error", "gst dsc"],
+  },
   bulkOrder: {
     title: "Bulk DSC orders",
     url: `${site}/bulk-dsc-order.html`,
@@ -795,6 +807,24 @@ const intents = [
     answer: {
       en: "They are not interchangeable. Aadhaar eSign is an online signature service for an individual and needs an Aadhaar-linked mobile. A DSC on a USB token is what most business and government portals ask for login, bidding, filing and encryption. Use eSign only where the receiving service offers it; if a tender or portal names a DSC, confirm that an eSign signature is accepted before you rely on it.",
       hi: "ये एक-दूसरे की जगह नहीं ले सकते। Aadhaar eSign व्यक्ति के लिए ऑनलाइन हस्ताक्षर सेवा है और इसके लिए Aadhaar से जुड़ा मोबाइल चाहिए। USB टोकन वाला DSC वही है जो अधिकतर बिज़नेस और सरकारी पोर्टल लॉगिन, बिड, फाइलिंग और encryption के लिए मांगते हैं। eSign केवल वहीं उपयोग करें जहाँ सेवा इसे स्वीकार करती हो; अगर टेंडर या पोर्टल DSC मांगता है, तो भरोसा करने से पहले पुष्टि करें कि eSign स्वीकार है।",
+    },
+  },
+  {
+    id: "fipsToken",
+    phrases: ["fips", "fips 140-3", "fips 140-2", "token migration", "old token", "token change", "september 2026", "new token rule", "migration deadline", "fips certified"],
+    sources: ["fipsToken", "token", "renewal"],
+    answer: {
+      en: "The CCA required Certifying Authorities to stop issuing DSCs in FIPS 140-2 modules by 21 September 2026. A DSC already downloaded into a FIPS 140-2 token on or before that date can generally keep working until the certificate expires, but the older module generally cannot be used for an ordinary renewal or a fresh download. The CCA allows a limited one-time reissuance for the remaining validity through the issuer. Confirm the exact position with your issuer before paying for a replacement, and do not treat “FIPS 140-3 Level 3” as a blanket legal requirement; the requirement is a validated hardware module at the level the CCA specifies.",
+      hi: "CCA ने 21 सितंबर 2026 तक FIPS 140-2 मॉड्यूल में DSC जारी करना बंद करने का निर्देश दिया। उस तारीख तक FIPS 140-2 टोकन में डाउनलोड किया गया DSC आमतौर पर प्रमाणपत्र की समाप्ति तक चल सकता है, लेकिन पुराना मॉड्यूल सामान्य नवीनीकरण या नए डाउनलोड के लिए आमतौर पर उपयोग नहीं किया जा सकता। CCA शेष वैधता के लिए सीमित एक बार पुनः जारी करने की अनुमति देता है। बदलाव के लिए भुगतान से पहले जारीकर्ता से पुष्टि करें, और “FIPS 140-3 Level 3” को हर टोकन के लिए सामान्य अनिवार्यता न मानें।",
+    },
+  },
+  {
+    id: "emsigner",
+    phrases: ["emsigner", "em signer", "emsigner error", "signing error", "signing failed", "not signing", "gst signing", "gst dsc not working", "dsc not signing", "gst portal error", "signing component"],
+    sources: ["emsigner", "tokenHelp", "software"],
+    answer: {
+      en: "emSigner is the signing component the GST portal uses to reach your token. The GST helpdesk published emSigner 3.3 for compatibility with tokens issued on or after 21 September 2026, and describes it as backward-compatible. If signing fails, install the version the GST portal currently links to, close other signing tools, reconnect the token, confirm the exact driver for the token model, restart the browser and check the certificate in the Windows certificate list. That version requirement is specific to GST; MCA, income tax and DGFT publish their own instructions. Never share the token PIN or an OTP.",
+      hi: "emSigner वह साइनिंग कंपोनेंट है जिससे GST पोर्टल आपके टोकन तक पहुँचता है। GST हेल्पडेस्क ने 21 सितंबर 2026 के बाद जारी टोकन के लिए emSigner 3.3 प्रकाशित किया और इसे पुराने टोकन के साथ संगत बताया। साइनिंग विफल होने पर GST पोर्टल द्वारा लिंक किया गया संस्करण इंस्टॉल करें, अन्य साइनिंग टूल बंद करें, टोकन फिर से जोड़ें, सही ड्राइवर जांचें, ब्राउज़र पुनः आरंभ करें और Windows प्रमाणपत्र सूची में प्रमाणपत्र देखें। यह संस्करण आवश्यकता केवल GST के लिए है; MCA, income tax और DGFT के अपने निर्देश हैं। टोकन PIN या OTP कभी साझा न करें।",
     },
   },
 ];

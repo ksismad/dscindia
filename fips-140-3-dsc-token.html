@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10233f">
+    <meta name="description" content="The CCA stopped new DSC issuance in FIPS 140-2 modules on 21 September 2026. What still works, what needs a new token, and how to check yours.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="FIPS 140-3 DSC tokens: what changed in 2026 | DSC India">
+    <meta property="og:description" content="What the CCA token migration means for an existing DSC, a renewal and a new application.">
+    <!-- SEO:PAGE -->
+    <title>FIPS 140-3 DSC tokens: what changed in 2026 | DSC India</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="DSC India home">
+        <span class="brand-mark" aria-hidden="true">DSC</span>
+        <span class="brand-name">DSC<span>India</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="./index.html#solutions">Choose by task</a>
+        <a href="./index.html#quote-checklist">Compare a quote</a>
+        <a href="./index.html#providers">Providers</a>
+        <a href="./index.html#guides">Guides</a>
+        <a href="./index.html#faq">FAQs</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-small button-outline" href="https://wa.me/917388288022?text=Hello%2C%20I%20have%20a%20question%20about%20the%20FIPS%20140-3%20DSC%20token%20change." target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+      </div>
+      <details class="mobile-menu">
+        <summary><span class="mobile-menu-icon" aria-hidden="true"></span><span>Menu</span></summary>
+        <nav aria-label="Mobile navigation">
+          <a href="./index.html#solutions">Choose by task</a>
+          <a href="./index.html#choice-guide">Find my next step</a>
+          <a href="./index.html#quote-checklist">Compare a quote</a>
+          <a href="./index.html#providers">Providers</a>
+          <a href="./index.html#guides">Guides</a>
+          <a href="./index.html#faq">FAQs</a>
+        </nav>
+      </details>
+    </header>
+    <main class="article-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./index.html">Home</a><span aria-hidden="true">/</span><span>FIPS 140-3 tokens</span></nav>
+      <article>
+        <header class="article-header">
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span>Token rules · Updated December 2026</span></p>
+          <h1>FIPS 140-3 DSC tokens: what changed on 21 September 2026</h1>
+          <p class="article-lede">The Controller of Certifying Authorities set 21 September 2026 as the date after which Certifying Authorities were to stop issuing Digital Signature Certificates in FIPS 140-2 modules. That date has passed, and the most common question we receive is simple: does my existing DSC stop working now?</p>
+          <p class="article-note">This page summarises the public CCA position as of December 2026. Rules and exceptions are set by the CCA, so confirm the current requirement with your issuer before you pay for a replacement.</p>
+        </header>
+        <div class="article-content">
+          <section>
+            <h2>The short answer</h2>
+            <p>A DSC that was already downloaded into a FIPS 140-2 token on or before 21 September 2026 can usually keep working until that certificate expires. What changed is the next step: the older module generally cannot be used for an ordinary renewal or for a fresh DSC download. So the transition is less “everything expired” and more “my current certificate is fine, but my next one needs a newer token”.</p>
+          </section>
+          <section>
+            <h2>What the CCA actually changed</h2>
+            <p>The CCA’s migration advisory moved India’s DSC ecosystem from FIPS 140-2 to FIPS 140-3 for cryptographic modules. Certifying Authorities were required to stop issuing DSCs in FIPS 140-2 modules by 21 September 2026, subject to the exceptions in the advisory. Separately, the CCA’s security requirements for crypto devices describe the hardware protection expected of the module that stores your private key.</p>
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <caption>How the change affects common situations. Confirm exceptions with your issuer.</caption>
+                <thead><tr><th scope="col">Your situation</th><th scope="col">What it usually means now</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Valid DSC downloaded into a FIPS 140-2 token before 21 September 2026</th><td>Can generally continue until the certificate expires. It did not expire because of the date.</td></tr>
+                  <tr><th scope="row">Same token, ordinary renewal or a fresh DSC download</th><td>Generally not permitted after the cutoff. Expect to move to a FIPS 140-3 module.</td></tr>
+                  <tr><th scope="row">Applying for a brand-new DSC</th><td>Issued in a FIPS 140-3 module. A token you bought years ago may not be usable.</td></tr>
+                  <tr><th scope="row">Active DSC that needs reissuance to the same user</th><td>The CCA allows a limited one-time reissuance in the older module for the remaining validity, through the issuer’s process.</td></tr>
+                  <tr><th scope="row">Certain government organisations</th><td>Narrow conditions apply, and that allowance is not open-ended. It is not a general extension for businesses.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section>
+            <h2>Does my existing DSC still work?</h2>
+            <p>If the certificate is valid, the token is in your hands and signing works on the portal today, there is usually nothing to replace immediately. The certificate carries its own validity dates; the migration date does not overwrite them.</p>
+            <p>The practical risk is timing. A renewal that used to be a five-minute top-up can now require a new token, a fresh application step and a courier wait. If your certificate expires close to a bid, a filing deadline or a financial year end, start the renewal earlier than you did last time.</p>
+            <p>If signing has already stopped working, find out whether the problem is the certificate, the token or the portal before buying anything. The <a class="inline-link" href="./dsc-not-detected.html">token detection checklist</a> separates those cases.</p>
+          </section>
+          <section>
+            <h2>Can I reuse my old token for a renewal?</h2>
+            <p>Under the migration, an existing FIPS 140-2 module generally cannot be used for an ordinary renewal or for a fresh DSC download after the cutoff. That is the change most people notice: the token still looks fine and still holds a working certificate, but it is not the vehicle for the next certificate.</p>
+            <p>Before you assume the worst, ask your issuer two specific questions: whether the module you hold is still permitted for renewal, and whether any exception applies to your case. “Is my token supported?” invites a guess. “Can this exact model be used to issue my renewal after 21 September 2026?” gets a real answer.</p>
+            <p>If you need a new token, the published <a class="inline-link" href="./usb-token-for-dsc.html">USB token checks</a> explain what to confirm about the model and the validation claimed for it.</p>
+          </section>
+          <section>
+            <h2>What about reissuing an active certificate?</h2>
+            <p>Reissuance is not the same as renewal. Renewal creates a new validity period. Reissuance replaces a certificate for the validity that is already left. The CCA advisory describes a limited one-time reissuance to the same user, in the older module, for the remaining validity, through the issuer’s due process. That is a specific exception, not a way to keep using the old token indefinitely.</p>
+            <p>If your issuer says your active certificate must be reissued, ask them to confirm in writing which route applies, what it costs, and whether it changes your expiry date.</p>
+          </section>
+          <section>
+            <h2>Is FIPS 140-3 Level 3 mandatory for every token?</h2>
+            <p>Not in the way it is often repeated online. The CCA’s security requirements for cryptographic devices describe storing the subscriber’s private key in a hardware cryptographic module validated to FIPS 140-2 or 140-3 at Level 2 or higher for the applicable DSC requirement. Individual products can carry a higher validation level, and some do. A blanket claim that every DSC token must be “FIPS 140-3 Level 3” is a simplification, not the text of the requirement.</p>
+            <p>What matters when you buy is narrower and more useful: the exact model, the exact module, the validation it claims, and whether your issuer will issue your certificate into it. Ask for that in writing.</p>
+          </section>
+          <section>
+            <h2>How to tell what you are holding</h2>
+            <ol>
+              <li>Read the model name printed on the token, not the brand name on the box.</li>
+              <li>Open the vendor’s token utility and check the device and certificate details it reports.</li>
+              <li>Ask the issuer which module your certificate was issued into and on what date.</li>
+              <li>Confirm the certificate’s expiry date before planning a renewal.</li>
+              <li>Keep the invoice that shows the model you were sold, in case support asks for it later.</li>
+            </ol>
+            <p>Do not send the token PIN, an OTP, a password or a private key to anyone who offers to check it for you, including in a chat.</p>
+          </section>
+          <section>
+            <h2>What this means for a new DSC</h2>
+            <p>For a new application the migration is mostly invisible: the certificate is issued into a current module. What changes is the lead time if a physical token has to reach you, and the need to confirm that the portal you use supports the token you receive. Some portals also had to update their own signing components around the same transition, which is why a working token can still fail on one specific portal.</p>
+            <p>If a portal asks for a newer signing component, see <a class="inline-link" href="./emsigner-3-3-gst.html">emSigner 3.3 and the GST portal</a> for the version question on GST specifically.</p>
+          </section>
+          <section>
+            <h2>Common questions</h2>
+            <details>
+              <summary>Did my DSC expire on 21 September 2026?</summary>
+              <p>No. A certificate downloaded into a FIPS 140-2 module on or before that date can generally continue until its own expiry. The migration date affected new issuance and renewal, not the validity you already had.</p>
+            </details>
+            <details>
+              <summary>Do I have to buy a new token right now?</summary>
+              <p>Only if you are renewing, applying for a new certificate, or your current certificate is failing. If your existing certificate is valid and signing works, you can usually wait until closer to expiry — but plan the extra time.</p>
+            </details>
+            <details>
+              <summary>Will my old token work for a renewal next year?</summary>
+              <p>Under the advisory, an existing FIPS 140-2 module generally cannot be used for an ordinary renewal after the cutoff. Confirm with your issuer whether any exception applies to your exact case.</p>
+            </details>
+            <details>
+              <summary>Is a FIPS 140-3 token more expensive?</summary>
+              <p>Token pricing is set by the seller and can change. Check the published <a class="inline-link" href="./dsc-price-in-india.html">price list</a> and confirm the token charge for the model you will actually receive.</p>
+            </details>
+            <details>
+              <summary>Who decides whether my token is acceptable?</summary>
+              <p>The issuing Certifying Authority decides what it will issue into, and the portal decides what it will accept for signing. Verify both before a deadline.</p>
+            </details>
+          </section>
+          <aside class="article-callout">
+            <h2>Not sure whether you need a new token?</h2>
+            <p>Tell us the token model, the certificate expiry date and the portal where signing is failing. We will explain the current options and the realistic lead time. Enter OTPs and PINs yourself; never share passwords or private keys.</p>
+            <a class="button button-primary" href="https://wa.me/917388288022?text=Hello%2C%20I%20need%20help%20with%20the%20FIPS%20140-3%20token%20change.%20Token%20model%3A%20%20Certificate%20expiry%3A%20%20Portal%3A%20" target="_blank" rel="noopener noreferrer">Check my token on WhatsApp <span aria-hidden="true">↗</span></a>
+          </aside>
+          <section>
+            <h2>Official sources</h2>
+            <ul>
+              <li><a class="inline-link" href="https://cca.gov.in/sites/files/pdf/news/Advisory_on_Migration_from_FIPS_140-2_to_FIPS_140-3.pdf" target="_blank" rel="noopener noreferrer">CCA advisory on migration from FIPS 140-2 to FIPS 140-3 ↗</a></li>
+              <li><a class="inline-link" href="https://cca.gov.in/guidelines.html" target="_blank" rel="noopener noreferrer">CCA guidelines, including security requirements for crypto devices ↗</a></li>
+              <li><a class="inline-link" href="https://www.cca.gov.in/sites/files/pdf/news/Compatibility_with_SHA-2_and_FIPS_140-3_Compliant_Cryptographic_Devices.pdf" target="_blank" rel="noopener noreferrer">CCA advisory on SHA-2 and FIPS 140-3 compatibility ↗</a></li>
+            </ul>
+          </section>
+          <nav class="related-guides" aria-label="Related guides">
+            <h2>Related guides</h2>
+            <ul>
+              <li><a href="./usb-token-for-dsc.html">USB token compatibility and safety</a></li>
+              <li><a href="./dsc-renewal.html">Renewing an expiring DSC</a></li>
+              <li><a href="./dsc-not-detected.html">Token not detected: step-by-step fix</a></li>
+              <li><a href="./emsigner-3-3-gst.html">emSigner 3.3 and GST signing errors</a></li>
+              <li><a href="./dsc-price-in-india.html">DSC price list including GST</a></li>
+            </ul>
+          </nav>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="brand brand-footer" href="./index.html"><span class="brand-mark" aria-hidden="true">DSC</span><span class="brand-name">DSC<span>India</span></span></a>
+        <p>Authorised DSC dealer and reseller operated by OFA Business Solutions. Certificates are issued by the relevant licensed Certifying Authority.</p>
+        <a class="footer-whatsapp" href="https://wa.me/917388288022?text=Hello%2C%20I%20have%20a%20question%20about%20a%20Digital%20Signature%20Certificate." target="_blank" rel="noopener noreferrer">+91 73882 88022 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> DSC India · OFA Business Solutions</span><a href="./about.html">About</a><a href="./contact.html">Contact</a><a href="./dsc-in-gorakhpur.html">Gorakhpur appointments</a><a href="./privacy.html">Privacy notice</a></div>
+    </footer>
+  </body>
+</html>

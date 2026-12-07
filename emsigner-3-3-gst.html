@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10233f">
+    <meta name="description" content="GST portal asking for emSigner 3.3? What the version change means for a new DSC token, and a safe order of checks when signing fails.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="emSigner 3.3 for GST: DSC signing errors explained | DSC India">
+    <meta property="og:description" content="Who needs emSigner 3.3 on the GST portal, and what to check when a new DSC token will not sign.">
+    <!-- SEO:PAGE -->
+    <title>emSigner 3.3 for GST: DSC signing errors explained | DSC India</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="DSC India home">
+        <span class="brand-mark" aria-hidden="true">DSC</span>
+        <span class="brand-name">DSC<span>India</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="./index.html#solutions">Choose by task</a>
+        <a href="./index.html#quote-checklist">Compare a quote</a>
+        <a href="./index.html#providers">Providers</a>
+        <a href="./index.html#guides">Guides</a>
+        <a href="./index.html#faq">FAQs</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-small button-outline" href="https://wa.me/917388288022?text=Hello%2C%20my%20DSC%20is%20not%20signing%20on%20the%20GST%20portal%20with%20emSigner." target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+      </div>
+      <details class="mobile-menu">
+        <summary><span class="mobile-menu-icon" aria-hidden="true"></span><span>Menu</span></summary>
+        <nav aria-label="Mobile navigation">
+          <a href="./index.html#solutions">Choose by task</a>
+          <a href="./index.html#choice-guide">Find my next step</a>
+          <a href="./index.html#quote-checklist">Compare a quote</a>
+          <a href="./index.html#providers">Providers</a>
+          <a href="./index.html#guides">Guides</a>
+          <a href="./index.html#faq">FAQs</a>
+        </nav>
+      </details>
+    </header>
+    <main class="article-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./index.html">Home</a><span aria-hidden="true">/</span><span>emSigner 3.3</span></nav>
+      <article>
+        <header class="article-header">
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span>GST portal · Signing component</span></p>
+          <h1>emSigner 3.3 and the GST portal: why a new DSC token will not sign</h1>
+          <p class="article-lede">Since the DSC token migration of 21 September 2026, the GST portal has needed an updated signing component to work with tokens issued after that date. If your certificate is valid and the portal still refuses to sign, the version of emSigner is one of the first things to check.</p>
+          <p class="article-note">Portal instructions change. This page explains the version question and the order of checks; the GST portal’s own help page is the authority for your account.</p>
+        </header>
+        <div class="article-content">
+          <section>
+            <h2>What emSigner is</h2>
+            <p>emSigner is the small signing application the GST portal uses to talk to your USB token. The browser does not sign a GST return directly. The portal hands the signing request to emSigner, which asks your token to sign using the private key that never leaves the device.</p>
+            <p>That design is why a “DSC not working” message is rarely about the certificate itself. It is usually about the chain: token, driver, signing component, browser, then the portal.</p>
+          </section>
+          <section>
+            <h2>Why the version changed</h2>
+            <p>Tokens issued from 21 September 2026 use newer cryptographic modules. The GST portal’s official helpdesk published an advisory on emSigner version 3.3 to provide compatibility with USB DSC tokens issued on or after that date, describing 3.3 as backward-compatible with existing tokens.</p>
+            <p>In practice that means two different users can need two different things:</p>
+            <ul>
+              <li><strong>A token issued before the cutoff</strong> may keep working with the version already installed. Updating is still usually the safer choice if the portal asks for it.</li>
+              <li><strong>A token issued on or after 21 September 2026</strong> generally needs the updated emSigner to be recognised by the GST portal at all.</li>
+            </ul>
+            <p>The version requirement is a GST portal requirement. Do not assume the same version applies to MCA, income tax, DGFT or a state e-tender portal; each portal publishes its own instructions.</p>
+          </section>
+          <section>
+            <h2>Check these in order</h2>
+            <ol>
+              <li><strong>Open the GST portal’s own emSigner help page.</strong> Download the version it links to, not a copy forwarded on chat or found on a download aggregator.</li>
+              <li><strong>Close the old signing application.</strong> emSigner and other signing agents can compete for the same token. Quit them, then reconnect the token.</li>
+              <li><strong>Install as an administrator and restart the browser.</strong> A signing component that installs without the right permissions can appear on the machine but stay invisible to the portal.</li>
+              <li><strong>Confirm the token driver matches the exact model.</strong> A Precision token, an mToken and an ePass token do not share middleware.</li>
+              <li><strong>Check the certificate is visible in Windows.</strong> If the token middleware is not exposing the certificate, the portal cannot use it either.</li>
+              <li><strong>Use a supported browser.</strong> Try the current version of a browser the portal lists, on a clean profile if an extension may be interfering.</li>
+              <li><strong>Confirm the certificate dates and registration.</strong> An expired certificate, or a signer not yet mapped to the right GSTIN role, fails in ways that look like a version problem.</li>
+            </ol>
+            <p>If the token is not detected at all, work through the <a class="inline-link" href="./dsc-not-detected.html">token detection checklist</a> before reinstalling anything else.</p>
+          </section>
+          <section>
+            <h2>Match the message to the cause</h2>
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <caption>Start with the row that matches what you see. Do not reinstall everything at once.</caption>
+                <thead><tr><th scope="col">What you see</th><th scope="col">Likely cause</th><th scope="col">Next step</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">“Please install emSigner” even though it is installed</th><td>Old version, or the browser cannot reach the local service</td><td>Install the version the portal links to, restart the browser, retry</td></tr>
+                  <tr><th scope="row">Signing window opens but no certificate is listed</th><td>Token driver missing, or another signing tool is holding the token</td><td>Close other signing tools, reconnect the token, check the Windows certificate list</td></tr>
+                  <tr><th scope="row">Certificate listed, signing fails at the PIN step</th><td>Wrong PIN, locked token, or a blocked signing call</td><td>Check remaining attempts in the vendor utility; do not keep guessing</td></tr>
+                  <tr><th scope="row">Works on one computer, fails on another</th><td>Managed laptop, missing driver or security policy</td><td>Ask that machine’s administrator before changing system settings</td></tr>
+                  <tr><th scope="row">Worked last month, fails after a token change</th><td>Token issued after the migration, older signing component</td><td>Update emSigner to the version the GST portal currently links to</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section>
+            <h2>What not to do</h2>
+            <ul>
+              <li>Do not share your token PIN, an OTP, a password or a private key with anyone who offers to fix it in a chat.</li>
+              <li>Do not install a signing component sent over WhatsApp or downloaded from an unofficial mirror.</li>
+              <li>Do not disable antivirus or browser security permanently to make signing work.</li>
+              <li>Do not buy a new DSC because one portal refused to sign. Confirm the version and driver first.</li>
+              <li>Do not keep guessing a PIN. Repeated wrong attempts can lock the token.</li>
+            </ul>
+          </section>
+          <section>
+            <h2>Common questions</h2>
+            <details>
+              <summary>Do I need emSigner 3.3 for a token issued before September 2026?</summary>
+              <p>The updated version is described as backward-compatible, so it is normally safe to update. Follow the version the GST portal currently links to; if signing already works, change one thing at a time.</p>
+            </details>
+            <details>
+              <summary>Is emSigner 3.3 required for MCA, income tax or DGFT?</summary>
+              <p>Do not assume so. The 3.3 advisory was a GST portal requirement. Each portal publishes its own signing component and version instructions.</p>
+            </details>
+            <details>
+              <summary>The certificate is valid. Why does GST still reject it?</summary>
+              <p>Common reasons are an out-of-date signing component, a missing or wrong token driver, a signer not mapped to the GSTIN role, or a certificate that is not the one registered on the portal.</p>
+            </details>
+            <details>
+              <summary>Can I sign from a different computer?</summary>
+              <p>Usually yes, after installing the correct token driver and signing component there. A locked-down office laptop may block both, which is a policy issue rather than a certificate fault.</p>
+            </details>
+          </section>
+          <aside class="article-callout">
+            <h2>Tell us the token model and the exact message</h2>
+            <p>We can narrow down whether the issue is the signing component, the driver, the browser or the certificate. Never send the token PIN, an OTP, a password or a private key.</p>
+            <a class="button button-primary" href="https://wa.me/917388288022?text=Hello%2C%20my%20DSC%20is%20not%20signing%20on%20the%20GST%20portal.%20Token%20model%3A%20%20emSigner%20version%3A%20%20Message%3A%20" target="_blank" rel="noopener noreferrer">Ask about my GST signing error <span aria-hidden="true">↗</span></a>
+          </aside>
+          <nav class="related-guides" aria-label="Related guides">
+            <h2>Related guides</h2>
+            <ul>
+              <li><a href="./fips-140-3-dsc-token.html">FIPS 140-3 DSC tokens: what changed</a></li>
+              <li><a href="./dsc-not-detected.html">Token not detected: step-by-step fix</a></li>
+              <li><a href="./dsc-token-software-download.html">Precision and mToken driver downloads</a></li>
+              <li><a href="./dsc-for-gst-mca.html">DSC for GST and MCA filing</a></li>
+              <li><a href="./usb-token-for-dsc.html">USB token compatibility and safety</a></li>
+            </ul>
+          </nav>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="brand brand-footer" href="./index.html"><span class="brand-mark" aria-hidden="true">DSC</span><span class="brand-name">DSC<span>India</span></span></a>
+        <p>Authorised DSC dealer and reseller operated by OFA Business Solutions. Certificates are issued by the relevant licensed Certifying Authority.</p>
+        <a class="footer-whatsapp" href="https://wa.me/917388288022?text=Hello%2C%20I%20have%20a%20question%20about%20a%20Digital%20Signature%20Certificate." target="_blank" rel="noopener noreferrer">+91 73882 88022 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> DSC India · OFA Business Solutions</span><a href="./about.html">About</a><a href="./contact.html">Contact</a><a href="./dsc-in-gorakhpur.html">Gorakhpur appointments</a><a href="./privacy.html">Privacy notice</a></div>
+    </footer>
+  </body>
+</html>

@@ -65,6 +65,11 @@
             <p>Test the token with the actual portal before a deadline. A token can be valid but still fail because the driver is missing, the browser is unsupported or the wrong certificate is selected.</p>
           </section>
           <section>
+            <h2>Check the module against the current standard</h2>
+            <p>Since 21 September 2026, Certifying Authorities were required to stop issuing DSCs in FIPS 140-2 modules, and the older module generally cannot be used for an ordinary renewal. A token that was fine for your last DSC may not be the one your next certificate is issued into.</p>
+            <p>When you compare tokens, ask for the exact model, the module it contains and the validation it claims. Do not accept “FIPS certified” on its own. The <a class="inline-link" href="./fips-140-3-dsc-token.html">FIPS 140-3 migration guide</a> explains what still works and what needs replacing.</p>
+          </section>
+          <section>
             <h2>Verify security claims</h2>
             <p>Product pages may use terms such as FIPS certified or hardware protected. Ask which exact product and certification is claimed, and check the issuer’s official documentation. A general claim on a reseller page is not a substitute for verifying the model you will receive.</p>
             <p>Keep the token’s PIN private. Do not share the token, PIN, OTP or private key with anyone who is not authorised to sign on your behalf.</p>
@@ -94,6 +99,7 @@
               <li><a href="./class-3-dsc.html">Class 3 DSC: individual, organisation and combo</a></li>
               <li><a href="./dsc-application-checklist.html">Application checklist</a></li>
               <li><a href="./dsc-renewal.html">Renewal checklist</a></li>
+              <li><a href="./fips-140-3-dsc-token.html">FIPS 140-3 tokens and the 2026 migration</a></li>
               <li><a href="./dsc-for-e-tender.html">DSC for e-tendering</a></li>
               <li><a href="./dsc-token-software-download.html">Precision and mToken software</a></li>
               <li><a href="./dsc-price-in-india.html">Token and certificate prices</a></li>

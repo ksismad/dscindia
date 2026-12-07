@@ -241,6 +241,8 @@ test("new portal, bulk and token software pages are linked from the homepage", (
     "bulk-dsc-order.html",
     "dsc-token-software-download.html",
     "foreign-individual-dsc.html",
+    "fips-140-3-dsc-token.html",
+    "emsigner-3-3-gst.html",
   ]) {
     assert.match(page, new RegExp(`href="\\./${href}"`), `homepage link ${href}`);
   }
@@ -403,4 +405,63 @@ test("the chat opens on request, stays quiet on mobile and keeps results visible
   assert.match(documents.get("index.html"), /data-chat-open/);
   assert.match(styles, /\.dsc-chat-transcript \{ position: relative/);
   assert.match(styles, /dsc-chat-launcher::after/);
+});
+
+test("the Gorakhpur page answers local searches with public facts, not a private address", () => {
+  const html = documents.get("dsc-in-gorakhpur.html");
+  const records = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(
+    ([, value]) => JSON.parse(value),
+  );
+
+  const business = records.find((record) => record["@type"] === "ProfessionalService");
+  assert.ok(business, "the city page carries a local business record");
+  assert.equal(business.address.addressLocality, "Gorakhpur");
+  assert.equal(business.address.addressRegion, "Uttar Pradesh");
+  assert.equal(business.address.postalCode, "273001");
+  assert.equal(
+    business.address.streetAddress,
+    undefined,
+    "visits are by appointment, so no street address is published",
+  );
+  assert.equal(business.telephone, "+91-73882-88022");
+  assert.equal(business.openingHoursSpecification.opens, "11:00");
+  assert.equal(business.openingHoursSpecification.closes, "17:00");
+  assert.deepEqual(business.sameAs, ["https://g.page/r/Cd1IFJTvW_XIEB0/"]);
+  assert.ok(business.areaServed.length >= 5, "online service covers the nearby districts");
+
+  assert.match(html, /<title>Digital Signature Certificate in Gorakhpur \| DSC India<\/title>/);
+  assert.match(html, /<h1>Digital Signature Certificate in Gorakhpur/);
+  assert.match(html, /etender\.up\.nic\.in/);
+  assert.match(html, /₹790/);
+  assert.match(html, /by appointment only/i);
+  assert.match(html, /no token or courier charge/i);
+  assert.doesNotMatch(html, /streetAddress/, "no street address leaks into the page");
+
+  const faq = records.find((record) => record["@type"] === "FAQPage");
+  assert.equal(faq.mainEntity.length, 5, "the local questions are marked up");
+  for (const question of faq.mainEntity) {
+    assert.ok(
+      html.includes(question.name.replace(/&/g, "&amp;")),
+      `the marked-up question is visible: ${question.name}`,
+    );
+    assert.ok(question.acceptedAnswer.text.length > 80, question.name);
+  }
+});
+
+test("search engines are allowed in and pointed at the sitemap", async () => {
+  const robots = await readFile(path.join(output, "robots.txt"), "utf8");
+  const config = await readFile(path.join(root, "netlify.toml"), "utf8");
+
+  assert.match(robots, /^User-agent: \*$/m);
+  assert.match(robots, /^Allow: \/$/m);
+  assert.match(robots, new RegExp(`^Sitemap: ${origin}/sitemap\\.xml$`, "m"));
+  assert.doesNotMatch(config, /x-robots-tag/i, "no response header blocks indexing");
+  for (const name of pages) {
+    const source = await readFile(path.join(root, name), "utf8");
+    assert.match(source, /<meta name="robots" content="index,follow/, `${name}: source is indexable`);
+  }
+  // Deploy previews and branch deploys are deliberately kept out of the index;
+  // production must be the only context that ships the indexable build.
+  const build = await readFile(path.join(root, "scripts/build.mjs"), "utf8");
+  assert.match(build, /process\.env\.CONTEXT !== "production"/);
 });

@@ -63,18 +63,99 @@ const enquiryService = {
   },
 };
 
-const gorakhpurService = {
+/**
+ * Gorakhpur is the only place this business serves in person. The record keeps
+ * city-level NAP only: the street address is deliberately not published because
+ * visits are by appointment.
+ */
+const gorakhpurLocalBusiness = {
   "@context": "https://schema.org",
-  "@type": "Service",
-  name: "Gorakhpur DSC appointment assistance",
-  serviceType: "DSC enquiry and appointment assistance",
-  provider: { "@type": "Organization", name: "DSC India", legalName: "OFA Business Solutions", url: origin },
-  areaServed: { "@type": "City", name: "Gorakhpur" },
+  "@type": "ProfessionalService",
+  "@id": `${origin}/dsc-in-gorakhpur.html#business`,
+  name: "DSC India — OFA Business Solutions",
+  description:
+    "Authorised Digital Signature Certificate dealer and reseller in Gorakhpur, Uttar Pradesh. Online DSC enquiries across India; in-person help by appointment only.",
+  url: `${origin}/dsc-in-gorakhpur.html`,
+  telephone: "+91-73882-88022",
+  image: `${origin}/og-image.png`,
+  priceRange: "₹790 onward, including GST",
+  currenciesAccepted: "INR",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Gorakhpur",
+    addressRegion: "Uttar Pradesh",
+    postalCode: "273001",
+    addressCountry: "IN",
+  },
+  areaServed: [
+    "Gorakhpur",
+    "Deoria",
+    "Basti",
+    "Sant Kabir Nagar",
+    "Maharajganj",
+    "Kushinagar",
+    "Azamgarh",
+    "Siddharthnagar",
+  ].map((name) => ({ "@type": "City", name })),
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "11:00",
+    closes: "17:00",
+  },
+  sameAs: ["https://g.page/r/Cd1IFJTvW_XIEB0/"],
   availableChannel: {
     "@type": "ServiceChannel",
     serviceUrl: `${origin}/dsc-in-gorakhpur.html`,
-    servicePhone: { "@type": "ContactPoint", telephone: "+91-73882-88022" },
+    servicePhone: { "@type": "ContactPoint", telephone: "+91-73882-88022", areaServed: "IN" },
   },
+};
+
+const gorakhpurFaq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Where can I get a Digital Signature Certificate in Gorakhpur?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Start with an online enquiry on WhatsApp and an appointment is arranged if you need to visit in Gorakhpur. The certificate itself is issued by a licensed Certifying Authority through its official application and identity-verification process, not at a walk-in counter.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How much does a DSC cost in Gorakhpur?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Certificate prices including GST start at ₹790 for a ProDigiSign Class 3 signing certificate. Add ₹350 for a Precision or mToken USB token and ₹100 for all-India courier; there is no token or courier charge with your own compatible token. Bulk discounts are 10% for 2–5 certificates, 15% for 6–10 and 20% for 11 or more, on the certificate price only.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Is there a walk-in DSC office in Gorakhpur?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No. In-person help is by appointment only and a private street address is not published. Message first so the visit, the documents to bring and the portal requirement are confirmed before you travel.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Which DSC do I need for UP e-tender in Gorakhpur?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Read the tender and the etender.up.nic.in instructions for the capability they name. Many UP tenders need signing plus encryption, which is a combo certificate, while some portals accept signing only. Confirm the requirement before paying.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can I get a DSC the same day in Gorakhpur?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Sometimes, when a verification slot is available, the documents match and no manual review is needed. Issuance is controlled by the Certifying Authority, so a same-day certificate or token delivery cannot be guaranteed.",
+      },
+    },
+  ],
 };
 
 const priceProducts = [
@@ -464,6 +545,92 @@ const esignVsDscFaq = {
   ],
 };
 
+const fipsTokenFaq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Did my DSC expire on 21 September 2026?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No. A certificate downloaded into a FIPS 140-2 module on or before that date can generally continue until its own expiry. The migration date affected new issuance and renewal, not the validity you already had.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Do I have to buy a new token right now?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Only if you are renewing, applying for a new certificate, or your current certificate is failing. If the existing certificate is valid and signing works, you can usually wait until closer to expiry, but plan the extra time.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Will my old token work for a renewal next year?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Under the CCA migration advisory, an existing FIPS 140-2 module generally cannot be used for an ordinary renewal after 21 September 2026. Confirm with your issuer whether any exception applies to your exact case.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Is a FIPS 140-3 token more expensive?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Token pricing is set by the seller and can change. Check the published price list and confirm the token charge for the model you will actually receive.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Who decides whether my token is acceptable?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "The issuing Certifying Authority decides what it will issue into, and the portal decides what it will accept for signing. Verify both before a deadline.",
+      },
+    },
+  ],
+};
+
+const emsignerFaq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Do I need emSigner 3.3 for a token issued before September 2026?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "The updated version is described as backward-compatible, so it is normally safe to update. Follow the version the GST portal currently links to, and change one thing at a time if signing already works.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Is emSigner 3.3 required for MCA, income tax or DGFT?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Do not assume so. The 3.3 advisory was a GST portal requirement. Each portal publishes its own signing component and version instructions.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "The certificate is valid. Why does GST still reject it?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Common reasons are an out-of-date signing component, a missing or wrong token driver, a signer not mapped to the GSTIN role, or a certificate that is not the one registered on the portal.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can I sign from a different computer?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Usually yes, after installing the correct token driver and signing component there. A locked-down office laptop may block both, which is a policy issue rather than a certificate fault.",
+      },
+    },
+  ],
+};
+
 const pages = [
   { name: "index.html", route: "/", structuredData: [organization, website, faq, enquiryService] },
   { name: "privacy.html", route: "/privacy.html", title: "Privacy notice: what DSC India collects and avoids | DSC India" },
@@ -482,8 +649,9 @@ const pages = [
   {
     name: "dsc-in-gorakhpur.html",
     route: "/dsc-in-gorakhpur.html",
-    title: "DSC in Gorakhpur: appointment-only help | DSC India",
-    extraRecords: [gorakhpurService],
+    title: "Digital Signature Certificate in Gorakhpur | DSC India",
+    schemaType: "WebPage",
+    extraRecords: [gorakhpurLocalBusiness, gorakhpurFaq],
   },
   {
     name: "dsc-application-checklist.html",
@@ -597,6 +765,18 @@ const pages = [
     route: "/esign-vs-dsc.html",
     title: "eSign vs DSC: which one does your portal need? | DSC India",
     extraRecords: [esignVsDscFaq],
+  },
+  {
+    name: "fips-140-3-dsc-token.html",
+    route: "/fips-140-3-dsc-token.html",
+    title: "FIPS 140-3 DSC tokens: what changed in 2026 | DSC India",
+    extraRecords: [fipsTokenFaq],
+  },
+  {
+    name: "emsigner-3-3-gst.html",
+    route: "/emsigner-3-3-gst.html",
+    title: "emSigner 3.3 for GST: DSC signing errors explained | DSC India",
+    extraRecords: [emsignerFaq],
   },
 ];
 
@@ -796,20 +976,24 @@ for (const page of pages) {
       'content="noindex,follow"',
     );
   }
-  if (!contents.includes("./chatbot.js")) {
-    if (!contents.includes("</body>")) {
-      throw new Error(`Missing closing body tag in ${name}.`);
-    }
-    contents = contents.replace(
-      "</body>",
-      '    <script src="./chatbot.js" defer></script>\n  </body>',
-    );
+  if (!contents.includes("</body>")) {
+    throw new Error(`Missing closing body tag in ${name}.`);
+  }
+  // lang.js is deliberately not deferred: it must pick the language before
+  // the first paint so a Hindi device does not see English text flicker.
+  const tail = [
+    contents.includes("./lang.js") ? "" : '    <script src="./lang.js"></script>\n',
+    contents.includes("./chatbot.js") ? "" : '    <script src="./chatbot.js" defer></script>\n',
+  ].join("");
+  if (tail) {
+    contents = contents.replace("</body>", `${tail}  </body>`);
   }
   await writeFile(destination, contents);
 }
 
 for (const name of [
   "styles.css",
+  "lang.js",
   "app.js",
   "prices.js",
   "chatbot.js",

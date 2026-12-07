@@ -418,6 +418,16 @@ test("stored answers cover portal choice, token software and bulk orders with a 
       "esign-vs-dsc.html",
       /not interchangeable/i,
     ],
+    [
+      "Does my old FIPS 140-2 token still work for renewal?",
+      "fips-140-3-dsc-token.html",
+      /21 September 2026/,
+    ],
+    [
+      "emSigner is not signing my GST return",
+      "emsigner-3-3-gst.html",
+      /emSigner/,
+    ],
   ]) {
     const result = await handler(
       request({ language: "en", messages: [{ role: "user", content: question }] }),
@@ -823,7 +833,7 @@ test("quick guide links renewal and quote paths to the matching guides", async (
     querySelectorAll: () => [],
   };
   const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
-  vm.runInContext(app, vm.createContext({ document }));
+  vm.runInContext(app, vm.createContext({ document, window: {} }));
 
   for (const [value, guidePath, expectedTask, signerType] of [
     ["renewal", "./dsc-renewal.html", "Renew or replace", ""],
@@ -880,7 +890,7 @@ test("WhatsApp links keep their page-specific messages", async () => {
     getElementById: (id) => (id === "year" ? {} : null),
   };
   const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
-  vm.runInContext(app, vm.createContext({ document, URL }));
+  vm.runInContext(app, vm.createContext({ document, window: {}, URL }));
 
   assert.equal(new URL(links[0].href).searchParams.get("text"), "Please share the current itemized quote.");
   assert.equal(
@@ -913,7 +923,7 @@ test("mobile navigation closes after choosing a section", async () => {
     getElementById: (id) => (id === "year" ? {} : null),
   };
   const app = await readFile(new URL("../app.js", import.meta.url), "utf8");
-  vm.runInContext(app, vm.createContext({ document }));
+  vm.runInContext(app, vm.createContext({ document, window: {} }));
 
   link.listeners.click();
   assert.equal(menu.open, false);
@@ -945,7 +955,6 @@ test("state examples rotate every five seconds and support pause and manual adva
   const rotationButton = new MockElement();
   const nextButton = new MockElement();
   const showcase = new MockElement();
-  const languageButton = new MockElement();
   showcase.querySelector = (selector) =>
     ({
       "[data-region-state]": stateName,
@@ -960,14 +969,14 @@ test("state examples rotate every five seconds and support pause and manual adva
   const document = {
     documentElement: { lang: "en" },
     hidden: false,
+    listeners: {},
     querySelectorAll: () => [],
     querySelector: (selector) =>
-      selector === "[data-state-showcase]"
-        ? showcase
-        : selector === ".language-toggle"
-          ? languageButton
-          : null,
+      selector === "[data-state-showcase]" ? showcase : null,
     getElementById: (id) => (id === "year" ? {} : null),
+    addEventListener: (name, callback) => {
+      document.listeners[name] = callback;
+    },
   };
   const window = {
     matchMedia: () => ({ matches: false }),
@@ -1013,8 +1022,8 @@ test("state examples rotate every five seconds and support pause and manual adva
     assert.ok(avatar.dataset.maleCut);
   }
   assert.equal(allStates.size, 28);
-  languageButton.listeners.click();
-  assert.equal(document.documentElement.lang, "hi");
+  document.documentElement.lang = "hi";
+  document.listeners["dsc:languagechange"]({ detail: { language: "hi" } });
   assert.match(attire.textContent, /उदाहरणात्मक पुरुष और महिला पहनावे/);
   assert.equal(rotationButton.textContent, "रोटेशन रोकें");
 });
@@ -1058,6 +1067,7 @@ test("state examples default to paused when reduced motion is requested", async 
     querySelector: (selector) =>
       selector === "[data-state-showcase]" ? showcase : null,
     getElementById: (id) => (id === "year" ? {} : null),
+    addEventListener: () => {},
   };
   const window = {
     matchMedia: () => ({ matches: true }),

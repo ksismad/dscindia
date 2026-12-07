@@ -227,7 +227,7 @@ const choiceSigner = document.getElementById("choice-signer");
 const choiceProvider = document.getElementById("choice-provider");
 const choiceGuideResult = document.getElementById("choice-guide-result");
 const choiceGuideSubmit = document.getElementById("choice-guide-submit");
-let language = "en";
+let language = window.dscLanguage?.current === "hi" ? "hi" : "en";
 
 const signerGuidance = {
   en: {
@@ -425,21 +425,12 @@ mobileMenu?.querySelectorAll("a[href^='#']").forEach((link) => {
   });
 });
 
-const languageButton = document.querySelector(".language-toggle");
-
-languageButton?.addEventListener("click", () => {
-  language = language === "en" ? "hi" : "en";
-  document.documentElement.lang = language;
-  document.querySelectorAll("[data-en][data-hi]").forEach((element) => {
-    element.innerHTML = element.dataset[language];
-  });
+// lang.js owns the language button and the stored choice; this page only
+// rebuilds the parts it rendered itself when the language changes.
+document.addEventListener?.("dsc:languagechange", (event) => {
+  language = event.detail?.language === "hi" ? "hi" : "en";
   updateRegionRotationLabel();
   updateRegionAttireLabel();
-  languageButton.textContent = language === "en" ? "हिन्दी" : "English";
-  languageButton.setAttribute(
-    "aria-label",
-    language === "en" ? "Switch language to Hindi" : "Switch language to English",
-  );
   if (choiceGuideResult && !choiceGuideResult.hidden && choiceGuideForm) {
     choiceGuideForm.requestSubmit();
   }
