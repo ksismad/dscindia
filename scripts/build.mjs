@@ -503,7 +503,7 @@ const pages = [
   {
     name: "dsc-price-in-india.html",
     route: "/dsc-price-in-india.html",
-    title: "DSC price in India 2026: Class 3 and foreign individual rates | DSC India",
+    title: "DSC price in India 2026: Class 3 and foreign rates | DSC India",
     extraRecords: [...priceProducts, ...foreignProducts, priceFaq],
   },
   {
@@ -522,7 +522,7 @@ const pages = [
   {
     name: "foreign-individual-dsc.html",
     route: "/foreign-individual-dsc.html",
-    title: "Foreign individual DSC in India: price, documents and token | DSC India",
+    title: "Foreign individual DSC price and documents | DSC India",
     schemaType: "WebPage",
     extraRecords: [foreignDscFaq],
   },
