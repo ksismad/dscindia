@@ -168,7 +168,7 @@ const priceProducts = [
   "@type": "Product",
   name: `${brand} Class 3 Digital Signature Certificate`,
   brand: { "@type": "Brand", name: brand },
-  description: `Class 3 signing, combo and DGFT Digital Signature Certificate options from ${brand}. Prices include GST for the certificate and exclude the USB token.`,
+  description: `Class 3 signing, combo and DGFT Digital Signature Certificate options from ${brand}. Prices include GST for the certificate. The USB token is separate, except that the 3-year combo includes one free token per certificate; extra tokens cost Rs 350.`,
   image: `${origin}/og-image.png`,
   offers: {
     "@type": "AggregateOffer",
@@ -189,7 +189,7 @@ const foreignProducts = [
   "@type": "Product",
   name: `${brand} Foreign Individual Digital Signature Certificate`,
   brand: { "@type": "Brand", name: brand },
-  description: `Foreign national and foreign organisation DSC options from ${brand}, signing only or signing plus encryption. Prices include GST and include a free USB token.`,
+  description: `Foreign national and foreign organisation DSC options from ${brand}, signing only or signing plus encryption. Prices include GST and include one free USB token per certificate; extra tokens cost Rs 350.`,
   image: `${origin}/og-image.png`,
   offers: {
     "@type": "AggregateOffer",
@@ -344,7 +344,15 @@ const priceFaq = {
       name: "What is the foreign individual DSC price?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Foreign individual DSC is offered with SpeedSign and Care4Sign. Signing starts at Rs 3,540 and signing plus encryption starts at Rs 7,080, including GST. The USB token is free with this product; courier within India is Rs 100 and international delivery is quoted separately.",
+        text: "Foreign individual DSC is offered with SpeedSign and Care4Sign. Signing starts at Rs 3,540 and signing plus encryption starts at Rs 7,080, including GST. One USB token is free per certificate, limited to the token quantity selected; extra tokens cost Rs 350 each. Courier within India is Rs 100 and international delivery is quoted separately.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Is a USB token free with the 3-year combo?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. The 3-year Class 3 combo includes one free Precision or mToken per certificate, limited to the token quantity selected. Extra tokens cost Rs 350 each. The 1-year and 2-year combo do not include a free token.",
       },
     },
     {
@@ -375,7 +383,7 @@ const foreignDscFaq = {
       name: "Which providers offer the foreign individual DSC here?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Only SpeedSign and Care4Sign are offered for this product on this site. Prices include GST and include a free USB token.",
+        text: "Only SpeedSign and Care4Sign are offered for this product on this site. Prices include GST and include one free USB token per certificate, limited to the token quantity selected; extra tokens cost Rs 350 each.",
       },
     },
     {
@@ -383,7 +391,7 @@ const foreignDscFaq = {
       name: "Is the USB token free with a foreign individual DSC?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes, the token is included at no extra charge with the foreign individual DSC. Courier within India is Rs 100; international delivery is quoted separately.",
+        text: "Yes. One token is included at no extra charge per certificate, limited to the token quantity you select. Extra tokens cost Rs 350 each. Courier within India is Rs 100; international delivery is quoted separately.",
       },
     },
     {
@@ -631,6 +639,53 @@ const emsignerFaq = {
   ],
 };
 
+const newsFaq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Did every FIPS 140-2 DSC stop working on 21 September 2026?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No. A DSC already downloaded into a FIPS 140-2 module on or before that date can generally continue until the certificate expires. The cutoff mainly affects new issuance, renewal and fresh downloads.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Do I need emSigner 3.3 if my GST signing already works?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "GSTN says users with an existing valid certificate and working token may continue on the current version. Upgrade to 3.3 if signing fails, the certificate does not appear, or your token was issued or renewed on or after 21 September 2026.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Is my DSC obsolete because of post-quantum cryptography?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No. The CCA post-quantum report is a draft for public comment. ML-DSA is proposed for a phased migration, not an immediate replacement of every current certificate. Keep your certificate valid and your signed records verifiable.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can a portal insist that I buy a DSC from one particular CA?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "The CCA has advised application owners to accept valid DSCs issued by any licensed CA, and its integration guidance discourages extra DSC field or key-storage requirements. Ask the portal for the written rule and confirm the certificate is valid, of the right class and correctly registered before buying a duplicate.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Is a USB token free with the 3-year combo or a foreign individual DSC?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. One free Precision or mToken is included per certificate, limited to the token quantity selected; extra tokens cost Rs 350 each. The 1-year and 2-year combo do not include a free token.",
+      },
+    },
+  ],
+};
+
 const pages = [
   { name: "index.html", route: "/", structuredData: [organization, website, faq, enquiryService] },
   { name: "privacy.html", route: "/privacy.html", title: "Privacy notice: what DSC India collects and avoids | DSC India" },
@@ -777,6 +832,12 @@ const pages = [
     route: "/emsigner-3-3-gst.html",
     title: "emSigner 3.3 for GST: DSC signing errors explained | DSC India",
     extraRecords: [emsignerFaq],
+  },
+  {
+    name: "dsc-news-updates.html",
+    route: "/dsc-news-updates.html",
+    title: "DSC news and updates: December 2026 | DSC India",
+    extraRecords: [newsFaq],
   },
 ];
 

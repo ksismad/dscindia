@@ -68,7 +68,8 @@
         name: "Class 3 combo",
         description: "Signing and encryption, where the portal asks for both.",
         providers: ["SpeedSign", "PantaSign", "Care4Sign", "ProDigiSign"],
-        freeToken: false,
+        // The free-token offer is limited to the 3-year combo.
+        freeTokenValidities: [3],
         prices: {
           SpeedSign: [1700, 1980, 3000],
           PantaSign: [1700, 2000, 3000],
@@ -123,8 +124,32 @@
         this.providers.map((provider) => provider.id)
       );
     },
-    isFreeToken(productId) {
-      return this.productById(productId)?.freeToken === true;
+    freeTokenValidities(productId) {
+      const product = this.productById(productId);
+      if (!product) return [];
+      if (Array.isArray(product.freeTokenValidities)) {
+        return product.freeTokenValidities.map(Number);
+      }
+      return product.freeToken === true ? [1, 2, 3] : [];
+    },
+    isFreeToken(productId, validity) {
+      const validities = this.freeTokenValidities(productId);
+      if (validity === undefined || validity === null || validity === "") {
+        return validities.length > 0;
+      }
+      return validities.includes(Math.trunc(Number(validity)));
+    },
+    // A certificate earns at most one free token, and only for the number of
+    // tokens actually selected. A second token on a one-certificate order, or
+    // more tokens than certificates, is charged at the normal token price.
+    freeTokenQuantity(productId, validity, certificateQuantity, tokenQuantity) {
+      if (!this.isFreeToken(productId, validity)) return 0;
+      const certificates = Math.max(
+        1,
+        Math.trunc(Number(certificateQuantity) || 1),
+      );
+      const tokens = Math.max(0, Math.trunc(Number(tokenQuantity) || 0));
+      return Math.min(certificates, tokens);
     },
     // A token is what gets dispatched, so the courier charge follows the token
     // quantity: no token or an existing compatible token means nothing to ship.

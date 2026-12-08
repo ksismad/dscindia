@@ -243,8 +243,25 @@ test("new portal, bulk and token software pages are linked from the homepage", (
     "foreign-individual-dsc.html",
     "fips-140-3-dsc-token.html",
     "emsigner-3-3-gst.html",
+    "dsc-news-updates.html",
   ]) {
     assert.match(page, new RegExp(`href="\\./${href}"`), `homepage link ${href}`);
+  }
+});
+
+test("the DSC news page summarises current changes with primary sources", () => {
+  const page = documents.get("dsc-news-updates.html");
+  for (const pattern of [
+    /21 September 2026/,
+    /emSigner 3\.3/,
+    /SHA-2/,
+    /post-quantum/i,
+    /10 December 2026/,
+    /One free Precision or mToken is included per certificate/i,
+    /cca\.gov\.in\/sites\/files\/pdf\/news\/advisory\.pdf/,
+    /gst\.gov\.in\/help\/docsigner/,
+  ]) {
+    assert.match(page, pattern);
   }
 });
 
@@ -288,9 +305,34 @@ test("the price catalog matches every published table and the token charges", ()
   assert.match(documents.get("order.html"), /₹350/);
   assert.deepEqual(priceData.allowedProviders("foreign-signing"), ["SpeedSign", "Care4Sign"]);
   assert.equal(priceData.isFreeToken("foreign-signing"), true);
+  assert.equal(priceData.isFreeToken("foreign-signing", 1), true);
+  assert.equal(priceData.isFreeToken("foreign-signing", 3), true);
+  assert.equal(priceData.isFreeToken("combo", 1), false);
+  assert.equal(priceData.isFreeToken("combo", 2), false);
+  assert.equal(priceData.isFreeToken("combo", 3), true);
+  assert.equal(priceData.isFreeToken("signing", 3), false);
+  assert.equal(priceData.isFreeToken("dgft", 3), false);
   assert.equal(priceData.isFreeToken("signing"), false);
+  assert.deepEqual(
+    [
+      priceData.freeTokenQuantity("foreign-signing", 1, 1, 1),
+      priceData.freeTokenQuantity("foreign-signing", 1, 1, 3),
+      priceData.freeTokenQuantity("foreign-signing", 1, 3, 3),
+      priceData.freeTokenQuantity("foreign-signing", 1, 3, 1),
+      priceData.freeTokenQuantity("foreign-signing", 1, 5, 5),
+      priceData.freeTokenQuantity("combo", 3, 2, 2),
+      priceData.freeTokenQuantity("combo", 1, 2, 2),
+      priceData.freeTokenQuantity("signing", 3, 2, 2),
+      priceData.freeTokenQuantity("foreign-signing", 1, 0, 2),
+    ],
+    [1, 1, 3, 1, 5, 2, 0, 0, 1],
+    "free tokens are limited to one per certificate and the selected token quantity",
+  );
   assert.match(page, /Foreign individual DSC/);
-  assert.match(page, /USB token is free with a foreign individual DSC/i);
+  assert.match(page, /one free USB token is included per certificate/i);
+  assert.match(page, /3-year combo includes a free Precision or mToken/i);
+  assert.match(documents.get("order.html"), /one free token per certificate/i);
+  assert.match(documents.get("bulk-dsc-order.html"), /one free token per certificate/i);
 });
 
 test("the homepage shows a quick price check wired to the shared catalog", () => {

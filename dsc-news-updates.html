@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10233f">
+    <meta name="description" content="Current DSC updates: FIPS 140-3 tokens, emSigner 3.3 on GST, SHA-2 rules, the CCA post-quantum draft, and fixes for common signing errors.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DSC news and updates: December 2026 | DSC India">
+    <meta property="og:description" content="A dated, source-linked roundup of Digital Signature Certificate changes and the practical fix for each.">
+    <!-- SEO:PAGE -->
+    <title>DSC news and updates: December 2026 | DSC India</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="DSC India home">
+        <span class="brand-mark" aria-hidden="true">DSC</span>
+        <span class="brand-name">DSC<span>India</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="./index.html#solutions">Choose by task</a>
+        <a href="./index.html#quote-checklist">Compare a quote</a>
+        <a href="./index.html#providers">Providers</a>
+        <a href="./index.html#guides">Guides</a>
+        <a href="./index.html#faq">FAQs</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-small button-outline" href="https://wa.me/917388288022?text=Hello%2C%20I%20have%20a%20question%20about%20the%20latest%20DSC%20changes." target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+      </div>
+      <details class="mobile-menu">
+        <summary><span class="mobile-menu-icon" aria-hidden="true"></span><span>Menu</span></summary>
+        <nav aria-label="Mobile navigation">
+          <a href="./index.html#solutions">Choose by task</a>
+          <a href="./index.html#choice-guide">Find my next step</a>
+          <a href="./index.html#quote-checklist">Compare a quote</a>
+          <a href="./index.html#providers">Providers</a>
+          <a href="./index.html#guides">Guides</a>
+          <a href="./index.html#faq">FAQs</a>
+        </nav>
+      </details>
+    </header>
+    <main class="article-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./index.html">Home</a><span aria-hidden="true">/</span><span>DSC news and updates</span></nav>
+      <article>
+        <header class="article-header">
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span>Updates · Reviewed 8 December 2026</span></p>
+          <h1>DSC news and updates: what changed in December 2026</h1>
+          <p class="article-lede">A dated, source-linked roundup of the changes that affect a Digital Signature Certificate application, renewal, USB token and portal signing — with the practical fix for each.</p>
+          <p class="article-note">This page summarises public CCA, GSTN and government sources. Rules and portal versions change, so confirm the current requirement with your issuer or portal before a deadline. Do not send a token PIN, OTP, password or private key to anyone who offers to check it for you.</p>
+        </header>
+        <div class="article-content">
+          <section>
+            <h2>At a glance</h2>
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <caption>Current DSC changes and what they mean for a normal applicant or signer.</caption>
+                <thead><tr><th scope="col">Date</th><th scope="col">Update</th><th scope="col">What it means for you</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">21 Sep 2026</th><td>CCA stopped new DSC issuance in FIPS 140-2 modules.</td><td>A valid DSC already downloaded into a FIPS 140-2 token can usually continue until it expires. An ordinary renewal or fresh download generally needs a FIPS 140-3 token.</td></tr>
+                  <tr><th scope="row">19 Sep 2026</th><td>GSTN released emSigner 3.3 for tokens issued or renewed on or after 21 September 2026.</td><td>Existing working DSCs can continue on the old version. A new token generally needs emSigner 3.3 on the GST portal.</td></tr>
+                  <tr><th scope="row">24 Aug 2026</th><td>CCA SHA-2 compatibility advisory.</td><td>New signatures, document hashes and timestamps must use SHA-2. SHA-1 and MD5 are deprecated for new output.</td></tr>
+                  <tr><th scope="row">21 Oct 2026</th><td>CCA published a draft post-quantum cryptography report.</td><td>ML-DSA is proposed as the primary post-quantum signature family. It is a draft, not an adopted rule; no immediate action for a current DSC.</td></tr>
+                  <tr><th scope="row">2026</th><td>Updated CCA guidelines: IOG 4.1, IVG 2.6 and CRYPTO 2.4.</td><td>These mostly govern issuers, portals and token makers. They are not a new applicant fee or a new certificate class.</td></tr>
+                  <tr><th scope="row">Ongoing</th><td>Portal and signing-utility errors.</td><td>Most “DSC not working” cases are token, driver, signing component, browser or registration problems, not a failed certificate.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section>
+            <h2>1. FIPS 140-3: your old DSC still works, but your next one may not fit the old token</h2>
+            <p>The CCA required Certifying Authorities to stop issuing DSCs in FIPS 140-2 modules by 21 September 2026, subject to specific exceptions. That date has passed. It did not switch off every existing certificate.</p>
+            <p>The practical split is:</p>
+            <ul>
+              <li><strong>An existing valid DSC</strong> downloaded into a FIPS 140-2 token on or before 21 September 2026 can generally continue until its own expiry.</li>
+              <li><strong>An ordinary renewal or a fresh download</strong> generally needs a FIPS 140-3 module after the cutoff.</li>
+              <li><strong>A qualifying reissuance</strong> of an active DSC to the same user may be allowed once, for the remaining validity, through the issuer’s process.</li>
+              <li><strong>Certain government organisations</strong> have a narrow allowance with conditions; it is not a general extension for businesses.</li>
+            </ul>
+            <p>Before you buy a replacement, check the certificate expiry, the exact token model and what your issuer will accept. A token that works today is not automatically the token your renewal will be issued into.</p>
+            <p><a class="inline-link" href="./fips-140-3-dsc-token.html">Read the full FIPS 140-3 token guide</a> or <a class="inline-link" href="./dsc-renewal.html">use the renewal checklist</a>.</p>
+          </section>
+
+          <section>
+            <h2>2. emSigner 3.3: the GST portal version question</h2>
+            <p>GSTN’s 19 September 2026 advisory introduced emSigner 3.3 for USB tokens issued or renewed on or after 21 September 2026. The advisory is specific about two groups:</p>
+            <ul>
+              <li><strong>Existing valid DSC and token working on 21 September 2026:</strong> there is no change; you may continue with the current emSigner version. If signing fails or the certificate does not appear, upgrade to 3.3.</li>
+              <li><strong>New or renewed token issued on or after 21 September 2026:</strong> upgrade to emSigner 3.3. Older versions will not work with those new dongles.</li>
+            </ul>
+            <p>Version 3.3 is described as backward-compatible with existing tokens. Download it from the GST portal’s own signer page, not from a chat forward or a download aggregator. The 3.3 requirement is a GST portal requirement; MCA, income tax and DGFT publish their own signing-component instructions.</p>
+            <p><a class="inline-link" href="./emsigner-3-3-gst.html">Read the GST signing-error guide</a> or <a class="inline-link" href="./dsc-not-detected.html">work through the token detection checklist</a>.</p>
+          </section>
+
+          <section>
+            <h2>3. SHA-2: the quiet change that can break an old portal</h2>
+            <p>The CCA’s 24 August 2026 advisory tells software developers, application service providers, portal owners, system integrators, government departments and Certifying Authorities to support SHA-2 based operations. It says applications, APIs, middleware, signing components and backend services must not use deprecated hash algorithms such as SHA-1 and MD5 for new digital signatures, document hashes or timestamps.</p>
+            <p>For a DSC holder, this is mostly a portal and software issue, not a reason to replace a working certificate. The useful checks are:</p>
+            <ol>
+              <li>Does the portal or signing utility show a hash-algorithm or “unsupported algorithm” error?</li>
+              <li>Is the certificate itself using an old signature algorithm? Check the certificate details, or ask the issuer.</li>
+              <li>Is the portal updated for SHA-2 and for FIPS 140-3 tokens? Ask the portal owner, not the token seller.</li>
+              <li>If the certificate is genuinely SHA-1 based and a required portal rejects it, ask the issuer whether a replacement is needed. Do not assume every old certificate is automatically invalid.</li>
+            </ol>
+            <p><a class="inline-link" href="./dsc-renewal.html">Check the renewal route</a> or <a class="inline-link" href="./usb-token-for-dsc.html">review token compatibility</a>.</p>
+          </section>
+
+          <section>
+            <h2>4. Post-quantum DSC: ML-DSA is a proposal, not a reason to replace a working certificate</h2>
+            <p>The CCA’s Expert Committee published a draft report on IT Act cryptographic standards and post-quantum cryptography in October 2026. It recommends ML-DSA as the primary post-quantum signature family, SLH-DSA for additional hash-based diversity, and ML-KEM for key establishment. It also describes a phased migration with laboratory testing, pilots and coexistence with existing RSA and ECC certificates.</p>
+            <p>The report is a draft for public comment, with the comment date extended to 10 December 2026. It does not mean that a current Class 3 DSC must be replaced now, and it does not make a token “quantum-proof” because a seller says so. RSA and ECC certificates remain in use during the migration, and existing signed records still need to be verifiable.</p>
+            <p>What a normal buyer should take from it: keep your current certificate valid, keep your signed records and evidence, and prefer providers who can explain crypto agility and long-term validation. For a 1–3 year DSC, the practical action is still renewal and portal compatibility, not a post-quantum upgrade.</p>
+            <p><a class="inline-link" href="https://www.cca.gov.in/sites/files/pdf/news/DRAFT_PQC_EXPERT_COMMITTEE_REPORT%201.2.pdf" target="_blank" rel="noopener noreferrer">Read the CCA draft PQC report ↗</a> and the <a class="inline-link" href="https://economictimes.indiatimes.com/tech/technology/india-draws-up-roadmap-to-protect-digital-signatures-from-quantum-threats/articleshow/136425779.cms" target="_blank" rel="noopener noreferrer">December 2026 report on the roadmap ↗</a>.</p>
+          </section>
+
+          <section>
+            <h2>5. “The portal says my DSC is from the wrong CA”</h2>
+            <p>The CCA has issued an advisory to application owners on the mandatory acceptance of valid DSCs issued by any licensed Certifying Authority under the IT Act 2000. The CCA’s application-integration guidance also says portals should not impose DSC field or private-key storage requirements beyond the CCA guidelines, and should accept a valid certificate of the required class from a licensed CA.</p>
+            <p>If a portal rejects a valid DSC only because it came from a different licensed CA, work through the facts before buying a duplicate:</p>
+            <ol>
+              <li>Confirm the certificate is within its validity dates and is not revoked.</li>
+              <li>Confirm the class and capability (signing, encryption or both) match what the portal asks for.</li>
+              <li>Confirm the signer is registered on that portal with this exact certificate.</li>
+              <li>Ask the portal which written rule it is applying, and point it to the CCA advisory and guidelines.</li>
+              <li>If it still refuses, use the portal’s grievance route or contact the CCA rather than buying a second certificate immediately.</li>
+            </ol>
+            <p><a class="inline-link" href="https://cca.gov.in/sites/files/pdf/news/advisory.pdf" target="_blank" rel="noopener noreferrer">Read the CCA advisory to application owners ↗</a> and <a class="inline-link" href="https://cca.gov.in/licensed_ca.html" target="_blank" rel="noopener noreferrer">check the licensed-CA directory ↗</a>.</p>
+          </section>
+
+          <section>
+            <h2>6. Updated CCA guideline versions: what they change for an applicant</h2>
+            <p>Three CCA documents were updated in 2026: the Interoperability Guidelines for DSC (IOG 4.1, 16 June 2026), the Identity Verification Guidelines (IVG 2.6, 16 June 2026) and the Security Requirements for Crypto Devices (CRYPTO 2.4, 14 August 2026).</p>
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <caption>Which guideline answers which question.</caption>
+                <thead><tr><th scope="col">Document</th><th scope="col">What it covers</th><th scope="col">Why you may care</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">CCA-IOG 4.1</th><td>Interoperability of DSC formats, algorithms and applications.</td><td>Portal compatibility and whether the certificate should work across licensed CAs.</td></tr>
+                  <tr><th scope="row">CCA-IVG 2.6</th><td>Identity verification before a CA issues a certificate.</td><td>The document, video, notarisation or address checks your issuer may ask for.</td></tr>
+                  <tr><th scope="row">CCA-CRYPTO 2.4</th><td>Security requirements for crypto tokens and devices.</td><td>Why a token model and its FIPS validation matter, and why old modules are being retired.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>You do not need to read all three to buy a DSC. If an issuer or portal gives you a surprising requirement, ask which guideline and version it is based on.</p>
+            <p><a class="inline-link" href="https://cca.gov.in/guidelines.html" target="_blank" rel="noopener noreferrer">Open the CCA guidelines page ↗</a></p>
+          </section>
+
+          <section>
+            <h2>7. Common issues this month, and the first fix to try</h2>
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <caption>Start with the row that matches what you see. Change one thing at a time.</caption>
+                <thead><tr><th scope="col">What you see</th><th scope="col">Likely cause</th><th scope="col">First fix</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Token is detected but no certificate is listed</th><td>Certificate expired, wrong token driver, signing app not running, or a different token is selected</td><td>Check the certificate dates in the token utility, restart the signing app, reconnect the correct token, then reinstall the exact model driver</td></tr>
+                  <tr><th scope="row">GST says “install emSigner” even though it is installed</th><td>Older emSigner, or the browser cannot reach the local signing service</td><td>Install the version the GST portal links to, close other signing tools, restart the browser</td></tr>
+                  <tr><th scope="row">Signing works on one computer but not another</th><td>Missing driver, managed-laptop policy or a different signing utility</td><td>Ask that machine’s administrator before changing security settings; install only the official driver</td></tr>
+                  <tr><th scope="row">“DSC not registered” or signer mismatch</th><td>The portal has a different certificate or signer registered</td><td>Register the exact certificate and map the authorised signer role; do not create a duplicate application first</td></tr>
+                  <tr><th scope="row">PAN or name mismatch</th><td>Certificate details differ from the portal profile</td><td>Check both records; ask the issuer to correct the certificate if the certificate is wrong</td></tr>
+                  <tr><th scope="row">Certificate expires before a filing or bid</th><td>Renewal and token migration take longer than a top-up</td><td>Start earlier; confirm whether the renewal needs a FIPS 140-3 token and allow courier time</td></tr>
+                  <tr><th scope="row">PIN is locked</th><td>Too many wrong attempts</td><td>Use the token vendor’s official unlock or reset process; do not keep guessing</td></tr>
+                  <tr><th scope="row">Several certificates on one token</th><td>Token capacity is not the same as signer eligibility</td><td>One token can store up to five certificates where the issuer and portal allow it, but different signers or entities may still need separate tokens</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><a class="inline-link" href="./dsc-not-detected.html">Use the step-by-step token detection checklist</a>.</p>
+          </section>
+
+          <section>
+            <h2>8. What we are watching next</h2>
+            <ul>
+              <li><strong>Post-quantum comments close on 10 December 2026.</strong> The final rules, profiles and timelines will come later; do not treat the draft as an immediate replacement deadline.</li>
+              <li><strong>Portal signing-component updates.</strong> GST, income tax, MCA and DGFT do not share one version. Check the exact portal before a filing.</li>
+              <li><strong>Token model availability after the FIPS change.</strong> A model can be discontinued or revalidated; confirm the exact model your issuer will issue into.</li>
+              <li><strong>Year-end filing and renewal load.</strong> Expiry, token migration and courier time can collide with a filing deadline; start earlier than usual.</li>
+              <li><strong>Claims that a portal “requires” one CA.</strong> Ask for the written rule and check it against the CCA advisory on accepting valid DSCs from any licensed CA.</li>
+            </ul>
+            <p>One policy note worth knowing: the Competition Commission of India closed a complaint about the FIPS 140-3 token timeline in August 2026, finding no prima facie case that the mandate favoured one token maker. The migration framework itself was not changed. <a class="inline-link" href="https://www.livelawbiz.com/competition-law/cci/competition-commission-of-india-closes-plea-alleging-controller-of-certifying-authorities-fips-140-3-token-mandate-precision-biometric-548146" target="_blank" rel="noopener noreferrer">Read the report ↗</a></p>
+          </section>
+
+          <section>
+            <h2>How to check a DSC claim before you act</h2>
+            <ol>
+              <li><strong>Find the primary document.</strong> Prefer cca.gov.in, gst.gov.in or the portal’s own help page over a forwarded screenshot.</li>
+              <li><strong>Check the status.</strong> Is it a draft, an advisory, a guideline or an enforced rule? A draft is not a deadline.</li>
+              <li><strong>Check the date and scope.</strong> Does it apply to your class, token, portal and applicant type?</li>
+              <li><strong>Separate the certificate from the token and the portal.</strong> A valid certificate can fail because of a driver or signing component.</li>
+              <li><strong>Never share secrets.</strong> No legitimate helper needs your token PIN, an OTP, a password or a private key.</li>
+            </ol>
+          </section>
+
+          <section>
+            <h2>Common questions</h2>
+            <details>
+              <summary>Did every FIPS 140-2 DSC stop working on 21 September 2026?</summary>
+              <p>No. A DSC already downloaded into a FIPS 140-2 module on or before that date can generally continue until the certificate expires. The cutoff mainly affects new issuance, renewal and fresh downloads.</p>
+            </details>
+            <details>
+              <summary>Do I need emSigner 3.3 if my GST signing already works?</summary>
+              <p>GSTN says users with an existing valid certificate and working token may continue on the current version. Upgrade to 3.3 if signing fails, the certificate does not appear, or your token was issued or renewed on or after 21 September 2026.</p>
+            </details>
+            <details>
+              <summary>Is my DSC obsolete because of post-quantum cryptography?</summary>
+              <p>No. The CCA’s post-quantum report is a draft for public comment. ML-DSA is proposed for a phased migration, not an immediate replacement of every current certificate. Keep your certificate valid and your signed records verifiable.</p>
+            </details>
+            <details>
+              <summary>Can a portal insist that I buy a DSC from one particular CA?</summary>
+              <p>The CCA has advised application owners to accept valid DSCs issued by any licensed CA, and its integration guidance discourages extra DSC field or key-storage requirements. Ask the portal for the written rule and confirm the certificate is valid, of the right class and correctly registered before buying a duplicate.</p>
+            </details>
+            <details>
+              <summary>Is a USB token free with the 3-year combo or a foreign individual DSC?</summary>
+              <p>Yes. One free Precision or mToken is included per certificate, limited to the token quantity you select; extra tokens are ₹350 each. The 1-year and 2-year combo do not include a free token.</p>
+            </details>
+          </section>
+
+          <aside class="article-callout">
+            <h2>Tell us what changed on your screen</h2>
+            <p>Send the portal, the exact message and the token model. We will separate the certificate, token, driver and portal questions and explain the realistic next step. Never send a PIN, OTP, password or private key.</p>
+            <a class="button button-primary" href="https://wa.me/917388288022?text=Hello%2C%20I%20need%20help%20with%20a%20current%20DSC%20change.%20Portal%3A%20%20Message%3A%20%20Token%20model%3A%20" target="_blank" rel="noopener noreferrer">Ask about my DSC issue <span aria-hidden="true">↗</span></a>
+          </aside>
+
+          <section>
+            <h2>Official sources</h2>
+            <ul>
+              <li><a class="inline-link" href="https://cca.gov.in/sites/files/pdf/news/Advisory_on_Migration_from_FIPS_140-2_to_FIPS_140-3.pdf" target="_blank" rel="noopener noreferrer">CCA advisory on migration from FIPS 140-2 to FIPS 140-3 ↗</a></li>
+              <li><a class="inline-link" href="https://www.cca.gov.in/sites/files/pdf/news/Compatibility_with_SHA-2_and_FIPS_140-3_Compliant_Cryptographic_Devices.pdf" target="_blank" rel="noopener noreferrer">CCA advisory on SHA-2 and FIPS 140-3 compatibility ↗</a></li>
+              <li><a class="inline-link" href="https://www.cca.gov.in/sites/files/pdf/news/DRAFT_PQC_EXPERT_COMMITTEE_REPORT%201.2.pdf" target="_blank" rel="noopener noreferrer">CCA draft report on post-quantum cryptography ↗</a></li>
+              <li><a class="inline-link" href="https://cca.gov.in/sites/files/pdf/news/advisory.pdf" target="_blank" rel="noopener noreferrer">CCA advisory to application owners on accepting valid DSCs ↗</a></li>
+              <li><a class="inline-link" href="https://cca.gov.in/guidelines.html" target="_blank" rel="noopener noreferrer">CCA guidelines, including IOG 4.1, IVG 2.6 and CRYPTO 2.4 ↗</a></li>
+              <li><a class="inline-link" href="https://www.gst.gov.in/help/docsigner" target="_blank" rel="noopener noreferrer">GST portal signing-component download page ↗</a></li>
+              <li><a class="inline-link" href="https://www.mahagst.gov.in/public/uploads/gstnadvisory/1793706481_418.Advisory%20on%20use%20of%20version%203.3%20of%20emSigner.pdf" target="_blank" rel="noopener noreferrer">GSTN advisory on emSigner 3.3 ↗</a></li>
+            </ul>
+          </section>
+
+          <nav class="related-guides" aria-label="Related guides">
+            <h2>Related guides</h2>
+            <ul>
+              <li><a href="./fips-140-3-dsc-token.html">FIPS 140-3 tokens: what changed in 2026</a></li>
+              <li><a href="./emsigner-3-3-gst.html">emSigner 3.3 and GST signing errors</a></li>
+              <li><a href="./dsc-not-detected.html">Token not detected: step-by-step fix</a></li>
+              <li><a href="./dsc-renewal.html">DSC renewal checklist</a></li>
+              <li><a href="./dsc-price-in-india.html">DSC price list including GST</a></li>
+              <li><a href="./dsc-in-gorakhpur.html">Digital Signature Certificate in Gorakhpur</a></li>
+            </ul>
+          </nav>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="brand brand-footer" href="./index.html"><span class="brand-mark" aria-hidden="true">DSC</span><span class="brand-name">DSC<span>India</span></span></a>
+        <p>Authorised DSC dealer and reseller operated by OFA Business Solutions. Certificates are issued by the relevant licensed Certifying Authority.</p>
+        <a class="footer-whatsapp" href="https://wa.me/917388288022?text=Hello%2C%20I%20have%20a%20question%20about%20a%20Digital%20Signature%20Certificate." target="_blank" rel="noopener noreferrer">+91 73882 88022 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> DSC India · OFA Business Solutions</span><a href="./about.html">About</a><a href="./contact.html">Contact</a><a href="./dsc-in-gorakhpur.html">Gorakhpur appointments</a><a href="./privacy.html">Privacy notice</a></div>
+    </footer>
+  </body>
+</html>

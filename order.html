@@ -54,7 +54,7 @@
         <p class="eyebrow"><span class="eyebrow-dot"></span><span>Quick order · Prices include GST</span></p>
         <h1>DSC price calculator: build your order and see the total</h1>
         <p class="article-lede">Choose the certificate, provider, validity, token and quantity. The total updates immediately. We confirm availability and the final amount on WhatsApp before any payment.</p>
-        <p class="article-note">Published certificate prices were checked on 6 December 2026. Token ₹350. All-India courier ₹100 per order when a token is shipped; no courier charge with your own token. Certificate discounts: 2–5 = 10%, 6–10 = 15%, 11+ = 20%; tokens and courier are not discounted. DSC India is an authorised DSC dealer and reseller, not a Certifying Authority.</p>
+        <p class="article-note">Published certificate prices were checked on 8 December 2026. Token ₹350. All-India courier ₹100 per order when a token is shipped; no courier charge with your own token. A free token is included with a foreign individual DSC and the 3-year Class 3 combo, up to one free token per certificate and only for the token quantity selected; extra tokens are ₹350 each. Certificate discounts: 2–5 = 10%, 6–10 = 15%, 11+ = 20%; tokens and courier are not discounted. DSC India is an authorised DSC dealer and reseller, not a Certifying Authority.</p>
       </header>
 
       <form class="order-builder" data-price-calculator data-order-builder>
@@ -166,15 +166,15 @@
                 <label class="order-option">
                   <input type="radio" name="order-token" value="precision" data-order-token checked>
                   <span class="order-option-body">
-                    <strong>Precision — ₹350</strong>
-                    <small>Includes the bulk PDF signing utility at no extra charge.</small>
+                    <strong>Precision — <span data-order-token-price>₹350</span></strong>
+                    <small data-order-token-note="precision">Includes the bulk PDF signing utility at no extra charge.</small>
                   </span>
                 </label>
                 <label class="order-option">
                   <input type="radio" name="order-token" value="mtoken" data-order-token>
                   <span class="order-option-body">
-                    <strong>mToken — ₹350</strong>
-                    <small>Standard token and driver.</small>
+                    <strong>mToken — <span data-order-token-price>₹350</span></strong>
+                    <small data-order-token-note="mtoken">Standard token and driver.</small>
                   </span>
                 </label>
                 <label class="order-option">
@@ -202,7 +202,7 @@
             <div class="order-quantity order-quantity-token">
               <div>
                 <span class="order-quantity-label">6 · Token quantity</span>
-                <p class="order-help">One Precision or mToken can store up to 5 certificates where the issuer and portal allow it. Reduce this only when the certificates can share a token; different signers may still need separate tokens.</p>
+                <p class="order-help">One Precision or mToken can store up to 5 certificates where the issuer and portal allow it. Reduce this only when the certificates can share a token; different signers may still need separate tokens. A free-token offer covers at most one token per certificate and only the token quantity you select; extra tokens are ₹350 each.</p>
               </div>
               <div class="order-stepper">
                 <button type="button" data-order-token-quantity-step="-1" aria-label="Decrease token quantity">−</button>

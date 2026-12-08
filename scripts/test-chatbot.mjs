@@ -428,6 +428,21 @@ test("stored answers cover portal choice, token software and bulk orders with a 
       "emsigner-3-3-gst.html",
       /emSigner/,
     ],
+    [
+      "Is a token free with the 3 year combo?",
+      "dsc-price-in-india.html",
+      /3-year Class 3 combo/,
+    ],
+    [
+      "How many free tokens do I get with 1 certificate and 3 tokens?",
+      "dsc-price-in-india.html",
+      /One free Precision or mToken is included per certificate/i,
+    ],
+    [
+      "What is the latest DSC news?",
+      "dsc-news-updates.html",
+      /FIPS 140-2 issuance stopped on 21 September 2026/,
+    ],
   ]) {
     const result = await handler(
       request({ language: "en", messages: [{ role: "user", content: question }] }),

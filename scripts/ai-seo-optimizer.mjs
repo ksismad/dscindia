@@ -28,6 +28,7 @@ const pages = [
   "esign-vs-dsc.html",
   "fips-140-3-dsc-token.html",
   "emsigner-3-3-gst.html",
+  "dsc-news-updates.html",
 ];
 
 const responseSchema = {
