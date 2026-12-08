@@ -724,6 +724,16 @@ const pages = [
     title: "DSC for GST and MCA filing: what to check | DSC India",
   },
   {
+    name: "dsc-for-epfo.html",
+    route: "/dsc-for-epfo.html",
+    title: "DSC for EPFO employer filings: what to check | DSC India",
+  },
+  {
+    name: "dsc-for-icegate.html",
+    route: "/dsc-for-icegate.html",
+    title: "DSC for ICEGATE and customs filing: what to check | DSC India",
+  },
+  {
     name: "dsc-price-in-india.html",
     route: "/dsc-price-in-india.html",
     title: "DSC price in India 2026: Class 3 and foreign rates | DSC India",
