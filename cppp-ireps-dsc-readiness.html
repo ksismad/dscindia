@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10233f">
+    <meta name="description" content="CPPP and IREPS DSC readiness: enrol the entity, map the Class 3 signing certificate, test the token before bid day, and fix the failures that block a submission.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="CPPP and IREPS DSC readiness before bid day | DSC India">
+    <meta property="og:description" content="A practical runbook for government e-procurement: entity enrolment, certificate mapping, token tests, timing and the errors that appear only at submission.">
+    <!-- SEO:PAGE -->
+    <title>CPPP and IREPS DSC readiness before bid day | DSC India</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="DSC India home">
+        <span class="brand-mark" aria-hidden="true">DSC</span>
+        <span class="brand-name">DSC<span>India</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="./index.html#solutions">Choose by task</a>
+        <a href="./dsc-price-in-india.html">Price list</a>
+        <a href="./order.html">Build order</a>
+        <a href="./dsc-blog.html">Guides</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-small button-outline" href="https://wa.me/917388288022?text=Hello%2C%20I%20need%20a%20DSC%20for%20CPPP%20or%20IREPS%20bidding." target="_blank" rel="noopener noreferrer">Ask about tender DSC</a>
+      </div>
+      <details class="mobile-menu">
+        <summary><span class="mobile-menu-icon" aria-hidden="true"></span><span>Menu</span></summary>
+        <nav aria-label="Mobile navigation">
+          <a href="./index.html#solutions">Choose by task</a>
+          <a href="./dsc-price-in-india.html">Price list</a>
+          <a href="./order.html">Build order</a>
+          <a href="./dsc-blog.html">Guides</a>
+        </nav>
+      </details>
+    </header>
+    <main class="article-main" id="main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./index.html">Home</a><span aria-hidden="true">/</span><a href="./dsc-blog.html">Guides</a><span aria-hidden="true">/</span><span>CPPP and IREPS readiness</span></nav>
+      <article>
+        <header class="article-header">
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span>Government e-procurement · CPPP and IREPS</span></p>
+          <h1>CPPP and IREPS: get the DSC ready a week before the bid, not an hour before</h1>
+          <p class="article-lede">On government e-procurement portals, the certificate is only one link in a chain: entity enrolment, user mapping, certificate registration, a working signing component and a stable machine. Every one of those can fail at the last minute, and the portal will not wait.</p>
+          <p class="article-note">This is general guidance. The Central Public Procurement Portal (CPPP) and the Indian Railways e-Procurement System (IREPS) set their own enrolment, DSC and bid rules. Confirm the current requirement in the tender document and portal help.</p>
+        </header>
+        <div class="article-content">
+          <section>
+            <h2>One certificate, two portals, separate registrations</h2>
+            <p>CPPP and IREPS are different systems. A certificate that is registered on one is not automatically registered on the other, and the bidder entity, user and role must be set up on each. Budget time for both if you bid on both.</p>
+            <p>Both portals commonly ask for a Class 3 signing certificate, and bidders are usually individuals authorised by the entity. Some tenders add their own requirement, such as a specific capability, a valid registration or a particular signer. The tender document and portal help are the authority—not a seller's summary.</p>
+          </section>
+
+          <section>
+            <h2>The readiness checklist</h2>
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <caption>Work through this before the bid window opens.</caption>
+                <thead><tr><th scope="col">Layer</th><th scope="col">What to confirm</th><th scope="col">Why it fails at the last minute</th></tr></thead>
+                <tbody>
+                  <tr><td>Entity</td><td>Bidder enrolment is complete and the entity details match the PAN and registration documents.</td><td>A pending or mismatched profile blocks certificate mapping.</td></tr>
+                  <tr><td>User</td><td>The person signing has their own login and is authorised for the entity.</td><td>Sharing one login hides who signed and can break the audit trail.</td></tr>
+                  <tr><td>Certificate</td><td>Class 3 signing, valid through the bid and evaluation period, issued by a licensed CA.</td><td>An expiring certificate can fail after submission.</td></tr>
+                  <tr><td>Mapping</td><td>The certificate is registered against the correct bidder/user on that portal.</td><td>A registered certificate under another user does not sign this bid.</td></tr>
+                  <tr><td>Machine</td><td>Token driver, signing component and browser work on the machine you will use.</td><td>A new laptop or an update can remove the component.</td></tr>
+                  <tr><td>Network and time</td><td>Stable connection and correct system clock.</td><td>Server time checks and timeouts reject late or skewed submissions.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section>
+            <h2>CPPP: enrol, then map the certificate</h2>
+            <ol>
+              <li>Complete the bidder enrolment with the entity's legal details and the designated user.</li>
+              <li>Log in and open the account's DSC registration area; the label may be under account, profile or DSC management.</li>
+              <li>Select the certificate from the token, enter the PIN yourself, and confirm the success message.</li>
+              <li>Check that the certificate is listed against the right user and shows the correct expiry.</li>
+              <li>If the portal offers a test signing step, use it before the live bid.</li>
+            </ol>
+            <p><a class="inline-link" href="https://eprocure.gov.in/" target="_blank" rel="noopener noreferrer">Open the CPPP e-procurement portal ↗</a></p>
+          </section>
+
+          <section>
+            <h2>IREPS: vendor registration and bidder mapping</h2>
+            <ol>
+              <li>Complete the vendor registration for the railway unit or category the tender covers.</li>
+              <li>Register the DSC against the vendor account and the signing user.</li>
+              <li>Confirm the tender's eligibility and the portal's current technical requirements.</li>
+              <li>Test the token on the actual machine and browser before the closing window.</li>
+              <li>Keep the acknowledgement or bid summary after submission.</li>
+            </ol>
+            <p><a class="inline-link" href="https://ireps.gov.in/" target="_blank" rel="noopener noreferrer">Open the IREPS portal ↗</a></p>
+          </section>
+
+          <section>
+            <h2>Failures that only show up at submission</h2>
+            <ul>
+              <li><strong>“DSC not registered”:</strong> the certificate is valid but not mapped on this portal or under this user. Re-register it; do not buy a second certificate.</li>
+              <li><strong>Token not detected:</strong> driver, USB port, browser security or a remote-desktop session is blocking the device. Read the <a class="inline-link" href="./dsc-not-detected.html">detection checklist</a>.</li>
+              <li><strong>Signing component blocked:</strong> browsers and security software change. Test after every update, not only after a purchase.</li>
+              <li><strong>PIN locked:</strong> repeated attempts during a panic lock the token. Read the <a class="inline-link" href="./dsc-token-pin-locked.html">PIN lock guide</a> and stop guessing.</li>
+              <li><strong>Certificate expired mid-tender:</strong> the submission may be accepted, but evaluation or later verification can fail. Renew with a buffer.</li>
+              <li><strong>Wrong signer:</strong> an employee's personal certificate may not be authorised for the entity's bid. Check the portal's user mapping.</li>
+              <li><strong>Time zone or clock:</strong> a machine set to the wrong time can fail portal checks. Use automatic time sync.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>A simple bid-week runbook</h2>
+            <ol>
+              <li><strong>Seven days before:</strong> confirm the certificate expiry covers the bid and evaluation period; confirm the entity enrolment is active.</li>
+              <li><strong>Three days before:</strong> register or re-register the certificate on the exact portal; complete a test signing action if one exists.</li>
+              <li><strong>One day before:</strong> sign in from the machine you will use, check the token, update the signing component if needed, and keep the tender documents ready.</li>
+              <li><strong>On the day:</strong> start early, submit before the final hour, and save the acknowledgement and the submitted bid hash or receipt.</li>
+              <li><strong>After submission:</strong> keep the token and certificate unchanged until evaluation ends. Do not replace the certificate mid-evaluation without checking the portal's rule.</li>
+            </ol>
+          </section>
+
+          <section>
+            <h2>What the certificate does not guarantee</h2>
+            <ul>
+              <li>It does not make the bidder eligible for a tender.</li>
+              <li>It does not register the entity on CPPP or IREPS.</li>
+              <li>It does not replace the tender's technical or financial documents.</li>
+              <li>It does not protect against a portal outage, a missed deadline or a rejected bid.</li>
+            </ul>
+            <p>A DSC is a signing tool. Eligibility and award are decided by the tender authority under its own rules.</p>
+          </section>
+
+          <aside class="article-callout">
+            <h2>Bidding next week?</h2>
+            <p>Send the portal, the tender's DSC line, the signer role and the certificate expiry. We will tell you what to register and what to test before the window closes. We do not promise a bid result.</p>
+            <a class="button button-primary" href="https://wa.me/917388288022?text=Hello%2C%20I%20am%20preparing%20a%20CPPP%20or%20IREPS%20bid.%20Portal%3A%20%20Tender%20DSC%20requirement%3A%20%20Expiry%3A%20" target="_blank" rel="noopener noreferrer">Check bid readiness <span aria-hidden="true">↗</span></a>
+          </aside>
+
+          <section class="faq-section">
+            <h2>CPPP and IREPS questions</h2>
+            <details><summary>Can I use the same DSC on CPPP and IREPS?</summary><p>The same certificate can often be registered on more than one portal, but each portal needs its own registration and user mapping. A certificate registered on CPPP is not automatically ready for IREPS.</p></details>
+            <details><summary>Does a Class 3 signing certificate work for every tender?</summary><p>It is the common requirement, but tenders can add conditions. Read the tender's DSC clause and the portal help before buying. If encryption is requested, a combo certificate may be needed.</p></details>
+            <details><summary>Can a consultant bid using the company's login?</summary><p>Bidding through someone else's login weakens the audit trail and can breach the portal's terms. Use an authorised user with their own certificate, or follow the portal's approved delegation process.</p></details>
+            <details><summary>Why did the portal accept the bid but reject the signature later?</summary><p>The certificate may have expired, been revoked, or not matched the registered signer. Check validity through evaluation and keep the certificate unchanged until the process ends.</p></details>
+            <details><summary>What if the token fails during the final hour?</summary><p>Do not keep reinstalling at random. Try another USB port and the supported browser, check the driver, and contact the portal help desk with the error. Keep the acknowledgement for anything already submitted.</p></details>
+          </section>
+
+          <nav class="related-guides" aria-label="Related guides">
+            <h2>Related guides</h2>
+            <ul>
+              <li><a href="./dsc-for-e-tender.html">DSC for e-tendering</a></li>
+              <li><a href="./verify-dsc-before-bid.html">Verify a DSC before a bid</a></li>
+              <li><a href="./dsc-for-gem.html">DSC for GeM sellers</a></li>
+              <li><a href="./dsc-not-detected.html">DSC token not detected</a></li>
+              <li><a href="./dsc-token-pin-locked.html">Token PIN locked</a></li>
+              <li><a href="./dsc-blog.html">All guides</a></li>
+            </ul>
+          </nav>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="brand brand-footer" href="./index.html"><span class="brand-mark" aria-hidden="true">DSC</span><span class="brand-name">DSC<span>India</span></span></a>
+        <p>Authorised DSC dealer and reseller operated by OFA Business Solutions. Certificates are issued by the relevant licensed Certifying Authority.</p>
+        <a class="footer-whatsapp" href="https://wa.me/917388288022?text=Hello%2C%20I%20have%20a%20question%20about%20a%20DSC%20for%20CPPP%20or%20IREPS." target="_blank" rel="noopener noreferrer">+91 73882 88022 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> DSC India · OFA Business Solutions</span><a href="./about.html">About</a><a href="./contact.html">Contact</a><a href="./dsc-blog.html">Guides</a><a href="./privacy.html">Privacy notice</a></div>
+    </footer>
+  </body>
+</html>

@@ -34,6 +34,15 @@ structured data, sitemap coverage, internal links, prices, language behaviour
 and chatbot behaviour. `cart.html` is intentionally `noindex` and excluded from
 the sitemap.
 
+Business-service pages are generated from `scripts/service-pages.mjs`: each
+entry supplies the scope, process, documents, limits, official source, FAQs and
+related links, and `servicePage()` renders the page and its `Service` and
+`FAQPage` structured data. Add or edit a service there, keep `services.html`
+cards in sync, and the build adds the page to `dist/` and `sitemap.xml`. The
+copy must keep saying who decides: the authority, certification body or software
+publisher, not this site. Do not add a guarantee, ranking or a fixed timeline
+that the named authority controls.
+
 ## Deploy on Netlify
 
 The repository includes `netlify.toml` to build and publish `dist/`. Netlify

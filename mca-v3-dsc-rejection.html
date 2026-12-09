@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10233f">
+    <meta name="description" content="MCA V3 DSC rejected? Separate an association problem, a role mismatch, an identity mismatch and an expired certificate, with the checks to run before you buy another DSC.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="MCA V3 DSC rejected: fix the cause first | DSC India">
+    <meta property="og:description" content="Why MCA V3 rejects a valid DSC, how to associate the certificate with the right role, and what DIR-3 KYC, AOC-4 and MGT-7 actually require.">
+    <!-- SEO:PAGE -->
+    <title>MCA V3 DSC rejected: fix the cause first | DSC India</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="DSC India home">
+        <span class="brand-mark" aria-hidden="true">DSC</span>
+        <span class="brand-name">DSC<span>India</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="./index.html#solutions">Choose by task</a>
+        <a href="./dsc-price-in-india.html">Price list</a>
+        <a href="./order.html">Build order</a>
+        <a href="./dsc-blog.html">Guides</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-small button-outline" href="https://wa.me/917388288022?text=Hello%2C%20MCA%20V3%20is%20rejecting%20my%20DSC.%20Form%3A%20%20Error%3A%20" target="_blank" rel="noopener noreferrer">Ask about MCA rejection</a>
+      </div>
+      <details class="mobile-menu">
+        <summary><span class="mobile-menu-icon" aria-hidden="true"></span><span>Menu</span></summary>
+        <nav aria-label="Mobile navigation">
+          <a href="./index.html#solutions">Choose by task</a>
+          <a href="./dsc-price-in-india.html">Price list</a>
+          <a href="./order.html">Build order</a>
+          <a href="./dsc-blog.html">Guides</a>
+        </nav>
+      </details>
+    </header>
+    <main class="article-main" id="main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./index.html">Home</a><span aria-hidden="true">/</span><a href="./dsc-blog.html">Guides</a><span aria-hidden="true">/</span><span>MCA V3 DSC rejection</span></nav>
+      <article>
+        <header class="article-header">
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span>MCA V3 · association, roles and signer identity</span></p>
+          <h1>MCA V3 DSC rejected: the cause is usually association, role or identity—not the certificate</h1>
+          <p class="article-lede">A certificate that works on GST can still fail on MCA V3. The portal has to know which certificate belongs to which user and role, and the name and PAN on the certificate have to match the MCA record. Buying a second DSC rarely fixes either problem.</p>
+          <p class="article-note">This is general guidance. MCA changes its portal and form requirements, and the portal decides what it accepts. Confirm the current steps and signer rules for your form and company type before filing.</p>
+        </header>
+        <div class="article-content">
+          <section>
+            <h2>Start with the exact failure, not the word “rejected”</h2>
+            <p>MCA V3 shows different messages for different failures. The message tells you which layer to fix.</p>
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <caption>What the failure usually means on MCA V3.</caption>
+                <thead><tr><th scope="col">Symptom</th><th scope="col">Usual cause</th><th scope="col">First check</th></tr></thead>
+                <tbody>
+                  <tr><td>“DSC not associated” or the certificate does not appear</td><td>The certificate was never associated with the V3 account, or was associated under a different user</td><td>Associate the DSC under the correct V3 business user and role.</td></tr>
+                  <tr><td>Certificate appears but signing fails</td><td>Token middleware, browser component or the wrong certificate on a multi-certificate token</td><td>Select the exact certificate and test the token utility.</td></tr>
+                  <tr><td>“Invalid DSC”, “expired” or “revoked”</td><td>Validity ended, the issuer revoked it, or the portal cached an old certificate</td><td>Check the validity and revocation status with the issuer.</td></tr>
+                  <tr><td>Signer not eligible for the form</td><td>Wrong role: auditor DSC used for a director field, or a professional signing a field reserved for the company</td><td>Match the role to the form's instructions.</td></tr>
+                  <tr><td>Name, PAN or DIN mismatch</td><td>Certificate identity differs from the MCA master data</td><td>Compare the certificate subject with the DIN and PAN record.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>If the portal shows a reference number for a failed submission, keep it. Support and the form's resubmission flow both use it.</p>
+          </section>
+
+          <section>
+            <h2>The five-minute pre-check</h2>
+            <ol>
+              <li>Open the token utility and confirm the certificate is listed, unexpired and issued by a licensed CA.</li>
+              <li>Confirm you are logged in to MCA V3 as the correct business user—not a personal login for a company filing, and not another director's account.</li>
+              <li>Check the certificate subject name and PAN against the DIN or DPIN record and the company master data.</li>
+              <li>Confirm the form's signer requirement: which role signs which field.</li>
+              <li>Confirm the token driver and signing component work in the same browser you will use for the filing.</li>
+            </ol>
+            <p><a class="inline-link" href="./verify-dsc-before-bid.html">Use the full pre-filing verification checklist</a> if you have time before the deadline.</p>
+          </section>
+
+          <section>
+            <h2>Associating the DSC on MCA V3</h2>
+            <p>The current MCA V3 route is generally reached after logging in as a business user, through the DSC services or profile area, where you choose the role and associate the certificate. Menu labels have changed across V3 releases, so follow the label the portal shows rather than a screenshot from an old blog.</p>
+            <ol>
+              <li>Log in with the business user that will file, and complete any pending profile upgrade the portal asks for.</li>
+              <li>Open the DSC association service and choose your role: director, manager or secretary, CEO or CFO, auditor, or professional, as applicable.</li>
+              <li>Enter the PAN, DIN or DPIN and the details the form asks for, then select the certificate from the token.</li>
+              <li>Sign the association step with the same certificate and confirm the success message.</li>
+              <li>Return to the form and check that the certificate now appears for the intended signer.</li>
+            </ol>
+            <p>Only business users can associate a DSC in many cases; a personal user account may not show the option. If the option is missing, the account type is the first thing to check.</p>
+            <p><a class="inline-link" href="https://www.mca.gov.in/content/mca/global/en/mca/dsc-services-v3/acquire-dsc.html" target="_blank" rel="noopener noreferrer">Open the MCA V3 DSC services page ↗</a></p>
+          </section>
+
+          <section>
+            <h2>Role-to-form map: who signs what</h2>
+            <p>The same company may need more than one signer, and the portal validates each field separately. Treat this as a checklist to confirm, not a substitute for the form instructions.</p>
+            <ul>
+              <li><strong>Incorporation (SPICe+ and linked forms):</strong> the proposed director or authorised signatory signs the application; the subscriber and witness details must be consistent across the linked forms.</li>
+              <li><strong>DIR-3 KYC:</strong> the DIN holder's own DSC is the normal e-form route. Where the portal offers a web route with OTP for eligible contact details, that is a different path; do not assume one replaces the other.</li>
+              <li><strong>AOC-4:</strong> generally a director signs; XBRL and certification requirements can add a professional's signature. Confirm the current rule for your company.</li>
+              <li><strong>MGT-7 / MGT-7A:</strong> a director signs, and a practising professional's certification may be required depending on the company. The form's instruction sheet is the authority.</li>
+              <li><strong>DIR-12, INC-22, SH-7 and similar event forms:</strong> the authorised director or signatory signs; the person must be associated for that role.</li>
+            </ul>
+            <p>A common expensive mistake is buying an auditor DSC for a director's field, or assuming a professional's certificate can sign a company field. Match the role first, then buy.</p>
+          </section>
+
+          <section>
+            <h2>Identity mismatch: the quiet rejection</h2>
+            <p>The certificate can be valid and still fail because the identity does not line up.</p>
+            <ul>
+              <li><strong>Name format:</strong> initials, expanded middle names, surname order and spelling must match the MCA record. A foreign director's passport name may be in a different order from the DIN application.</li>
+              <li><strong>PAN:</strong> the PAN on the certificate should match the PAN linked to the DIN or the company. A changed PAN needs the MCA record updated first.</li>
+              <li><strong>DIN status:</strong> a DIN that is deactivated or pending approval will not support a filing even with a valid DSC.</li>
+              <li><strong>Entity name:</strong> after a name change, an old organisation certificate may no longer match the current company name.</li>
+              <li><strong>Designation:</strong> a certificate issued for one organisation or designation may not be accepted for another role.</li>
+            </ul>
+            <p>If the mismatch is in the MCA master data, fix that record before buying a replacement certificate. A new DSC with the same wrong details will fail the same way.</p>
+          </section>
+
+          <section>
+            <h2>When the certificate itself is the problem</h2>
+            <ul>
+              <li>The certificate has expired or was revoked after a token replacement.</li>
+              <li>The certificate was issued to a different PAN or entity than the one filing.</li>
+              <li>The token is not detected, or the signing component is out of date. Start with the <a class="inline-link" href="./dsc-not-detected.html">token detection checklist</a>.</li>
+              <li>The certificate is signing-only but the specific form or portal step expects encryption. Check the portal instruction, not the label on the box.</li>
+              <li>The renewal used a token the portal's signing component does not recognise. Confirm the token model against the portal's supported list.</li>
+            </ul>
+            <p>Do not buy a duplicate certificate until the association, role and identity checks have all passed. A duplicate adds a second certificate to manage and does not repair a portal-side mismatch.</p>
+          </section>
+
+          <section>
+            <h2>What to send for help</h2>
+            <p>Send the form name, the exact error, the role you are using, the certificate subject and the token model. Do not send the PIN, OTP, portal password or private key.</p>
+            <p>If a professional is filing for you, remember that sharing a DSC token and PIN is not the same as authorising a filing. Enter the PIN yourself, or use the portal's own authorisation route.</p>
+          </section>
+
+          <aside class="article-callout">
+            <h2>Stuck on a V3 rejection before the due date?</h2>
+            <p>Send the form, the error text and the signer role. We will separate the association problem from the certificate problem and tell you what to fix first. Nothing is charged for the first triage message.</p>
+            <a class="button button-primary" href="https://wa.me/917388288022?text=Hello%2C%20MCA%20V3%20rejects%20my%20DSC.%20Form%3A%20%20Role%3A%20%20Error%3A%20%20Certificate%20subject%3A%20" target="_blank" rel="noopener noreferrer">Describe the rejection <span aria-hidden="true">↗</span></a>
+          </aside>
+
+          <section class="faq-section">
+            <h2>MCA V3 DSC questions</h2>
+            <details><summary>Do I need a new DSC for MCA V3 if my certificate worked on V2?</summary><p>Not necessarily. The certificate may still be valid; what often changes is the V3 association and the account or role used. Check association and identity before paying for a replacement.</p></details>
+            <details><summary>Can one DSC sign for two companies?</summary><p>A director's personal certificate can be associated for roles in more than one company where the portal permits it, but each association and role must be correct. An organisation certificate is tied to the entity it was issued for.</p></details>
+            <details><summary>Why does the auditor DSC fail on AOC-4?</summary><p>The auditor signs the fields reserved for the auditor, not the director's fields. A failure usually means the wrong field or the wrong role association, not a defective certificate.</p></details>
+            <details><summary>Is DIR-3 KYC always signed with a DSC?</summary><p>MCA has offered more than one route for DIR-3 KYC, including a web route for eligible directors with validated contact details. The e-form route uses a DSC. Check the route the portal offers for the DIN and use the matching instructions.</p></details>
+            <details><summary>What if the DIN holder is a foreign national?</summary><p>The name on the certificate and the DIN record must match, and the passport-based identity documents have their own attestation requirements. Read the <a class="inline-link" href="./dsc-for-foreign-director.html">foreign director guide</a> before applying.</p></details>
+          </section>
+
+          <nav class="related-guides" aria-label="Related guides">
+            <h2>Related guides</h2>
+            <ul>
+              <li><a href="./dsc-for-gst-mca.html">DSC for GST and MCA filing</a></li>
+              <li><a href="./dsc-for-company-incorporation.html">DSC for company incorporation</a></li>
+              <li><a href="./dsc-for-foreign-director.html">DSC for a foreign director</a></li>
+              <li><a href="./gst-dsc-authentication-failed.html">GST says DSC authentication failed</a></li>
+              <li><a href="./verify-dsc-before-bid.html">Verify a DSC before a bid</a></li>
+              <li><a href="./dsc-blog.html">All guides</a></li>
+            </ul>
+          </nav>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="brand brand-footer" href="./index.html"><span class="brand-mark" aria-hidden="true">DSC</span><span class="brand-name">DSC<span>India</span></span></a>
+        <p>Authorised DSC dealer and reseller operated by OFA Business Solutions. Certificates are issued by the relevant licensed Certifying Authority.</p>
+        <a class="footer-whatsapp" href="https://wa.me/917388288022?text=Hello%2C%20I%20have%20a%20question%20about%20an%20MCA%20V3%20DSC%20rejection." target="_blank" rel="noopener noreferrer">+91 73882 88022 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> DSC India · OFA Business Solutions</span><a href="./about.html">About</a><a href="./contact.html">Contact</a><a href="./dsc-blog.html">Guides</a><a href="./privacy.html">Privacy notice</a></div>
+    </footer>
+  </body>
+</html>

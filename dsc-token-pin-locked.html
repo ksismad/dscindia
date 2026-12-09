@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10233f">
+    <meta name="description" content="DSC token PIN locked or PUK blocked? Identify the lock, understand why guessing makes it worse, and choose between a model-specific reset and a certificate reissue.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="DSC token PIN locked: recovery or reissue? | DSC India">
+    <meta property="og:description" content="User PIN lock, PUK lock and a token the portal cannot see are different failures. Here is the safe order to check, and when only a reissue works.">
+    <!-- SEO:PAGE -->
+    <title>DSC token PIN locked: recovery or reissue? | DSC India</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="DSC India home">
+        <span class="brand-mark" aria-hidden="true">DSC</span>
+        <span class="brand-name">DSC<span>India</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="./index.html#solutions">Choose by task</a>
+        <a href="./dsc-price-in-india.html">Price list</a>
+        <a href="./order.html">Build order</a>
+        <a href="./dsc-blog.html">Guides</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-small button-outline" href="https://wa.me/917388288022?text=Hello%2C%20my%20DSC%20token%20PIN%20is%20locked.%20Token%20model%3A%20%20Error%3A%20" target="_blank" rel="noopener noreferrer">Ask about a locked token</a>
+      </div>
+      <details class="mobile-menu">
+        <summary><span class="mobile-menu-icon" aria-hidden="true"></span><span>Menu</span></summary>
+        <nav aria-label="Mobile navigation">
+          <a href="./index.html#solutions">Choose by task</a>
+          <a href="./dsc-price-in-india.html">Price list</a>
+          <a href="./order.html">Build order</a>
+          <a href="./dsc-blog.html">Guides</a>
+        </nav>
+      </details>
+    </header>
+    <main class="article-main" id="main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./index.html">Home</a><span aria-hidden="true">/</span><a href="./dsc-blog.html">Guides</a><span aria-hidden="true">/</span><span>Token PIN locked</span></nav>
+      <article>
+        <header class="article-header">
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span>Token troubleshooting · PIN, PUK and reissue</span></p>
+          <h1>DSC token PIN locked: what actually fixes it—and what makes it worse</h1>
+          <p class="article-lede">A locked token is not the same as an expired certificate. The recovery path depends on the token model, whether a PUK or admin PIN was set during personalisation, and whether the private key can be exported. Repeated guessing is what turns a temporary lock into a paid reissue.</p>
+          <p class="article-note">This is general guidance, not a vendor manual. The token manufacturer and the issuing Certifying Authority control the unlock and reissue rules. Follow their current instructions for your exact model and certificate.</p>
+        </header>
+        <div class="article-content">
+          <section>
+            <h2>First, name the failure correctly</h2>
+            <p>“PIN not working” covers at least four different problems. Each has a different fix, and the wrong fix can destroy the only copy of the key.</p>
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <caption>Common token failures and what they usually mean.</caption>
+                <thead><tr><th scope="col">What you see</th><th scope="col">Likely failure</th><th scope="col">What to do first</th></tr></thead>
+                <tbody>
+                  <tr><td>“PIN incorrect”, “remaining tries” or a lock warning</td><td>User PIN locked after wrong entries</td><td>Stop entering PINs. Find the issuer's PIN letter or your own record.</td></tr>
+                  <tr><td>“PUK locked”, “token blocked” or “device locked”</td><td>The unblock credential was also exhausted</td><td>Contact the issuer; this often cannot be reset locally.</td></tr>
+                  <tr><td>Portal says “no certificate found” but the utility shows it</td><td>Driver, browser or portal registration problem</td><td>Check the token utility, driver and portal registration—not the PIN.</td></tr>
+                  <tr><td>Utility opens but the certificate list is empty</td><td>Wrong token, wrong slot or damaged profile</td><td>Check serial number and model against the certificate record.</td></tr>
+                  <tr><td>“Certificate expired”</td><td>Validity ended; this is not a PIN lock</td><td>Renew or reissue; unlocking will not extend validity.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section>
+            <h2>Why guessing is the expensive mistake</h2>
+            <p>Tokens are designed to resist exactly this: someone who finds a lost token and tries common numbers. A user PIN has a small attempt counter. When it runs out, the token asks for a PUK, admin PIN or security officer (SO) PIN. That credential also has a small counter, and on many personalisations it is set by the issuer and never given to the subscriber.</p>
+            <ul>
+              <li>A user PIN lock is often recoverable with the correct PUK or admin credential.</li>
+              <li>A PUK lock is often terminal in the field; the token may have to be replaced.</li>
+              <li>Do not try “common” or remembered PINs in a loop. Every wrong attempt counts.</li>
+              <li>Do not install a random “DSC unlock” utility from a search result. It may ask for the PIN or private key, or overwrite the profile.</li>
+              <li>No legitimate support person needs your PIN, PUK or private key. They may ask you to type it yourself while sharing a screen.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>Model-aware recovery, without publishing secrets</h2>
+            <p>The three token families sold for Indian DSCs behave differently, but the principle is the same: use the manufacturer's own utility, and only with a credential you are entitled to use.</p>
+            <h3>ePass2003 (Feitian)</h3>
+            <p>Feitian's PKI client and the CA's token tool can show the token, change the user PIN and, where the personalisation allows it, unblock the user PIN with an admin or SO credential. If the issuer personalised the token without giving you that credential, a local unblock is not available and the issuer must handle it.</p>
+            <h3>ProxKey</h3>
+            <p>ProxKey tokens use a vendor middleware with PIN change and unblock functions. The labels differ by version, but the rule does not: the unblock step needs the credential that was set at personalisation, not a guess. Confirm the exact menu with the issuer if the utility offers more than one “unblock” option.</p>
+            <h3>mToken</h3>
+            <p>mToken devices also rely on vendor middleware. Some builds expose an admin PIN field; others hide the unblock path and expect the issuer to reset or replace the token. Keep the serial number and model ready when you contact support.</p>
+            <p>In every case, the default PIN—if any—is set by the issuer at personalisation. There is no universal PIN for all tokens, and a number found in a forum may be wrong for your device and will consume an attempt.</p>
+          </section>
+
+          <section>
+            <h2>Before you reset: can the certificate survive?</h2>
+            <p>A PIN reset and a certificate replacement are different events. Resetting the PIN keeps the existing key pair if the reset succeeds. Replacing or reinitialising the token can erase the key, and a new key means a new certificate.</p>
+            <ol>
+              <li>Open the token utility and check whether the private key can be exported to a password-protected backup file. Many DSC keys are generated as non-exportable, so this option may be disabled.</li>
+              <li>If an export is allowed, make the backup before any reset, store it offline, and never email it or put it in chat.</li>
+              <li>If export is disabled, assume a token reset may require a fresh certificate. Ask the issuer before reinitialising anything.</li>
+              <li>If a replacement certificate is issued, ask whether the old certificate will be revoked and whether the portal needs the new certificate registered.</li>
+            </ol>
+            <p><a class="inline-link" href="./usb-token-for-dsc.html">Read the USB token compatibility guide</a> before buying a replacement device.</p>
+          </section>
+
+          <section>
+            <h2>Recover or reissue? A decision table</h2>
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <caption>Choose the route based on what is actually locked.</caption>
+                <thead><tr><th scope="col">Situation</th><th scope="col">Usual route</th><th scope="col">Why</th></tr></thead>
+                <tbody>
+                  <tr><td>User PIN locked, PUK/admin credential available</td><td>Unblock in the vendor utility, then set a new PIN</td><td>The key pair is normally preserved when the unblock succeeds.</td></tr>
+                  <tr><td>User PIN locked, no PUK/admin credential</td><td>Issuer support, then reissue if it cannot unlock</td><td>The issuer controls the personalisation and may not release an admin credential.</td></tr>
+                  <tr><td>PUK or device blocked</td><td>Replace the token and reissue the certificate</td><td>The unblock counter is typically exhausted and not resettable by the subscriber.</td></tr>
+                  <tr><td>PIN works, portal rejects the certificate</td><td>Fix driver, registration or certificate capability</td><td>The lock is not the cause; a new certificate may not help.</td></tr>
+                  <tr><td>Certificate expired</td><td>Renew or reissue before the deadline</td><td>Unlocking cannot extend the validity period.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section>
+            <h2>What to send the issuer—and what never to send</h2>
+            <p>Send the facts that identify the device and the failure, not the secrets:</p>
+            <ul>
+              <li>Token make, model and serial number.</li>
+              <li>Certificate subject name and the issuing CA shown in the utility.</li>
+              <li>The exact error text or a screenshot of the utility message.</li>
+              <li>Whether the PIN is locked, the PUK is locked, or the certificate is simply not listed.</li>
+              <li>Purchase or issuance date and the application reference, if you have it.</li>
+            </ul>
+            <p>Never send the PIN, PUK, admin PIN, private key, a .pfx file, an OTP or a portal password. A support agent who asks for any of these is not following a safe process.</p>
+          </section>
+
+          <section>
+            <h2>Stop the next lock</h2>
+            <ul>
+              <li>Record the PIN in a password manager, not in chat, email or a note stuck to the token.</li>
+              <li>Check Caps Lock and the keyboard layout before trying again; a wrong layout can burn attempts silently.</li>
+              <li>Do not share one token between employees. Each signer should have their own certificate and token.</li>
+              <li>Keep the vendor utility and driver installed on the machine you actually sign from, and test after any Windows update.</li>
+              <li>Read the <a class="inline-link" href="./dsc-not-detected.html">token detection checklist</a> before assuming the token is dead.</li>
+            </ul>
+          </section>
+
+          <aside class="article-callout">
+            <h2>Tell us the model and the error, not the PIN</h2>
+            <p>Send the token model, serial number, CA name and the exact error. We will tell you whether a local unblock is plausible, whether the issuer must handle it, or whether a reissue is the only safe route. Never send a PIN, PUK, OTP or private key.</p>
+            <a class="button button-primary" href="https://wa.me/917388288022?text=Hello%2C%20my%20DSC%20token%20is%20locked.%20Model%3A%20%20Serial%3A%20%20CA%3A%20%20Error%3A%20" target="_blank" rel="noopener noreferrer">Describe the lock <span aria-hidden="true">↗</span></a>
+          </aside>
+
+          <section class="faq-section">
+            <h2>Token lock questions</h2>
+            <details><summary>Can a locked token be unlocked without the PUK?</summary><p>Usually not. The user PIN lock is designed to require a second credential. If the issuer did not provide a PUK or admin credential, the issuer or manufacturer has to handle it, and sometimes the only practical answer is a replacement and reissue.</p></details>
+            <details><summary>Does unlocking the token change the certificate?</summary><p>A successful PIN unblock normally keeps the existing key pair and certificate. Reinitialising or replacing the token can erase the key, which means a new certificate and a new portal registration.</p></details>
+            <details><summary>Is a default PIN the same on every token?</summary><p>No. The PIN is set when the token is personalised for your certificate, and the issuer may require a change at first use. A number posted online is not a safe assumption and every wrong attempt counts against the lock counter.</p></details>
+            <details><summary>Can I copy the certificate to a new token myself?</summary><p>Only if the private key is exportable and you have a valid backup. Many DSC keys are non-exportable by policy. Do not assume a copy will work; confirm with the issuer before buying a replacement token.</p></details>
+            <details><summary>Should I revoke the old certificate?</summary><p>Ask the issuing CA. If a token is lost or the key may be exposed, revocation is the normal step, and the portal must be updated with the replacement certificate. If the token is merely PIN-locked and still in your possession, the issuer will advise whether revocation is needed.</p></details>
+          </section>
+
+          <nav class="related-guides" aria-label="Related guides">
+            <h2>Related guides</h2>
+            <ul>
+              <li><a href="./dsc-not-detected.html">DSC token not detected</a></li>
+              <li><a href="./usb-token-for-dsc.html">USB token compatibility</a></li>
+              <li><a href="./dsc-renewal.html">Renewal checklist</a></li>
+              <li><a href="./emsigner-3-3-gst.html">emSigner 3.3 for GST</a></li>
+              <li><a href="./verify-dsc-before-bid.html">Verify a DSC before a bid</a></li>
+              <li><a href="./dsc-blog.html">All guides</a></li>
+            </ul>
+          </nav>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="brand brand-footer" href="./index.html"><span class="brand-mark" aria-hidden="true">DSC</span><span class="brand-name">DSC<span>India</span></span></a>
+        <p>Authorised DSC dealer and reseller operated by OFA Business Solutions. Certificates are issued by the relevant licensed Certifying Authority.</p>
+        <a class="footer-whatsapp" href="https://wa.me/917388288022?text=Hello%2C%20I%20have%20a%20question%20about%20a%20locked%20DSC%20token." target="_blank" rel="noopener noreferrer">+91 73882 88022 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> DSC India · OFA Business Solutions</span><a href="./about.html">About</a><a href="./contact.html">Contact</a><a href="./dsc-blog.html">Guides</a><a href="./privacy.html">Privacy notice</a></div>
+    </footer>
+  </body>
+</html>

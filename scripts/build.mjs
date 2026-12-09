@@ -3,6 +3,7 @@ import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { cities, cityPage } from "./cities.mjs";
+import { services, servicePage } from "./service-pages.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "dist");
@@ -877,7 +878,7 @@ const pages = [
   {
     name: "services.html",
     route: "/services.html",
-    title: "Business compliance services: ISO, trademark, Tally | DSC India",
+    title: "Business compliance and automation services | DSC India",
     schemaType: "WebPage",
   },
   {
@@ -917,6 +918,36 @@ const pages = [
     schemaType: "WebPage",
   },
   {
+    name: "dsc-token-pin-locked.html",
+    route: "/dsc-token-pin-locked.html",
+    title: "DSC token PIN locked: recovery or reissue? | DSC India",
+  },
+  {
+    name: "mca-v3-dsc-rejection.html",
+    route: "/mca-v3-dsc-rejection.html",
+    title: "MCA V3 DSC rejected: fix the cause first | DSC India",
+  },
+  {
+    name: "dsc-for-foreign-director.html",
+    route: "/dsc-for-foreign-director.html",
+    title: "DSC for a foreign director or NRI: documents and limits | DSC India",
+  },
+  {
+    name: "income-tax-dsc-registration.html",
+    route: "/income-tax-dsc-registration.html",
+    title: "Income tax DSC registration: step by step | DSC India",
+  },
+  {
+    name: "cppp-ireps-dsc-readiness.html",
+    route: "/cppp-ireps-dsc-readiness.html",
+    title: "CPPP and IREPS DSC readiness before bid day | DSC India",
+  },
+  {
+    name: "compare-dsc-providers.html",
+    route: "/compare-dsc-providers.html",
+    title: "How to compare DSC providers fairly | DSC India",
+  },
+  {
     name: "cart.html",
     route: "/cart.html",
     title: "Your DSC cart and WhatsApp checkout | DSC India",
@@ -926,6 +957,7 @@ const pages = [
 ];
 
 for (const city of cities) pages.push(cityPage(city, origin));
+for (const service of services) pages.push(servicePage(service, origin));
 
 function seoTags(canonicalUrl, structuredData, openGraphUrl = false) {
   const graphUrl = openGraphUrl
