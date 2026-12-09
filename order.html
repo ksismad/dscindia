@@ -146,12 +146,12 @@
               <legend class="order-step-legend"><span class="order-step-number">3</span>Choose validity</legend>
               <div class="order-option-grid order-option-grid-compact">
                 <label class="order-option">
-                  <input type="radio" name="order-validity" value="1" data-order-validity>
-                  <span class="order-option-body"><strong>1 year</strong><b data-order-validity-price="1">₹850</b></span>
+                  <input type="radio" name="order-validity" value="1" data-order-validity checked>
+                  <span class="order-option-body"><strong>1 year</strong><b data-order-validity-price="1">₹790</b></span>
                 </label>
                 <label class="order-option">
-                  <input type="radio" name="order-validity" value="2" data-order-validity checked>
-                  <span class="order-option-body"><strong>2 years</strong><b data-order-validity-price="2">₹990</b></span>
+                  <input type="radio" name="order-validity" value="2" data-order-validity>
+                  <span class="order-option-body"><strong>2 years</strong><b data-order-validity-price="2">₹890</b></span>
                 </label>
                 <label class="order-option">
                   <input type="radio" name="order-validity" value="3" data-order-validity>
@@ -164,7 +164,7 @@
               <legend class="order-step-legend"><span class="order-step-number">4</span>Choose a token</legend>
               <div class="order-option-grid">
                 <label class="order-option">
-                  <input type="radio" name="order-token" value="precision" data-order-token checked>
+                  <input type="radio" name="order-token" value="precision" data-order-token>
                   <span class="order-option-body">
                     <strong>Precision — <span data-order-token-price>₹350</span></strong>
                     <small data-order-token-note="precision">Includes the bulk PDF signing utility at no extra charge.</small>
@@ -178,7 +178,7 @@
                   </span>
                 </label>
                 <label class="order-option">
-                  <input type="radio" name="order-token" value="own" data-order-token>
+                  <input type="radio" name="order-token" value="own" data-order-token checked>
                   <span class="order-option-body">
                     <strong>I have my own token</strong>
                     <small>No token charge. Confirm it is compatible first.</small>
@@ -206,7 +206,7 @@
               </div>
               <div class="order-stepper">
                 <button type="button" data-order-token-quantity-step="-1" aria-label="Decrease token quantity">−</button>
-                <input type="number" inputmode="numeric" min="0" max="50" value="1" data-price-token-quantity aria-label="Token quantity">
+                <input type="number" inputmode="numeric" min="0" max="50" value="0" data-price-token-quantity aria-label="Token quantity">
                 <button type="button" data-order-token-quantity-step="1" aria-label="Increase token quantity">+</button>
               </div>
             </div>

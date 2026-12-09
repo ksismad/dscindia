@@ -63,6 +63,8 @@
                   <tr><th scope="row">21 Sep 2026</th><td>CCA stopped new DSC issuance in FIPS 140-2 modules.</td><td>A valid DSC already downloaded into a FIPS 140-2 token can usually continue until it expires. An ordinary renewal or fresh download generally needs a FIPS 140-3 token.</td></tr>
                   <tr><th scope="row">19 Sep 2026</th><td>GSTN released emSigner 3.3 for tokens issued or renewed on or after 21 September 2026.</td><td>Existing working DSCs can continue on the old version. A new token generally needs emSigner 3.3 on the GST portal.</td></tr>
                   <tr><th scope="row">24 Aug 2026</th><td>CCA SHA-2 compatibility advisory.</td><td>New signatures, document hashes and timestamps must use SHA-2. SHA-1 and MD5 are deprecated for new output.</td></tr>
+                  <tr><th scope="row">21 Oct 2026</th><td>CERT-In advisory on eight eMudhra Web-PKI intermediate CAs.</td><td>Affects website and code-signing TLS chains, not CCA-regulated DSCs or eSign. A working DSC does not need replacement because of this advisory alone.</td></tr>
+                  <tr><th scope="row">22 May 2026</th><td>Supreme Court order on Section 63 electronic-evidence certificates.</td><td>Keep the original record and a SHA-256 hash, and file Part A with Part B. The expert-notification question remains open.</td></tr>
                   <tr><th scope="row">21 Oct 2026</th><td>CCA published a draft post-quantum cryptography report.</td><td>ML-DSA is proposed as the primary post-quantum signature family. It is a draft, not an adopted rule; no immediate action for a current DSC.</td></tr>
                   <tr><th scope="row">2026</th><td>Updated CCA guidelines: IOG 4.1, IVG 2.6 and CRYPTO 2.4.</td><td>These mostly govern issuers, portals and token makers. They are not a new applicant fee or a new certificate class.</td></tr>
                   <tr><th scope="row">Ongoing</th><td>Portal and signing-utility errors.</td><td>Most “DSC not working” cases are token, driver, signing component, browser or registration problems, not a failed certificate.</td></tr>
@@ -171,7 +173,32 @@
           </section>
 
           <section>
-            <h2>8. What we are watching next</h2>
+            <h2>8. CERT-In’s eMudhra advisory: what it does—and does not—mean for a DSC</h2>
+            <p>On 21 October 2026, CERT-In published advisory CIAD-2026-0050 about eight eMudhra Web-PKI intermediate certificate authorities that used weak P-384 keys. Browsers and other relying parties blocked those chains, and the <em>emSign ECC Root CA - G3</em> root was removed from trust stores.</p>
+            <p>The same advisory states that the incident does <strong>not</strong> affect CCA-regulated Digital Signature Certificates or the eSign service. The affected certificates were website and code-signing TLS chains, not the DSC certificates issued under the IT Act framework. That distinction matters because some forwarded messages claimed “all eMudhra DSCs are compromised”, which the published advisory does not say.</p>
+            <ul>
+              <li><strong>If you hold a DSC:</strong> no reissue is required on the basis of this advisory alone. Check your own certificate’s issuer and validity if you are unsure.</li>
+              <li><strong>If you also run a website:</strong> check whether its TLS chain uses an affected intermediate and replace the certificate through your CA or hosting provider.</li>
+              <li><strong>If a seller asks you to replace a working DSC:</strong> ask for the specific advisory, certificate serial or revocation reason. A generic “security update” is not enough.</li>
+            </ul>
+            <p><a class="inline-link" href="https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&amp;VLCODE=CIAD-2026-0050" target="_blank" rel="noopener noreferrer">Read CERT-In advisory CIAD-2026-0050 ↗</a></p>
+          </section>
+
+          <section>
+            <h2>9. Electronic evidence and Section 63: keep the hash, keep the original</h2>
+            <p>The Bharatiya Sakshya Adhiniyam, 2023 changed how electronic records are proved in court. Section 63 requires a certificate in two parts: Part A from the person in charge of the device or record, and Part B from an expert, with the hash value of the record. The Supreme Court’s order of 22 May 2026 declined to strike down the provision but left open whether the Part B expert must be specifically notified under Section 79A. A Delhi High Court interim order in November 2026 read the requirement differently, so the question is still unsettled.</p>
+            <p>This is not a DSC issuance rule, but it affects anyone who signs or relies on electronic records. The practical steps are consistent even while the legal question is open:</p>
+            <ol>
+              <li>Keep the original electronic record, not only a screenshot or a converted PDF.</li>
+              <li>Generate and retain a SHA-256 hash of the record at the time you rely on it. Do not use SHA-1 or MD5.</li>
+              <li>File Part A and Part B together, with the hash report, and keep the signed copy and the hash record matching.</li>
+              <li>Ask a lawyer about the current expert-notification requirement in your jurisdiction before a court deadline.</li>
+            </ol>
+            <p><a class="inline-link" href="https://api.sci.gov.in/supremecourt/2026/27984/27984_2026_1_17_71436_Order_22-May-2026.pdf" target="_blank" rel="noopener noreferrer">Read the Supreme Court order of 22 May 2026 ↗</a> and the <a class="inline-link" href="https://www.medianama.com/2026/12/223-views-hash-value-certificate-expert-approval-digital-evidence-fail-court/" target="_blank" rel="noopener noreferrer">December 2026 analysis of the open question ↗</a>.</p>
+          </section>
+
+          <section>
+            <h2>10. What we are watching next</h2>
             <ul>
               <li><strong>Post-quantum comments close on 10 December 2026.</strong> The final rules, profiles and timelines will come later; do not treat the draft as an immediate replacement deadline.</li>
               <li><strong>Portal signing-component updates.</strong> GST, income tax, MCA and DGFT do not share one version. Check the exact portal before a filing.</li>
@@ -215,6 +242,14 @@
               <summary>Is a USB token free with the 3-year combo or a foreign individual DSC?</summary>
               <p>Yes. One free Precision or mToken is included per certificate, limited to the token quantity you select; extra tokens are ₹350 each. The 1-year and 2-year combo do not include a free token.</p>
             </details>
+            <details>
+              <summary>Do I need to replace my DSC after the eMudhra advisory?</summary>
+              <p>No, not on the basis of that advisory alone. CERT-In describes affected Web-PKI intermediate CAs used for website and code-signing TLS chains, and states that CCA-regulated DSC and eSign services were not impacted. Ask for the specific certificate or revocation reason before you replace a working DSC.</p>
+            </details>
+            <details>
+              <summary>Does Section 63 change how I sign a document with a DSC?</summary>
+              <p>No. Section 63 concerns proof of electronic records in court, not the process of issuing or using a DSC. If an electronic record may be used as evidence, keep the original, retain a SHA-256 hash, and file the required Part A and Part B certificate. Ask a lawyer about the current expert requirement.</p>
+            </details>
           </section>
 
           <aside class="article-callout">
@@ -232,6 +267,8 @@
               <li><a class="inline-link" href="https://cca.gov.in/sites/files/pdf/news/advisory.pdf" target="_blank" rel="noopener noreferrer">CCA advisory to application owners on accepting valid DSCs ↗</a></li>
               <li><a class="inline-link" href="https://cca.gov.in/guidelines.html" target="_blank" rel="noopener noreferrer">CCA guidelines, including IOG 4.1, IVG 2.6 and CRYPTO 2.4 ↗</a></li>
               <li><a class="inline-link" href="https://www.gst.gov.in/help/docsigner" target="_blank" rel="noopener noreferrer">GST portal signing-component download page ↗</a></li>
+              <li><a class="inline-link" href="https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&amp;VLCODE=CIAD-2026-0050" target="_blank" rel="noopener noreferrer">CERT-In advisory CIAD-2026-0050 on eMudhra Web-PKI intermediates ↗</a></li>
+              <li><a class="inline-link" href="https://api.sci.gov.in/supremecourt/2026/27984/27984_2026_1_17_71436_Order_22-May-2026.pdf" target="_blank" rel="noopener noreferrer">Supreme Court order of 22 May 2026 on Section 63 ↗</a></li>
               <li><a class="inline-link" href="https://www.mahagst.gov.in/public/uploads/gstnadvisory/1793706481_418.Advisory%20on%20use%20of%20version%203.3%20of%20emSigner.pdf" target="_blank" rel="noopener noreferrer">GSTN advisory on emSigner 3.3 ↗</a></li>
             </ul>
           </section>

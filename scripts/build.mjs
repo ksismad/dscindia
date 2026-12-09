@@ -851,6 +851,24 @@ const pages = [
     extraRecords: [newsFaq],
   },
   {
+    name: "lowest-dsc-price.html",
+    route: "/lowest-dsc-price.html",
+    title: "Lowest DSC price: what ₹790 includes | DSC India",
+    schemaType: "WebPage",
+  },
+  {
+    name: "gst-dsc-authentication-failed.html",
+    route: "/gst-dsc-authentication-failed.html",
+    title: "GST DSC authentication failed: fix it before you rebuy | DSC India",
+    schemaType: "WebPage",
+  },
+  {
+    name: "verify-dsc-before-bid.html",
+    route: "/verify-dsc-before-bid.html",
+    title: "Verify a DSC before a bid or filing | DSC India",
+    schemaType: "WebPage",
+  },
+  {
     name: "dsc-near-me.html",
     route: "/dsc-near-me.html",
     title: "DSC near me: service areas and appointment options | DSC India",

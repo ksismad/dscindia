@@ -127,6 +127,7 @@
               <li data-en="No payment on this site; share documents only after WhatsApp confirmation" data-hi="इस साइट पर भुगतान नहीं; दस्तावेज़ WhatsApp पर पुष्टि के बाद ही साझा करें">No payment on this site; share documents only after WhatsApp confirmation</li>
             </ul>
             <a class="text-link" href="./order.html"><span data-en="Open the full order builder" data-hi="पूरा ऑर्डर बिल्डर खोलें">Open the full order builder</span><span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="./lowest-dsc-price.html"><span data-en="See the lowest-price breakdown" data-hi="सबसे कम कीमत का विवरण देखें">See the lowest-price breakdown</span><span aria-hidden="true">→</span></a>
           </div>
           <form class="quick-price-controls" data-price-calculator>
             <div class="quick-price-grid">
@@ -152,17 +153,17 @@
               <label class="quick-price-field">
                 <span data-en="Validity" data-hi="वैधता">Validity</span>
                 <select data-price-validity>
-                  <option value="1">1 year</option>
-                  <option value="2" selected>2 years</option>
+                  <option value="1" selected>1 year</option>
+                  <option value="2">2 years</option>
                   <option value="3">3 years</option>
                 </select>
               </label>
               <label class="quick-price-field">
                 <span data-en="Token" data-hi="टोकन">Token</span>
                 <select data-price-token>
-                  <option value="precision" data-price="350" selected>Precision — ₹350</option>
+                  <option value="precision" data-price="350">Precision — ₹350</option>
                   <option value="mtoken" data-price="350">mToken — ₹350</option>
-                  <option value="own" data-price="0">I have my own token</option>
+                  <option value="own" data-price="0" selected>I have my own token</option>
                 </select>
               </label>
               <label class="quick-price-field">
@@ -171,16 +172,17 @@
               </label>
               <label class="quick-price-field">
                 <span data-en="Token qty" data-hi="टोकन संख्या">Token qty</span>
-                <input type="number" inputmode="numeric" min="0" max="50" value="1" data-price-token-quantity aria-label="Token quantity">
+                <input type="number" inputmode="numeric" min="0" max="50" value="0" data-price-token-quantity aria-label="Token quantity">
               </label>
             </div>
             <div class="quick-price-result">
               <div>
-                <span data-en="Estimated total" data-hi="अनुमानित कुल">Estimated total</span>
-                <strong data-price-total>₹1,340</strong>
+                <span data-en="Certificate-only total" data-hi="केवल प्रमाणपत्र का कुल">Certificate-only total</span>
+                <strong data-price-total>₹790</strong>
               </div>
               <ul class="price-breakdown" data-price-breakdown></ul>
             </div>
+            <p class="quick-price-lowest"><span data-en="Lowest published price: ₹790 including GST for a ProDigiSign Class 3 signing certificate for 1 year, with your own compatible token and no courier. Add a Precision or mToken (+₹350) and all-India courier (+₹100) if you need them." data-hi="सबसे कम प्रकाशित कीमत: ProDigiSign Class 3 साइनिंग प्रमाणपत्र 1 वर्ष के लिए GST सहित ₹790, अपने compatible टोकन के साथ और कोई courier नहीं। ज़रूरत हो तो Precision या mToken (+₹350) और all-India courier (+₹100) जोड़ें।">Lowest published price: ₹790 including GST for a ProDigiSign Class 3 signing certificate for 1 year, with your own compatible token and no courier. Add a Precision or mToken (+₹350) and all-India courier (+₹100) if you need them.</span></p>
             <p class="price-calculator-note" data-price-note></p>
             <div class="quick-price-actions">
               <a class="button button-primary quick-price-cta" href="#" data-price-whatsapp target="_blank" rel="noopener noreferrer"><span data-en="Send this selection on WhatsApp" data-hi="यह चयन WhatsApp पर भेजें">Send this selection on WhatsApp</span><span aria-hidden="true">↗</span></a>

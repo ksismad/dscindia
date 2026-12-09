@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10233f">
+    <meta name="description" content="Verify a DSC before a tender bid or filing: check the issuer, validity, signing or encryption capability, FIPS token level and portal registration in six steps.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Verify a DSC before a bid or filing | DSC India">
+    <meta property="og:description" content="A six-step check for the certificate, token, capability, revocation status and portal registration before a deadline.">
+    <!-- SEO:PAGE -->
+    <title>Verify a DSC before a bid or filing | DSC India</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="DSC India home">
+        <span class="brand-mark" aria-hidden="true">DSC</span>
+        <span class="brand-name">DSC<span>India</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="./index.html#solutions">Choose by task</a>
+        <a href="./dsc-price-in-india.html">Price list</a>
+        <a href="./order.html">Build order</a>
+        <a href="./dsc-blog.html">Guides</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-small button-outline" href="https://wa.me/917388288022?text=Hello%2C%20I%20need%20to%20verify%20a%20DSC%20before%20a%20bid%20or%20filing." target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+      </div>
+      <details class="mobile-menu">
+        <summary><span class="mobile-menu-icon" aria-hidden="true"></span><span>Menu</span></summary>
+        <nav aria-label="Mobile navigation">
+          <a href="./index.html#solutions">Choose by task</a>
+          <a href="./dsc-price-in-india.html">Price list</a>
+          <a href="./order.html">Build order</a>
+          <a href="./dsc-blog.html">Guides</a>
+        </nav>
+      </details>
+    </header>
+    <main class="article-main" id="main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./index.html">Home</a><span aria-hidden="true">/</span><a href="./dsc-blog.html">Guides</a><span aria-hidden="true">/</span><span>Verify a DSC</span></nav>
+      <article>
+        <header class="article-header">
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span>Pre-bid check · certificate and token</span></p>
+          <h1>Verify a DSC before a bid or filing: six checks that catch the expensive mistakes</h1>
+          <p class="article-lede">A certificate that opens in the token utility can still fail at the portal. Before a deadline, check the issuer, validity, capability, token module, revocation status and portal registration—not just the expiry date.</p>
+          <p class="article-note">This is general guidance. The receiving portal decides what it accepts, and the issuing Certifying Authority controls the certificate. Verify the current rule for your exact portal and role.</p>
+        </header>
+        <div class="article-content">
+          <section>
+            <h2>Check 1: the certificate belongs to the right person or organisation</h2>
+            <p>Open the certificate details in the token utility or your operating system’s certificate viewer. Confirm the subject name, organisation and any PAN or registration details shown. Compare them with the authorised signatory and the entity on the portal.</p>
+            <ul>
+              <li>A personal certificate used for a company filing can be the wrong certificate even if it is valid.</li>
+              <li>A certificate with an old name or address may fail a portal’s identity match.</li>
+              <li>If the signer changed, the portal registration usually has to change too.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>Check 2: the issuer is a licensed Certifying Authority</h2>
+            <p>The certificate’s issuer field should name a licensed CA. Check the name in the CCA’s licensed-CA directory rather than relying on a shop board or a reseller’s logo. A dealer or reseller can help with the application; only a licensed CA issues the certificate.</p>
+            <p><a class="inline-link" href="https://cca.gov.in/licensed_ca.html" target="_blank" rel="noopener noreferrer">Open the CCA licensed-CA directory ↗</a></p>
+          </section>
+
+          <section>
+            <h2>Check 3: signing, encryption, or both?</h2>
+            <p>A certificate’s key usage and the portal’s requirement must match. A signing certificate is used to sign; a combo adds encryption. The label “Class 3” alone does not tell you which capability the portal will exercise.</p>
+            <ol>
+              <li>Read the portal or tender instruction for the exact capability it asks for.</li>
+              <li>Open the certificate’s key usage and extended key usage fields.</li>
+              <li>If the portal asks for encryption and the certificate is signing-only, stop and confirm before the bid.</li>
+              <li>Do not assume a certificate that works on one portal will work on another; each portal may register the signer differently.</li>
+            </ol>
+            <p><a class="inline-link" href="./class-3-signing-vs-combo-dsc.html">Compare signing and combo certificates</a>.</p>
+          </section>
+
+          <section>
+            <h2>Check 4: validity dates and revocation</h2>
+            <p>Confirm the certificate is within its validity period and has not been revoked or replaced. A certificate can be unexpired and still be unusable if the issuer revoked it or issued a replacement that the portal has not seen.</p>
+            <ul>
+              <li>Check the “not before” and “not after” dates.</li>
+              <li>Look for a revocation or replacement notice from the issuer.</li>
+              <li>Use the CA’s own CRL or OCSP service where one is published; do not rely on a third-party “DSC checker” that asks for your private key or PIN.</li>
+              <li>Keep the certificate valid through the bid evaluation and any clarification period, not only the submission date.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>Check 5: the token module and FIPS level</h2>
+            <p>Since 21 September 2026, new DSC issuance and ordinary renewals generally require a FIPS 140-3 module; existing certificates on FIPS 140-2 tokens can usually continue until expiry. CCA-CRYPTO 2.4 requires FIPS 140-2 or 140-3 Level 2 or higher for Class 2/3 DSC devices, so “FIPS compliant” without the level and module name is not enough.</p>
+            <ol>
+              <li>Note the exact token model and the cryptographic module name and version.</li>
+              <li>Check the module in the NIST CMVP validated-modules database.</li>
+              <li>Confirm whether the certificate was issued into that module, not merely whether the token box says “FIPS”.</li>
+              <li>If you are renewing, confirm the token your issuer will use for the new certificate.</li>
+            </ol>
+            <p><a class="inline-link" href="https://csrc.nist.gov/projects/cryptographic-module-validation-program/validated-modules/search" target="_blank" rel="noopener noreferrer">Search the NIST CMVP database ↗</a> and read the <a class="inline-link" href="./fips-140-3-dsc-token.html">FIPS 140-3 guide</a>.</p>
+          </section>
+
+          <section>
+            <h2>Check 6: the certificate is registered for the right portal role</h2>
+            <p>The final failure point is usually registration, not the certificate. Before the deadline:</p>
+            <ul>
+              <li>Log in to the portal and confirm the certificate is listed against the correct user, company or signer role.</li>
+              <li>Check that the portal is pointing at the current certificate, not an older one on the same token.</li>
+              <li>Complete a test signing action if the portal offers one, or sign a harmless test document and verify it.</li>
+              <li>Keep the token, driver and signing component installed on the machine you will actually use.</li>
+              <li>Do not share the token PIN or private key with a consultant; enter them yourself.</li>
+            </ul>
+            <p><a class="inline-link" href="./dsc-not-detected.html">Use the token detection checklist</a> if the portal cannot see the certificate.</p>
+          </section>
+
+          <section>
+            <h2>Red flags in a “ready for bid” certificate</h2>
+            <ul>
+              <li>The seller cannot name the issuing CA or show it in the CCA directory.</li>
+              <li>The quote omits the token model, courier or GST treatment.</li>
+              <li>The certificate is described as “no documents” or “instant without KYC”.</li>
+              <li>The seller asks for your token PIN, OTP, password or private key.</li>
+              <li>The certificate is close to expiry and the renewal timeline is not written down.</li>
+              <li>“Same-day guaranteed” is promised without a verification slot or issuer confirmation.</li>
+            </ul>
+          </section>
+
+          <aside class="article-callout">
+            <h2>Need a second pair of eyes before the deadline?</h2>
+            <p>Send the portal, the role, the certificate expiry and the token model. We will tell you what to check and whether the product fits. Do not send a PIN, OTP, password, private key or full identity document.</p>
+            <a class="button button-primary" href="https://wa.me/917388288022?text=Hello%2C%20I%20need%20a%20pre-bid%20DSC%20check.%20Portal%3A%20%20Role%3A%20%20Token%20model%3A%20%20Expiry%3A%20" target="_blank" rel="noopener noreferrer">Ask for a pre-bid check <span aria-hidden="true">↗</span></a>
+          </aside>
+
+          <section class="faq-section">
+            <h2>Verification questions</h2>
+            <details><summary>Does a valid certificate guarantee the portal will accept it?</summary><p>No. The portal must also have the certificate registered for the correct signer or role, and it must accept the certificate’s class and capability. Check both the certificate and the portal registration.</p></details>
+            <details><summary>How do I know whether my token is FIPS 140-3?</summary><p>Use the exact module name and version from the token documentation or utility, then check it in the NIST CMVP database. A “FIPS” sticker alone does not establish the validation level or the module version.</p></details>
+            <details><summary>Can I verify a DSC without sharing my PIN?</summary><p>Yes. Certificate details, issuer, validity and key usage can be read in the token utility or certificate viewer. Revocation can be checked through the CA’s published service. Never give a stranger your PIN or private key to “verify” a certificate.</p></details>
+            <details><summary>What if the certificate expires during a tender evaluation?</summary><p>The submission may be accepted but later verification can fail. Check the tender’s validity requirement and renew early enough to allow verification and token delivery. Do not assume a bid remains valid after the certificate expires.</p></details>
+          </section>
+
+          <nav class="related-guides" aria-label="Related guides">
+            <h2>Related guides</h2>
+            <ul>
+              <li><a href="./fips-140-3-dsc-token.html">FIPS 140-3 tokens: what changed</a></li>
+              <li><a href="./usb-token-for-dsc.html">USB token compatibility</a></li>
+              <li><a href="./class-3-signing-vs-combo-dsc.html">Signing vs combo DSC</a></li>
+              <li><a href="./dsc-for-e-tender.html">DSC for e-tendering</a></li>
+              <li><a href="./dsc-renewal.html">Renewal checklist</a></li>
+              <li><a href="./dsc-blog.html">All guides</a></li>
+            </ul>
+          </nav>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="brand brand-footer" href="./index.html"><span class="brand-mark" aria-hidden="true">DSC</span><span class="brand-name">DSC<span>India</span></span></a>
+        <p>Authorised DSC dealer and reseller operated by OFA Business Solutions. Certificates are issued by the relevant licensed Certifying Authority.</p>
+        <a class="footer-whatsapp" href="https://wa.me/917388288022?text=Hello%2C%20I%20have%20a%20question%20about%20verifying%20a%20DSC." target="_blank" rel="noopener noreferrer">+91 73882 88022 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> DSC India · OFA Business Solutions</span><a href="./about.html">About</a><a href="./contact.html">Contact</a><a href="./dsc-blog.html">Guides</a><a href="./privacy.html">Privacy notice</a></div>
+    </footer>
+  </body>
+</html>

@@ -13,7 +13,7 @@
     maximumFractionDigits: 0,
   });
   const whatsappNumber = "917388288022";
-  const storeKey = "dscindia.quick.v1";
+  const storeKey = "dscindia.quick.v2";
 
   const clamp = (value, min, max) =>
     Math.max(min, Math.min(max, Math.trunc(Number(value) || 0)));
@@ -61,8 +61,8 @@
             </label>
             <label>Validity
               <select data-quick-validity>
-                <option value="1">1 year</option>
-                <option value="2" selected>2 years</option>
+                <option value="1" selected>1 year</option>
+                <option value="2">2 years</option>
                 <option value="3">3 years</option>
               </select>
             </label>
@@ -140,8 +140,9 @@
     const note = dialog.querySelector("[data-quick-note]");
     const whatsapp = dialog.querySelector("[data-quick-whatsapp]");
     const addButton = dialog.querySelector("[data-quick-add]");
+    const saved = readSaved();
 
-    optionsFor(product, data.products, readSaved().product ?? "signing");
+    optionsFor(product, data.products, saved.product ?? "signing");
     optionsFor(
       token,
       data.tokens.map((item) => ({
@@ -151,17 +152,19 @@
             ? `${item.name} — ${currency.format(item.price)}`
             : item.name,
       })),
-      readSaved().token ?? "precision",
+      saved.token ?? "own",
     );
-    validity.value = String(clamp(readSaved().validity ?? 2, 1, 3));
+    validity.value = String(clamp(saved.validity ?? 1, 1, 3));
 
-    function syncProviders() {
+    function syncProviders(preferred) {
       const allowed = data.allowedProviders(product.value);
-      const previous = provider.value;
+      const previous = preferred ?? provider.value;
+      const fallback =
+        data.lowestProvider?.(product.value, validity.value) ?? allowed[0];
       optionsFor(
         provider,
         data.providers.filter((item) => allowed.includes(item.id)),
-        allowed.includes(previous) ? previous : allowed[0],
+        allowed.includes(previous) ? previous : fallback,
       );
     }
 
@@ -327,7 +330,7 @@
         tokenQuantity: tokenQuantity.value,
       });
     });
-    syncProviders();
+    syncProviders(saved.provider);
     update();
   });
 })();

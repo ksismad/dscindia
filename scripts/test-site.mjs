@@ -312,6 +312,14 @@ test("the price catalog matches every published table and the token charges", ()
   assert.match(pageText, /₹100/);
   assert.match(documents.get("order.html"), /₹350/);
   assert.deepEqual(priceData.allowedProviders("foreign-signing"), ["SpeedSign", "Care4Sign"]);
+  assert.deepEqual(priceData.lowestOffer(), {
+    product: "signing",
+    provider: "ProDigiSign",
+    validity: 1,
+    price: 790,
+  });
+  assert.equal(priceData.lowestProvider("signing", 1), "ProDigiSign");
+  assert.equal(priceData.lowestProvider("signing", 3), "ProDigiSign");
   assert.equal(priceData.isFreeToken("foreign-signing"), true);
   assert.equal(priceData.isFreeToken("foreign-signing", 1), true);
   assert.equal(priceData.isFreeToken("foreign-signing", 3), true);
@@ -358,11 +366,15 @@ test("the homepage shows a quick price check wired to the shared catalog", () =>
   const pricesAt = page.indexOf('<script src="./prices.js"');
   const appAt = page.indexOf('<script src="./app.js"');
   assert.ok(pricesAt > -1 && appAt > pricesAt, "prices.js loads before app.js");
-  const defaultTotal = priceData.products[0].prices.ProDigiSign[1] + 350 + priceData.courier;
+  const defaultTotal = priceData.products[0].prices.ProDigiSign[0];
   assert.ok(
     page.includes(`>₹${defaultTotal.toLocaleString("en-IN")}<`),
     `initial total should be ₹${defaultTotal}`,
   );
+  assert.match(page, /Lowest published price/);
+  assert.match(page, /value="own" data-price="0" selected/);
+  assert.match(page, /value="0" data-price-token-quantity/);
+  assert.match(page, /value="1" selected>1 year/);
 });
 
 test("bulk discount applies only to certificates, with separate token quantity", async () => {

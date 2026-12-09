@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10233f">
+    <meta name="description" content="GST portal says DSC authentication failed or the certificate is not registered? Fix the signer, emSigner version, token driver and registration in a safe order before buying another certificate.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="GST DSC authentication failed: fix it before you rebuy | DSC India">
+    <meta property="og:description" content="A practical order for fixing GST portal DSC registration, emSigner and token errors without buying a duplicate certificate.">
+    <!-- SEO:PAGE -->
+    <title>GST DSC authentication failed: fix it before you rebuy | DSC India</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="DSC India home">
+        <span class="brand-mark" aria-hidden="true">DSC</span>
+        <span class="brand-name">DSC<span>India</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="./index.html#solutions">Choose by task</a>
+        <a href="./dsc-price-in-india.html">Price list</a>
+        <a href="./order.html">Build order</a>
+        <a href="./dsc-blog.html">Guides</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-small button-outline" href="https://wa.me/917388288022?text=Hello%2C%20my%20GST%20portal%20says%20DSC%20authentication%20failed.%20The%20exact%20message%20is%3A%20" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+      </div>
+      <details class="mobile-menu">
+        <summary><span class="mobile-menu-icon" aria-hidden="true"></span><span>Menu</span></summary>
+        <nav aria-label="Mobile navigation">
+          <a href="./index.html#solutions">Choose by task</a>
+          <a href="./dsc-price-in-india.html">Price list</a>
+          <a href="./order.html">Build order</a>
+          <a href="./dsc-blog.html">Guides</a>
+        </nav>
+      </details>
+    </header>
+    <main class="article-main" id="main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./index.html">Home</a><span aria-hidden="true">/</span><a href="./dsc-blog.html">Guides</a><span aria-hidden="true">/</span><span>GST DSC errors</span></nav>
+      <article>
+        <header class="article-header">
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span>GST portal · signing error</span></p>
+          <h1>GST says DSC authentication failed. Check these before you buy another certificate</h1>
+          <p class="article-lede">A GST signing error can come from the certificate, the token driver, the signing component, the browser or the portal registration. Buying a second DSC usually does not fix a registration or software problem. Work through this order and change one thing at a time.</p>
+          <p class="article-note">This is general troubleshooting guidance. Follow the GST portal’s current help pages and install signing software only from the portal or the token vendor. Never share your token PIN, OTP, password or private key in chat.</p>
+        </header>
+        <div class="article-content">
+          <section>
+            <h2>First, write down exactly what the portal says</h2>
+            <p>Different messages point to different fixes. Note the full sentence, the portal page and the step where it appears. Common groups are:</p>
+            <ul>
+              <li><strong>The certificate is not registered or the signer does not match.</strong> The portal may say the DSC is not registered, the signer is not authorised or the certificate does not belong to the selected user.</li>
+              <li><strong>The signing component is missing or outdated.</strong> The portal may ask you to install emSigner, or the signing window may open and then fail.</li>
+              <li><strong>The token is not detected.</strong> The computer or the signing app cannot see the USB token, so no certificate is available to select.</li>
+              <li><strong>The certificate itself is expired, revoked or from the wrong capability.</strong> The portal can see the certificate but refuses it for a stated reason.</li>
+            </ul>
+            <p>If the message names a certificate serial, signer or date, keep it. It lets you avoid guessing and gives the issuer or portal help desk something specific to check.</p>
+          </section>
+
+          <section>
+            <h2>Check 1: is this the right certificate and the right signer?</h2>
+            <p>A GST registration is linked to an authorised signatory. A valid DSC held by a different person, or a certificate whose PAN and name do not match the authorised signer, can fail even though the token works. Before changing software:</p>
+            <ol>
+              <li>Open the token utility and read the certificate’s subject name, PAN details where shown, issuer and expiry date.</li>
+              <li>Compare the name and PAN with the authorised signatory on the GST registration.</li>
+              <li>Confirm that the certificate is the one registered on the portal, not an older certificate on the same token.</li>
+              <li>If the signer changed, follow the portal’s current process to update the authorised signatory and register the new certificate. Do not create a second registration to work around it.</li>
+            </ol>
+            <p>Changing the authorised signatory is a portal and registration task, not a certificate purchase. Ask the portal help desk or your tax professional which step applies.</p>
+          </section>
+
+          <section>
+            <h2>Check 2: emSigner version and the signing service</h2>
+            <p>GSTN’s September 2026 advisory introduced emSigner 3.3 for tokens issued or renewed on or after 21 September 2026. Existing working certificates can generally continue, but a new token may not work with an older signer. The practical checks are:</p>
+            <ul>
+              <li>Install the emSigner version linked from the GST portal’s own signer page, not a forwarded installer or a download site.</li>
+              <li>Close other signing tools and browser tabs that may be holding the local signing service.</li>
+              <li>Restart the browser after installation, then retry the same action.</li>
+              <li>If the portal still asks you to install the signer, check whether the browser is blocking the local service or whether the installed version is the one the portal expects.</li>
+              <li>On a managed office laptop, ask the administrator before changing browser security, startup items or drivers.</li>
+            </ul>
+            <p><a class="inline-link" href="./emsigner-3-3-gst.html">Read the emSigner 3.3 guide</a> and the <a class="inline-link" href="./dsc-not-detected.html">token detection checklist</a>.</p>
+          </section>
+
+          <section>
+            <h2>Check 3: token, driver and USB connection</h2>
+            <p>If the certificate does not appear in the selection list, the problem is below the portal. Test in this order:</p>
+            <ol>
+              <li>Reconnect the token directly to the computer, without a hub or extension cable.</li>
+              <li>Open the token vendor’s utility. Does it see the token and list the certificate?</li>
+              <li>If the utility sees it but the portal does not, restart the signing app and browser.</li>
+              <li>If the utility does not see it, reinstall the exact model driver from the vendor’s official page.</li>
+              <li>Try a second computer that is allowed to run the signing software. If it works there, the original machine has a driver or policy problem.</li>
+              <li>Do not install remote-access software or send the token to a stranger who offers to “fix” it.</li>
+            </ol>
+            <p>A token that is detected but shows no certificate may have an expired certificate, a deleted certificate or the wrong token selected. Check the certificate list inside the utility before assuming the hardware failed.</p>
+          </section>
+
+          <section>
+            <h2>Check 4: certificate validity and status</h2>
+            <p>Open the certificate details and confirm:</p>
+            <ul>
+              <li>The certificate is within its validity dates and has not expired.</li>
+              <li>The issuer is a licensed Certifying Authority. You can check the name in the CCA directory.</li>
+              <li>The certificate has not been revoked or replaced. If the issuer reissued it, the portal may still be pointing at the old certificate.</li>
+              <li>The certificate’s capability matches what the portal asks for. A signing certificate is not automatically an encryption certificate, and a class label alone does not prove portal acceptance.</li>
+            </ul>
+            <p>If the certificate is expired or revoked, a new certificate or renewal is the real fix. If it is valid and registered, do not buy a duplicate; continue with the software and signer checks.</p>
+            <p><a class="inline-link" href="./verify-dsc-before-bid.html">Use the pre-bid verification checklist</a> or <a class="inline-link" href="./dsc-renewal.html">the renewal checklist</a>.</p>
+          </section>
+
+          <section>
+            <h2>Check 5: browser, time and portal state</h2>
+            <p>A signing window can fail for reasons unrelated to the certificate:</p>
+            <ul>
+              <li>The computer’s date and time are far from the correct time, which can break certificate validation.</li>
+              <li>A browser extension or pop-up blocker closes the signing window.</li>
+              <li>The portal is under maintenance or the session has expired.</li>
+              <li>Too many attempts have locked the token PIN. Stop trying and use the vendor’s unlock process; repeated guesses can block the token.</li>
+            </ul>
+            <p>Try a supported browser, a fresh login and a different network only after the certificate and token checks. Do not disable security software just to make a signing window appear.</p>
+          </section>
+
+          <section>
+            <h2>When a new DSC is genuinely needed</h2>
+            <p>A replacement is reasonable when the certificate is expired and cannot be renewed in time, when the signer has changed and the old certificate cannot be used, when the token is lost or permanently locked, or when the issuer confirms the certificate is revoked. Even then, confirm the product, validity, token and total before paying. A new certificate does not automatically register itself on the portal.</p>
+            <p><a class="inline-link" href="./order.html">Build the order and see the total</a> or <a class="inline-link" href="./which-dsc-do-i-need.html">check which DSC your portal needs</a>.</p>
+          </section>
+
+          <aside class="article-callout">
+            <h2>Send the exact message, not a screenshot of your details</h2>
+            <p>Tell us the portal step, the full error sentence, the token model and whether the certificate appears in the token utility. We will separate the certificate, signer, software and portal questions. Do not send PAN, Aadhaar, OTP, PIN, passwords or private keys.</p>
+            <a class="button button-primary" href="https://wa.me/917388288022?text=Hello%2C%20my%20GST%20DSC%20is%20failing.%20Exact%20message%3A%20%20Token%20model%3A%20%20Certificate%20visible%20in%20utility%3A%20" target="_blank" rel="noopener noreferrer">Ask about the error <span aria-hidden="true">↗</span></a>
+          </aside>
+
+          <section class="faq-section">
+            <h2>GST DSC questions</h2>
+            <details><summary>Can I use any licensed CA’s DSC on the GST portal?</summary><p>The CCA has advised application owners to accept valid DSCs from any licensed Certifying Authority, and its integration guidance discourages extra DSC field or key-storage requirements. In practice, the certificate must still be valid, of the capability the portal asks for and correctly registered to the signer. If the portal rejects a valid certificate only because of its issuer, ask for the written rule.</p></details>
+            <details><summary>Do I need emSigner 3.3 for an older working token?</summary><p>GSTN says users with an existing valid certificate and working token may continue on the current version. Upgrade if signing fails, the certificate does not appear, or the token was issued or renewed on or after 21 September 2026.</p></details>
+            <details><summary>Why does the portal say “DSC not registered” when the token works?</summary><p>The certificate may not be registered to the correct signer, the portal may be pointing at an older certificate, or the signer role may have changed. Check the certificate details and the portal’s registration step before buying another DSC.</p></details>
+            <details><summary>Is it safe to let a consultant use my token remotely?</summary><p>No. A consultant should guide you, not take control of your token or private key. Enter OTPs and PINs yourself in the official portal, and share documents only through the issuer’s process.</p></details>
+          </section>
+
+          <nav class="related-guides" aria-label="Related guides">
+            <h2>Related guides</h2>
+            <ul>
+              <li><a href="./emsigner-3-3-gst.html">emSigner 3.3 and GST signing errors</a></li>
+              <li><a href="./dsc-not-detected.html">Token not detected: step-by-step fix</a></li>
+              <li><a href="./verify-dsc-before-bid.html">Verify a DSC before a bid or filing</a></li>
+              <li><a href="./dsc-for-gst-mca.html">DSC for GST and MCA filing</a></li>
+              <li><a href="./dsc-renewal.html">DSC renewal checklist</a></li>
+              <li><a href="./dsc-blog.html">All guides</a></li>
+            </ul>
+          </nav>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="brand brand-footer" href="./index.html"><span class="brand-mark" aria-hidden="true">DSC</span><span class="brand-name">DSC<span>India</span></span></a>
+        <p>Authorised DSC dealer and reseller operated by OFA Business Solutions. Certificates are issued by the relevant licensed Certifying Authority.</p>
+        <a class="footer-whatsapp" href="https://wa.me/917388288022?text=Hello%2C%20I%20have%20a%20question%20about%20a%20GST%20DSC%20error." target="_blank" rel="noopener noreferrer">+91 73882 88022 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> DSC India · OFA Business Solutions</span><a href="./about.html">About</a><a href="./contact.html">Contact</a><a href="./dsc-blog.html">Guides</a><a href="./privacy.html">Privacy notice</a></div>
+    </footer>
+  </body>
+</html>

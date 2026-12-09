@@ -125,6 +125,42 @@
         this.providers.map((provider) => provider.id)
       );
     },
+    /**
+     * Lowest published certificate price for one validity year. Token and
+     * courier are separate, so this is the certificate-only figure shown as
+     * the default when the visitor already has a compatible token.
+     */
+    lowestProvider(productId, validity = 1) {
+      const product = this.productById(productId);
+      if (!product) return null;
+      const year = Math.max(1, Math.min(3, Math.trunc(Number(validity) || 1)));
+      let best = null;
+      for (const provider of product.providers) {
+        const price = Number(product.prices?.[provider]?.[year - 1]);
+        if (!Number.isFinite(price)) continue;
+        if (!best || price < best.price) best = { provider, price };
+      }
+      return best?.provider ?? null;
+    },
+    /** The lowest certificate-only offer across the whole published catalog. */
+    lowestOffer() {
+      let best = null;
+      for (const product of this.products) {
+        for (const provider of product.providers) {
+          const price = Number(product.prices?.[provider]?.[0]);
+          if (!Number.isFinite(price)) continue;
+          if (!best || price < best.price) {
+            best = {
+              product: product.id,
+              provider,
+              validity: 1,
+              price,
+            };
+          }
+        }
+      }
+      return best;
+    },
     freeTokenValidities(productId) {
       const product = this.productById(productId);
       if (!product) return [];
