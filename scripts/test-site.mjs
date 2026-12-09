@@ -52,6 +52,15 @@ test("every content page has the required search fields", () => {
   }
 });
 
+test("every footer year is populated by a loaded script", () => {
+  for (const [name, html] of documents) {
+    if (!html.includes('id="year"')) continue;
+    const hasScript =
+      html.includes("app.js") || html.includes('getElementById("year")');
+    assert.ok(hasScript, `${name}: footer year has no script to set it`);
+  }
+});
+
 test("the branded 404 page stays out of search and links to useful pages", () => {
   const html = documents.get("404.html");
   assert.match(html, /<meta name="robots" content="noindex,follow">/);
