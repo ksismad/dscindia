@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { readFile, readdir } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -15,9 +16,16 @@ const verificationPages = new Set([
   "404.html",
 ]);
 
+/**
+ * Utility pages that are deliberately kept out of the index.
+ * `cart.html` holds visitor selections only and must never appear in search.
+ */
+const privatePages = new Set(["cart.html"]);
+
 const files = (await readdir(output)).filter((name) => name.endsWith(".html"));
 const assets = new Set(await readdir(output));
 const pages = files.filter((name) => !verificationPages.has(name));
+const indexedPages = pages.filter((name) => !privatePages.has(name));
 const documents = new Map(
   await Promise.all(
     files.map(async (name) => [name, await readFile(path.join(output, name), "utf8")]),
@@ -97,7 +105,7 @@ test("structured data parses and article pages carry breadcrumbs", () => {
 
 test("the sitemap lists every content page with a lastmod date", () => {
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
-  for (const name of pages) {
+  for (const name of indexedPages) {
     assert.ok(urls.includes(pageUrl(name)), `${name}: missing from sitemap`);
   }
   assert.equal(
@@ -498,9 +506,20 @@ test("search engines are allowed in and pointed at the sitemap", async () => {
   assert.match(robots, /^Allow: \/$/m);
   assert.match(robots, new RegExp(`^Sitemap: ${origin}/sitemap\\.xml$`, "m"));
   assert.doesNotMatch(config, /x-robots-tag/i, "no response header blocks indexing");
-  for (const name of pages) {
+  for (const name of indexedPages) {
+    const sourcePath = path.join(root, name);
+    // Generated pages (city landings) have no source file; check the built
+    // document. Hand-written pages are checked at source so a build-time
+    // transform cannot silently make them indexable.
+    const html = existsSync(sourcePath)
+      ? await readFile(sourcePath, "utf8")
+      : documents.get(name);
+    assert.match(html, /<meta name="robots" content="index,follow/, `${name}: source is indexable`);
+  }
+  for (const name of privatePages) {
     const source = await readFile(path.join(root, name), "utf8");
-    assert.match(source, /<meta name="robots" content="index,follow/, `${name}: source is indexable`);
+    assert.match(source, /<meta name="robots" content="noindex/, `${name}: source is kept out of search`);
+    assert.ok(!sitemap.includes(pageUrl(name)), `${name}: kept out of sitemap`);
   }
   // Deploy previews and branch deploys are deliberately kept out of the index;
   // production must be the only context that ships the indexable build.

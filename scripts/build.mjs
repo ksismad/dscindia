@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { cities, cityPage } from "./cities.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "dist");
@@ -849,7 +850,64 @@ const pages = [
     title: "DSC news and updates: December 2026 | DSC India",
     extraRecords: [newsFaq],
   },
+  {
+    name: "dsc-near-me.html",
+    route: "/dsc-near-me.html",
+    title: "DSC near me: service areas and appointment options | DSC India",
+    schemaType: "WebPage",
+  },
+  {
+    name: "services.html",
+    route: "/services.html",
+    title: "Business compliance services: ISO, trademark, Tally | DSC India",
+    schemaType: "WebPage",
+  },
+  {
+    name: "reseller-programme.html",
+    route: "/reseller-programme.html",
+    title: "DSC reseller programme for partners and consultants | DSC India",
+    schemaType: "WebPage",
+  },
+  {
+    name: "dsc-blog.html",
+    route: "/dsc-blog.html",
+    title: "DSC guides and knowledge library | DSC India",
+    schemaType: "CollectionPage",
+  },
+  {
+    name: "bulk-pdf-signing.html",
+    route: "/bulk-pdf-signing.html",
+    title: "Bulk PDF signing with a DSC: what to check | DSC India",
+    schemaType: "WebPage",
+  },
+  {
+    name: "dsc-for-company-incorporation.html",
+    route: "/dsc-for-company-incorporation.html",
+    title: "DSC for company incorporation and SPICe+ | DSC India",
+    schemaType: "WebPage",
+  },
+  {
+    name: "dsc-for-cooperative-society.html",
+    route: "/dsc-for-cooperative-society.html",
+    title: "DSC for cooperative society registration and filings | DSC India",
+    schemaType: "WebPage",
+  },
+  {
+    name: "dsc-for-cbse-school.html",
+    route: "/dsc-for-cbse-school.html",
+    title: "DSC for CBSE school affiliation and registration | DSC India",
+    schemaType: "WebPage",
+  },
+  {
+    name: "cart.html",
+    route: "/cart.html",
+    title: "Your DSC cart and WhatsApp checkout | DSC India",
+    schemaType: "WebPage",
+    sitemap: false,
+  },
 ];
+
+for (const city of cities) pages.push(cityPage(city, origin));
 
 function seoTags(canonicalUrl, structuredData, openGraphUrl = false) {
   const graphUrl = openGraphUrl
@@ -982,12 +1040,12 @@ await mkdir(output, { recursive: true });
 const lastModified = new Map();
 for (const page of pages) {
   const { name, route } = page;
-  const source = path.join(root, name);
+  const source = path.join(root, page.sourceName ?? name);
   const destination = path.join(output, name);
-  let contents = await readFile(source, "utf8");
+  let contents = page.contents ?? (await readFile(source, "utf8"));
   const canonicalUrl = `${origin}${route}`;
-  const modified = await sourceDate(name, source);
-  const published = await sourceFirstDate(name, source);
+  const modified = await sourceDate(page.sourceName ?? name, source);
+  const published = await sourceFirstDate(page.sourceName ?? name, source);
   lastModified.set(name, modified);
 
   const description = decodeAttribute(
@@ -1054,6 +1112,11 @@ for (const page of pages) {
   // the first paint so a Hindi device does not see English text flicker.
   const tail = [
     contents.includes("./lang.js") ? "" : '    <script src="./lang.js"></script>\n',
+    contents.includes("./prices.js") ? "" : '    <script src="./prices.js" defer></script>\n',
+    contents.includes("./cart.js") ? "" : '    <script src="./cart.js" defer></script>\n',
+    contents.includes("./quick-quote.js")
+      ? ""
+      : '    <script src="./quick-quote.js" defer></script>\n',
     contents.includes("./chatbot.js") ? "" : '    <script src="./chatbot.js" defer></script>\n',
   ].join("");
   if (tail) {
@@ -1067,6 +1130,8 @@ for (const name of [
   "lang.js",
   "app.js",
   "prices.js",
+  "cart.js",
+  "quick-quote.js",
   "chatbot.js",
   "reviews.js",
   "favicon.svg",
@@ -1086,6 +1151,7 @@ await writeFile(
 await writeFile(
   path.join(output, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
+    .filter((page) => page.sitemap !== false)
     .map(
       (page) =>
         `  <url><loc>${origin}${page.route}</loc><lastmod>${lastModified.get(page.name)}</lastmod></url>`,

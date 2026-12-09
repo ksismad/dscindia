@@ -13,18 +13,26 @@ official records for current status and details.
 
 ## Preview locally
 
-From this directory, run `SITE_URL=https://dscindia.example node scripts/build.mjs`
+From this directory, run
+`SITE_URL=https://dscindia.example CONTEXT=production node scripts/build.mjs`
 to generate the static site in `dist/`; replace the example URL for a local
-preview. Then serve `dist/` with `python3 -m http.server 8000 --directory dist`.
+preview. `CONTEXT=production` keeps the built pages indexable; without it the
+build injects `noindex` so a branch or preview build cannot be indexed. Then
+serve `dist/` with `python3 -m http.server 8000 --directory dist`.
 There are no third-party runtime or build dependencies. The quick order page at
 `order.html` is a static, deterministic price builder in plain JavaScript: the
 total updates from the selected product, provider, validity, token and quantity,
 then hands the exact selection to WhatsApp. `prices.js` is the canonical price
 catalog for that builder; the published tables on `dsc-price-in-india.html` must
-match it, and `scripts/test-site.mjs` fails if they drift. Run
-`node --test scripts/test-site.mjs scripts/test-chatbot.mjs` after a build to
-check canonical URLs, unique metadata, structured data, sitemap coverage,
-internal links, prices and chatbot behaviour.
+match it, and `scripts/test-site.mjs` fails if they drift. The same catalog
+powers `cart.js` (browser-local selection and WhatsApp checkout), the homepage
+quick price check, and the one-click `quick-quote.js` dialog; all four must use
+the shared `quote()` helper rather than recalculating totals.
+Run `node --test scripts/test-site.mjs scripts/test-chatbot.mjs scripts/test-language.mjs`
+after a production-context build to check canonical URLs, unique metadata,
+structured data, sitemap coverage, internal links, prices, language behaviour
+and chatbot behaviour. `cart.html` is intentionally `noindex` and excluded from
+the sitemap.
 
 ## Deploy on Netlify
 
@@ -119,8 +127,17 @@ claims, prices, testimonials and turnaround promises have not been copied.
 Search-result pages available for this review were inconsistent, so this is not
 a verified ranking or traffic report.
 
-No city landing pages are generated. Publish a local page only for a real,
-accurately described service area with useful local contact and service details;
-do not create doorway pages or claim offices, ratings or customer reviews that
-do not exist. Use the same rule for Google Business Profiles: eligibility and
-business details must match Google's current policies and the actual operation.
+City pages are generated from `scripts/cities.mjs`, not copied from a
+competitor. Each one names the real service model: online enquiries across
+India, in-person help in Gorakhpur by appointment only, and no claimed office in
+the target city. The page template repeats the same price and process facts as
+the main site, so a city page cannot drift into a fake local branch, invented
+review or unsupported delivery promise. Add a city only when the page can say
+something true and useful for that place. `dsc-near-me.html` is the hub and
+explains how to verify a local DSC seller.
+
+Use the same rule for Google Business Profiles: eligibility and business details
+must match Google's current policies and the actual operation. Competitor
+content is used as a topic map only. `dsc-blog.html` links the original guides
+this site has published, and each factual claim should link to the portal,
+Certifying Authority or standard body that controls it.

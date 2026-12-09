@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10233f">
+    <meta name="description" content="Bulk PDF signing with a DSC: what the token utility does, where eSign fits, and the checks that prevent invalid signatures in a large document set.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Bulk PDF signing with a DSC: what to check | DSC India">
+    <meta property="og:description" content="A practical guide to signing many PDFs with a token, choosing between a bulk utility and eSign, and verifying the output.">
+    <!-- SEO:PAGE -->
+    <title>Bulk PDF signing with a DSC: what to check | DSC India</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="./index.html" aria-label="DSC India home">
+        <span class="brand-mark" aria-hidden="true">DSC</span>
+        <span class="brand-name">DSC<span>India</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="./index.html#solutions">Choose by task</a>
+        <a href="./dsc-price-in-india.html">Price list</a>
+        <a href="./order.html">Build order</a>
+        <a href="./dsc-blog.html">Guides</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-small button-outline" href="https://wa.me/917388288022?text=Hello%2C%20I%20have%20a%20bulk%20PDF%20signing%20question." target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+      </div>
+      <details class="mobile-menu">
+        <summary><span class="mobile-menu-icon" aria-hidden="true"></span><span>Menu</span></summary>
+        <nav aria-label="Mobile navigation">
+          <a href="./index.html#solutions">Choose by task</a>
+          <a href="./dsc-price-in-india.html">Price list</a>
+          <a href="./order.html">Build order</a>
+          <a href="./dsc-blog.html">Guides</a>
+        </nav>
+      </details>
+    </header>
+    <main class="article-main" id="main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="./index.html">Home</a><span aria-hidden="true">/</span><a href="./dsc-blog.html">Guides</a><span aria-hidden="true">/</span><span>Bulk PDF signing</span></nav>
+      <article>
+        <header class="article-header">
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span>Document workflow · DSC</span></p>
+          <h1>Bulk PDF signing with a DSC: what to check before the batch</h1>
+          <p class="article-lede">Signing hundreds of PDFs one by one is slow and easy to get wrong. A bulk utility can help, but the signature is only useful if the right certificate, document and verification step are used for every file.</p>
+          <p class="article-note">This is general guidance. The receiving portal or counterparty decides which signature format and certificate it accepts. Test one document before signing a batch.</p>
+        </header>
+        <div class="article-content">
+          <section>
+            <h2>First decide: token signing or eSign?</h2>
+            <p>A DSC stored on a USB token signs on the machine where the token is connected. An eSign service usually signs through an API or portal using an account and an OTP or other authentication. They are different workflows. A bulk job that must run unattended is usually an eSign/API question; a batch signed by one authorised person on one computer is often a token-utility question.</p>
+            <p>Do not assume a portal accepts an eSign output just because it accepts a DSC, or the reverse. Check the exact wording in the portal or tender document.</p>
+          </section>
+          <section>
+            <h2>What the Precision token utility does</h2>
+            <p>The Precision token includes a bulk PDF signing utility at no extra charge. It is a desktop workflow: connect the token, choose the files, sign with the selected certificate and save the output. The utility does not decide whether your certificate is valid for the recipient, and it does not replace the portal's upload or verification step.</p>
+            <p>Confirm the current utility version and driver from the official Precision or licensed CA download page. Do not install a driver from an unverified file-sharing link.</p>
+          </section>
+          <section>
+            <h2>Checks before you sign a batch</h2>
+            <ol>
+              <li><strong>One test file first.</strong> Sign a single PDF, open it in a viewer that shows signature properties, and confirm the signer name, certificate issuer, timestamp and validity.</li>
+              <li><strong>Correct certificate.</strong> Use the certificate the recipient expects: the individual signer, the organisation signer or a specific policy. A valid certificate can still be the wrong one.</li>
+              <li><strong>Correct document version.</strong> Hash or compare the source files before and after signing. Do not sign a file that changed after approval.</li>
+              <li><strong>Visible or invisible signature.</strong> Agree whether the signature needs a visible stamp, where it should appear, and whether multiple signatures are allowed.</li>
+              <li><strong>Timestamp and revocation.</strong> If the recipient requires a timestamp or a long-term validation profile, confirm it before the batch. A signature made before expiry can still fail a later check if the trust chain or timestamp is missing.</li>
+              <li><strong>Output naming and folder structure.</strong> Use a deterministic name so a signed file can be matched to its source. Keep an unsigned copy and a log of what was signed.</li>
+            </ol>
+          </section>
+          <section>
+            <h2>Common bulk-signing mistakes</h2>
+            <ul>
+              <li>Signing a scanned PDF that already has a visible signature image; the image is not a cryptographic signature.</li>
+              <li>Using a certificate that expired between the test and the batch.</li>
+              <li>Signing the wrong revision after a last-minute edit.</li>
+              <li>Assuming every page needs a separate signature when the recipient accepts one document-level signature.</li>
+              <li>Sending the signed file through a channel that strips signatures or converts the PDF.</li>
+            </ul>
+          </section>
+          <section>
+            <h2>When to ask for help</h2>
+            <p>Tell us the number of documents, whether the signing must be unattended, the certificate holder, the recipient's requirement and the deadline. We can confirm whether a token utility, a bulk order or an eSign/API discussion fits. We do not promise that a recipient will accept a particular signature profile.</p>
+            <p><a class="inline-link" href="./usb-token-for-dsc.html">Read the token compatibility guide</a> or <a class="inline-link" href="./order.html">build a token and certificate order</a>.</p>
+          </section>
+          <aside class="article-callout">
+            <h2>Signing a large set?</h2>
+            <p>Share the document count, the signer and the recipient's requirement. We will confirm the token, utility and certificate options before you start.</p>
+            <a class="button button-primary" href="https://wa.me/917388288022?text=Hello%2C%20I%20need%20help%20with%20bulk%20PDF%20signing.%20Document%20count%20and%20requirement%3A%20" target="_blank" rel="noopener noreferrer">Ask on WhatsApp <span aria-hidden="true">↗</span></a>
+          </aside>
+          <nav class="related-guides" aria-label="Related guides">
+            <h2>Related guides</h2>
+            <ul>
+              <li><a href="./fips-140-3-dsc-token.html">FIPS 140-3 token changes</a></li>
+              <li><a href="./dsc-token-software-download.html">Precision and mToken software</a></li>
+              <li><a href="./esign-vs-dsc.html">eSign vs DSC</a></li>
+              <li><a href="./bulk-dsc-order.html">Bulk certificate rates</a></li>
+              <li><a href="./dsc-blog.html">All guides</a></li>
+            </ul>
+          </nav>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="brand brand-footer" href="./index.html"><span class="brand-mark" aria-hidden="true">DSC</span><span class="brand-name">DSC<span>India</span></span></a>
+        <p>Authorised DSC dealer and reseller operated by OFA Business Solutions. Certificates are issued by the relevant licensed Certifying Authority.</p>
+        <a class="footer-whatsapp" href="https://wa.me/917388288022?text=Hello%2C%20I%20have%20a%20question%20about%20bulk%20PDF%20signing." target="_blank" rel="noopener noreferrer">+91 73882 88022 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> DSC India · OFA Business Solutions</span><a href="./about.html">About</a><a href="./contact.html">Contact</a><a href="./dsc-blog.html">Guides</a><a href="./privacy.html">Privacy notice</a></div>
+    </footer>
+  </body>
+</html>

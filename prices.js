@@ -8,6 +8,7 @@
     currency: "INR",
     courier: 100,
     tokenCapacity: 5,
+    gstRate: 18,
     tokenNote:
       "One Precision or mToken can store up to 5 certificates where the issuer and portal allow it. Confirm before sharing a token between different signers. Tokens and courier are not discounted.",
     bulkDiscounts: [
@@ -156,6 +157,83 @@
     courierCharge(tokenId, tokenQuantity) {
       const quantity = Math.max(0, Math.trunc(Number(tokenQuantity) || 0));
       return tokenId === "own" || quantity === 0 ? 0 : this.courier;
+    },
+    /** GST is included in the published certificate prices. */
+    taxableValue(inclusiveAmount) {
+      const amount = Math.max(0, Number(inclusiveAmount) || 0);
+      return Math.round(amount / (1 + this.gstRate / 100));
+    },
+    gstIncluded(inclusiveAmount) {
+      const amount = Math.max(0, Number(inclusiveAmount) || 0);
+      return amount - this.taxableValue(amount);
+    },
+    /**
+     * One shared line calculation for the order builder, the cart and tests.
+     * Certificate prices include GST; token and courier charges are separate.
+     */
+    quote(options = {}) {
+      const product = this.productById(options.product);
+      if (!product) return null;
+      const provider = options.provider;
+      const validity = Math.trunc(Number(options.validity) || 1);
+      const unitPrice = Number(product.prices?.[provider]?.[validity - 1] || 0);
+      const quantity = Math.max(
+        1,
+        Math.min(200, Math.trunc(Number(options.quantity) || 1)),
+      );
+      const token =
+        this.tokens.find((item) => item.id === options.token) ?? this.tokens[0];
+      const tokenQuantity = Math.max(
+        0,
+        Math.min(
+          200,
+          Math.trunc(
+            Number(options.tokenQuantity ?? this.suggestedTokenQuantity(quantity)) ||
+              0,
+          ),
+        ),
+      );
+      const certificateSubtotal = unitPrice * quantity;
+      const discountPercent = this.discountPercent(quantity);
+      const discount = Math.round(
+        (certificateSubtotal * discountPercent) / 100,
+      );
+      const certificateAfterDiscount = certificateSubtotal - discount;
+      const freeTokenQty = this.freeTokenQuantity(
+        product.id,
+        validity,
+        quantity,
+        tokenQuantity,
+      );
+      const paidTokenQty = Math.max(0, tokenQuantity - freeTokenQty);
+      const tokenSubtotal = (Number(token?.price) || 0) * paidTokenQty;
+      const courier = this.courierCharge(token?.id, tokenQuantity);
+      const total = certificateAfterDiscount + tokenSubtotal + courier;
+      return {
+        product,
+        productId: product.id,
+        productName: product.name,
+        provider,
+        validity,
+        unitPrice,
+        quantity,
+        token,
+        tokenId: token?.id ?? "own",
+        tokenName: token?.name ?? "",
+        tokenQuantity,
+        freeTokenQty,
+        paidTokenQty,
+        certificateSubtotal,
+        discountPercent,
+        discount,
+        certificateAfterDiscount,
+        gstIncluded: this.gstIncluded(certificateAfterDiscount),
+        taxableValue: this.taxableValue(certificateAfterDiscount),
+        tokenSubtotal,
+        courier,
+        total,
+        bulk: discountPercent > 0,
+      };
     },
     tokens: [
       {
